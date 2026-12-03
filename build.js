@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { A, pages, aud, esc } = require('./src/content.js');
-const { faq, notify, notifyThanks, ai, aiStrip } = require('./src/extras.js');
+const { faq, notify, notifyThanks, ai, aiStrip, employer, quoteThanks } = require('./src/extras.js');
 
 const SITE = 'Health Education Services';
 // Public address of the site. Change this when the custom domain is connected.
@@ -95,6 +95,7 @@ const meta = {
 for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
   if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
+  if (slug === 'organizations') main += employer(A);
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
@@ -111,6 +112,7 @@ for (const a of A) {
 
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
 write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A)));
+write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
 write('notify/thanks', layout('notify', `You're on the list | ${SITE}`, 'Sign-up confirmed', notifyThanks));
 
 const legalPages = require('./src/legal.js');
