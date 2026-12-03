@@ -3,13 +3,17 @@
 const fs = require('fs');
 const path = require('path');
 const { A, pages, aud, esc } = require('./src/content.js');
+const { faq, notify, notifyThanks } = require('./src/extras.js');
 
 const SITE = 'Health Education Services';
+// Public address of the site. Change this when the custom domain is connected.
+const BASE = 'https://health-education-services.netlify.app';
 const out = path.join(__dirname, 'dist');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'src/styles.css'), path.join(out, 'styles.css'));
 fs.copyFileSync(path.join(__dirname, 'src/site.js'), path.join(out, 'site.js'));
+fs.copyFileSync(path.join(__dirname, 'src/share.png'), path.join(out, 'share.png'));
 
 // "#slug" links become real paths; "#home" is the root.
 const toPaths = html => html
@@ -28,6 +32,19 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="@@URL">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="@@URL">
+<meta property="og:image" content="${BASE}/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${SITE}: education for every role in healthcare">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5d47">${slug === 'home' ? `
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', description: desc, areaServed: 'US' })}</script>` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -48,7 +65,7 @@ ${main}
   <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a></div>
-  <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a></div>
+  <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
 </div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
 <script src="/site.js" defer></script>
 </body>
@@ -58,7 +75,7 @@ ${main}
 const write = (rel, html) => {
   const dir = path.join(out, rel);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.writeFileSync(path.join(dir, 'index.html'), html.replace(/@@URL/g, `${BASE}/${rel}${rel ? '/' : ''}`));
 };
 
 // Exam finder table is rendered in full so it works without JavaScript.
@@ -77,7 +94,7 @@ const meta = {
 
 for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
-  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`);
+  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + notify(A, '', 'Get notified when exam prep opens');
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
@@ -88,8 +105,12 @@ for (const a of A) {
     const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
     main = main.replace('<div class="card" id="lvl" style="margin-top:14px"></div>', panels);
   }
+  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
+
+write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
+write('notify/thanks', layout('notify', `You're on the list | ${SITE}`, 'Sign-up confirmed', notifyThanks));
 
 const legalPages = require('./src/legal.js');
 const legal = Object.keys(legalPages);
@@ -103,8 +124,8 @@ write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<secti
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
-const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal];
+const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq'];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://health-education-services.netlify.app/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://health-education-services.netlify.app/sitemap.xml\n');
 
-console.log(`Built ${urls.length + 1} pages into dist/`);
+console.log(`Built ${urls.length + 2} pages into dist/`);

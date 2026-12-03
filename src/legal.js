@@ -14,6 +14,7 @@ const privacy = page('Privacy policy',
   `This policy explains what information ${NAME} collects through this website, how we use it, and the choices you have.`,
   `<h2>Information you give us</h2>
 <p>When you use our contact form, you give us your name, email address, profession, the topic you're interested in, and your message. We use this only to answer you, and, if you ask, to arrange courses, tutoring or training.</p>
+<p>When you sign up to be notified about new courses, you give us your email address and profession. We use these only to send you course news, and we remove you whenever you ask.</p>
 <p>Please don't send patient information or other protected health information through the form. We don't need it to help you.</p>
 
 <h2>Information collected automatically</h2>
