@@ -86,6 +86,15 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 .notify-card .inline{display:flex;gap:10px;flex-wrap:wrap}
 .notify-card .inline input{flex:1 1 200px;min-width:0}
 @media (max-width:760px){.notify-card{grid-template-columns:1fr}}
+.ai-lead{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700;color:var(--coral)!important;margin-bottom:8px}
+.ai-points{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ai-points li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;color:#d7ece4}
+.ai-points b{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+@media (max-width:760px){.ai-lead{grid-template-columns:1fr;gap:24px}}
+.ai-strip{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ai-strip .tag{background:var(--deep);color:#fff;font:800 20px 'Red Hat Display',sans-serif;border-radius:12px;padding:10px 14px}
+.ai-strip>div{flex:1 1 280px}
 .prose{max-width:760px}
 .prose h2{font-size:22px;margin-top:34px}
 .prose p,.prose ul{margin-top:10px;line-height:1.65}

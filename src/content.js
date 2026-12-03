@@ -23,11 +23,13 @@ home:()=>`<section class="band"><div class="wrap hero">
   <div><h1>Education for every role in healthcare</h1><p class="lead">Continuing education, certification exam prep and staff training for nurses, therapists, pharmacy, imaging, lab, home health and allied health teams.</p>
   <div class="btns"><a class="btn" href="#who-we-serve">Find training for my role</a><a class="btn ghost" href="#exam-prep">Exam prep and tutoring</a></div></div>
   <div class="badges">${A.map(badge).join('')}</div></div></section>
- <section class="band mint"><div class="wrap"><h2>What we offer</h2><div class="grid3">
+ <section class="band deep"><div class="wrap"><div class="ai-lead"><div><p class="eyebrow">Leading every course</p><h2>AI in healthcare, built into everything we teach</h2><p class="lead">AI is changing documentation, imaging, pharmacy and patient monitoring. Our clinician-taught AI track leads the way, and AI runs alongside every course and exam prep plan, so you practice applying it in your own role.</p><div class="btns"><a class="btn" href="#ai-in-healthcare">Explore the AI track</a></div></div>
+  <ul class="ai-points"><li><b>Core for every role</b>Safety, privacy, bias and spotting AI errors</li><li><b>Built for your profession</b>The tools you'll actually use, starting with nursing</li><li><b>Woven into every course</b>Applied AI cases in CE and exam prep</li></ul></div></div></section>
+ <section class="band"><div class="wrap"><h2>What we offer</h2><div class="grid3">
   <div class="card"><h3>Continuing education</h3><p>Renewal hours by profession and state, online or live.</p></div>
   <div class="card"><h3>Exam prep and tutoring</h3><p>Diagnostic test, study plan and tutoring for licensing and certification exams.</p></div>
   <div class="card"><h3>Training for organizations</h3><p>Onboarding, compliance and in-service programs with completion tracking.</p></div></div></div></section>
- <section class="band deep"><div class="wrap"><h2>Preparing for a licensing or certification exam?</h2><p class="lead">Start with a free diagnostic, then get a study plan and a tutor who works in your field.</p>
+ <section class="band mint"><div class="wrap"><h2>Preparing for a licensing or certification exam?</h2><p class="lead">Start with a free diagnostic, then get a study plan and a tutor who works in your field.</p>
   <div class="chips">${['NCLEX-RN','NCLEX-PN','NPTE','NBCOT','NAPLEX','PTCE','ARRT','NBRC','ASCP','CMA','Praxis SLP','NBDHE','CST'].map(e=>`<a class="chip" href="#exam-prep">${e}</a>`).join('')}</div>
   <div class="btns"><a class="btn" href="#exam-prep">Take a free practice quiz</a></div></div></section>
  <section class="band"><div class="wrap"><h2>Training your whole team?</h2><p class="lead">Hospitals, clinics, home health agencies and schools get group pricing, custom programs and reporting on who completed what.</p><div class="btns"><a class="btn" href="#organizations">Book a consultation</a></div></div></section>`,

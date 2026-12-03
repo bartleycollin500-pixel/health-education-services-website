@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { A, pages, aud, esc } = require('./src/content.js');
-const { faq, notify, notifyThanks } = require('./src/extras.js');
+const { faq, notify, notifyThanks, ai, aiStrip, employer, quoteThanks } = require('./src/extras.js');
 
 const SITE = 'Health Education Services';
 // Public address of the site. Change this when the custom domain is connected.
@@ -64,7 +64,7 @@ ${main}
 <footer class="band"><div class="wrap foot">
   <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
-  <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a></div>
+  <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
 </div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
 <script src="/site.js" defer></script>
@@ -94,7 +94,8 @@ const meta = {
 
 for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
-  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + notify(A, '', 'Get notified when exam prep opens');
+  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
+  if (slug === 'organizations') main += employer(A);
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
@@ -105,11 +106,13 @@ for (const a of A) {
     const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
     main = main.replace('<div class="card" id="lvl" style="margin-top:14px"></div>', panels);
   }
-  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
+  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', aiStrip(`Every course for ${a.n.toLowerCase()} includes applied AI: the tools used in your field, how to check their output, and how to keep patients safe.`) + notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
 
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
+write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A)));
+write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
 write('notify/thanks', layout('notify', `You're on the list | ${SITE}`, 'Sign-up confirmed', notifyThanks));
 
 const legalPages = require('./src/legal.js');
@@ -124,8 +127,8 @@ write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<secti
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
-const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq'];
+const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq', 'ai-in-healthcare'];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://health-education-services.netlify.app/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://health-education-services.netlify.app/sitemap.xml\n');
 
-console.log(`Built ${urls.length + 2} pages into dist/`);
+console.log(`Built ${urls.length + 1} pages into dist/`);
