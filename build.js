@@ -45,7 +45,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 ${main}
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p>(555) 014-2290 · hello@example.com</p></div>
+  <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a></div>
@@ -96,12 +96,14 @@ for (const [slug, name] of legal) {
   write(slug, layout(slug, `${name} | ${SITE}`, name, `<section class="band"><div class="wrap"><h1>${name}</h1><p class="lead">This page is being prepared and will be published before launch.</p></div></section>`));
 }
 
+write('contact/thanks', layout('contact', `Message sent | ${SITE}`, 'Message sent', `<section class="band"><div class="wrap"><h1>Thanks, your message was sent</h1><p class="lead">We reply within one business day.</p><div class="btns"><a class="btn" href="#home">Back to the home page</a></div></div></section>`));
+
 write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<section class="band"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. Try the menu above, or start from the home page.</p><div class="btns"><a class="btn" href="#home">Go to the home page</a></div></div></section>`));
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
 const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s)];
-fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://example.com/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n');
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://health-education-services.netlify.app/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://health-education-services.netlify.app/sitemap.xml\n');
 
 console.log(`Built ${urls.length + legal.length + 1} pages into dist/`);

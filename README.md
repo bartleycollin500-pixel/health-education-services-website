@@ -25,9 +25,9 @@ Every push to `main` then publishes the site automatically. Add your domain in t
 
 ## Before launch
 
-- Real phone number and email (now `(555) 014-2290` and `hello@example.com` in `build.js` and `src/site.js`).
-- Contact form: create a free form endpoint (for example Formspree) and put its URL in the form's `data-endpoint` attribute in `src/content.js`.
+- Contact phone and email are temporary until the company domain exists: (786) 623-7097 and bartleycollin500@gmail.com, in `build.js`, `src/content.js` and `src/site.js`.
+- Contact form uses Netlify Forms (form name `contact`). Turn on email notifications in Netlify: Project configuration > Notifications > Emails and webhooks > Form submission notifications.
 - Expert profiles on the About page: fields, photos and resumes.
 - Privacy policy, terms and accessibility statement text.
-- Replace `https://example.com` in `build.js` (sitemap and robots.txt) with the real domain.
+- When a custom domain is added, replace `https://health-education-services.netlify.app` in `build.js` (sitemap and robots.txt).
 - Confirm exam names and renewal-hour figures.
