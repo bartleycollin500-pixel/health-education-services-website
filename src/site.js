@@ -14,18 +14,19 @@
     document.querySelectorAll('#exams tr').forEach(r => { r.hidden = !!sel.value && r.dataset.prof !== sel.value; });
   });
 
-  // Contact form: posts to the form service set in data-endpoint once hosting is chosen.
+  // Contact form: submits to Netlify Forms in the background and shows a confirmation.
   const form = document.getElementById('cf');
   if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const ok = document.getElementById('ok');
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) { ok.textContent = 'Thanks. Online messages open soon; until then please call (555) 014-2290.'; ok.hidden = false; return; }
     try {
-      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      ok.textContent = res.ok ? 'Thanks, your message was sent. We reply within one business day.' : 'Sorry, that did not send. Please try again or call us.';
-    } catch { ok.textContent = 'Sorry, that did not send. Please try again or call us.'; }
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      ok.textContent = 'Thanks, your message was sent. We reply within one business day.';
+      form.reset();
+    } catch {
+      ok.textContent = 'Sorry, that did not send. Please call (786) 623-7097 or email bartleycollin500@gmail.com.';
+    }
     ok.hidden = false;
-    if (ok.textContent.startsWith('Thanks, your')) form.reset();
   });
 }
