@@ -42,7 +42,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <meta property="og:image" content="${BASE}/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${SITE}: education for every role in healthcare">
+<meta property="og:image:alt" content="${SITE}: clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d47">${slug === 'home' ? `
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', description: desc, areaServed: 'US' })}</script>` : ''}
@@ -63,7 +63,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 ${main}
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
+  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
@@ -83,7 +83,7 @@ const write = (rel, html) => {
 const examRows = A.map(a => `<tr data-prof="${a.s}"><td><a href="#${a.s}">${a.n}</a></td><td>${a.ex.map(esc).join(', ')}</td></tr>`).join('');
 
 const meta = {
-  home: [`${SITE} | Education for every role in healthcare`, 'Continuing education, certification exam prep and staff training for nurses, therapists, pharmacy, imaging, lab, home health and allied health professionals.'],
+  home: [`${SITE} | Clinician-taught exam prep and CE for practicing safely with AI`, 'Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI. For nurses, therapists, pharmacy, imaging, lab, home health and allied health professionals.'],
   'who-we-serve': [`Who we serve | ${SITE}`, 'Courses, renewal hours and exam prep for 14 healthcare professions.'],
   'exam-prep': [`Exam prep and tutoring | ${SITE}`, 'Diagnostic tests, study plans, tutoring and practice exams for healthcare licensing and certification exams.'],
   services: [`Services | ${SITE}`, 'Online courses, live workshops, on-site training, exam prep, custom curriculum and patient education materials.'],
