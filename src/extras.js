@@ -47,4 +47,43 @@ ${prof ? `<input type="hidden" name="profession" value="${prof}">` : `<label for
 
 const notifyThanks = `<section class="band"><div class="wrap"><h1>You're on the list</h1><p class="lead">We'll email you when new courses and exam prep open. To be removed from the list, just <a href="#contact">tell us</a>.</p><div class="btns"><a class="btn" href="#home">Back to the home page</a></div></div></section>`;
 
-module.exports = { faq, notify, notifyThanks };
+// AI in healthcare track. Courses are in development; topics below are planned.
+const aiCore = [
+  ['How clinical AI works', 'What these tools can and can\'t do, in plain language, with no coding.'],
+  ['Safety and spotting errors', 'How AI gets things wrong, how to double-check it, and how to report a problem.'],
+  ['Privacy and HIPAA', 'What patient information can and can\'t go into an AI tool.'],
+  ['Bias and fairness', 'How AI can treat patient groups differently, and what to watch for.'],
+  ['Ethics and your license', 'Documentation, accountability and what your board expects when you use AI.'],
+  ['Talking with patients', 'Answering patient questions about AI in their care, honestly and simply.'],
+];
+const aiNursing = [
+  ['AI in Nursing Practice: What It Is and What It Isn\'t', '1 hour'],
+  ['Ambient Scribes and AI Documentation', '1.5 hours'],
+  ['Verifying AI Output Safely', '2 hours'],
+  ['AI Ethics, Bias and Patient Safety', '2 hours'],
+  ['Patient Privacy and AI (HIPAA)', '1 hour, for every profession'],
+  ['Clinical Decision Support and Early Warning Tools', '1.5 hours'],
+  ['AI for Nurse Educators and Preceptors', '1 hour'],
+  ['Leading AI Adoption on Your Unit', '2 hours, also for employers'],
+];
+const aiRoles = [
+  ['Home health and hospice', 'Remote patient monitoring, AI scheduling and patient-messaging tools in the home.'],
+  ['Radiology technologists', 'AI image triage and quality tools, and how they change the imaging workflow.'],
+  ['Pharmacy', 'AI clinical decision support, interaction checking and automated dispensing.'],
+];
+
+const ai = A => `<section class="band"><div class="wrap"><div class="hero split" style="--c:#1f6fb2"><div>
+<h1>AI in healthcare</h1>
+<p class="lead">Practical training for the AI tools already arriving on your unit, in your clinic and in patients' homes. Taught by clinicians, built for each role, vendor-neutral, with no coding required.</p>
+<div class="btns"><a class="btn" href="/ai-in-healthcare/#ai-notify">Get notified when courses open</a><a class="btn ghost" href="#organizations">Train my team</a></div></div>
+<div class="big" aria-hidden="true">AI</div></div></div></section>
+<section class="band mint"><div class="wrap"><h2>The core course, for every role</h2><p class="lead">Everyone who uses AI at work needs the same foundation: how it works, where it fails, and how to protect patients.</p>
+<div class="grid3">${aiCore.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>First up: AI for nurses</h2><p class="lead">Eight short courses, coming soon. Each is offered live, live online and self-paced.</p>
+<div class="scroll"><table><thead><tr><th>Course</th><th>Length</th></tr></thead><tbody>${aiNursing.map(([c, l]) => `<tr><td>${c}</td><td>${l}</td></tr>`).join('')}</tbody></table></div>
+<h2 style="margin-top:40px">Coming next</h2><div class="grid3">${aiRoles.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+<p class="note">More professions will follow. Courses are in development, vendor-neutral, and not yet approved for continuing education credit; titles and lengths may change.</p></div></section>
+<section class="band deep"><div class="wrap"><h2>Rolling out AI tools at your organization?</h2><p class="lead">We train your staff before go-live, so new tools are used safely and actually adopted. Custom sessions for nurses, therapists, pharmacy and support staff, with completion reports.</p><div class="btns"><a class="btn" href="#contact">Talk to us</a></div></div></section>
+<div id="ai-notify">${notify(A, '', 'Get notified when AI courses open').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="AI in healthcare"><label for="nf-p">')}</div>`;
+
+module.exports = { faq, notify, notifyThanks, ai };
