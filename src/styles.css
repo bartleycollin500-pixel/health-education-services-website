@@ -15,7 +15,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px "Red Hat Display",sans-serif;text-decoration:none;margin-right:auto}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
+.logo i{flex:none;height:34px;padding:0 9px;border-radius:9px;background:#0b5d47;display:flex;align-items:center;justify-content:center;color:#fff;font:800 17px "Red Hat Display",sans-serif;font-style:normal;letter-spacing:-.5px;white-space:nowrap}
+.logo i em{font-style:normal;color:#ff9b85;margin:0 1px}
+.foot-logo{margin:0 0 4px}
+.foot-logo b{font-size:16px}
 .nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--soft)}
 .nav a.l:hover,.nav a.l[aria-current]{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--coral);background:var(--coral);color:#fff;cursor:pointer;font-size:15px;font-family:inherit}

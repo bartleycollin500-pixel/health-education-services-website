@@ -14,6 +14,7 @@ fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'src/styles.css'), path.join(out, 'styles.css'));
 fs.copyFileSync(path.join(__dirname, 'src/site.js'), path.join(out, 'site.js'));
 fs.copyFileSync(path.join(__dirname, 'src/share.png'), path.join(out, 'share.png'));
+fs.copyFileSync(path.join(__dirname, 'src/favicon.svg'), path.join(out, 'favicon.svg'));
 
 // "#slug" links become real paths; "#home" is the root.
 const toPaths = html => html
@@ -49,12 +50,12 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d47'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band"><nav class="wrap nav" aria-label="Main">
-  <a class="logo" href="#home"><i>+</i>${SITE}</a>
+  <a class="logo" href="#home" aria-label="B&amp;S ${SITE}, home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn" href="#contact">Contact us</a>
 </nav></header>
@@ -62,7 +63,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 ${main}
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
+  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
