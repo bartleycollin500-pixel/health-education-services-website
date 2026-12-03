@@ -1,0 +1,106 @@
+// Builds the static Health Education Services site into dist/.
+// Run: node build.js
+const fs = require('fs');
+const path = require('path');
+const { A, pages, aud, esc } = require('./src/content.js');
+
+const SITE = 'Health Education Services';
+const out = path.join(__dirname, 'dist');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'src/styles.css'), path.join(out, 'styles.css'));
+fs.copyFileSync(path.join(__dirname, 'src/site.js'), path.join(out, 'site.js'));
+
+// "#slug" links become real paths; "#home" is the root.
+const toPaths = html => html
+  .replace(/href="#home"/g, 'href="/"')
+  .replace(/href="#finder"/g, 'href="/exam-prep/#finder"')
+  .replace(/href="#main"/g, 'href="@@MAIN"')
+  .replace(/href="#([a-z0-9-]+)"/g, 'href="/$1/"')
+  .replace(/href="@@MAIN"/g, 'href="#main"');
+
+const nav = [['who-we-serve', 'Who we serve'], ['exam-prep', 'Exam prep'], ['services', 'Services'], ['organizations', 'Organizations'], ['about', 'About']];
+
+const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d47'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band"><nav class="wrap nav" aria-label="Main">
+  <a class="logo" href="#home"><i>+</i>${SITE}</a>
+  ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
+  <a class="btn" href="#contact">Contact us</a>
+</nav></header>
+<main id="main">
+${main}
+</main>
+<footer class="band"><div class="wrap foot">
+  <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p>(555) 014-2290 · hello@example.com</p></div>
+  <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
+  <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a></div>
+  <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a></div>
+</div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
+`);
+
+const write = (rel, html) => {
+  const dir = path.join(out, rel);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+};
+
+// Exam finder table is rendered in full so it works without JavaScript.
+const examRows = A.map(a => `<tr data-prof="${a.s}"><td><a href="#${a.s}">${a.n}</a></td><td>${a.ex.map(esc).join(', ')}</td></tr>`).join('');
+
+const meta = {
+  home: [`${SITE} | Education for every role in healthcare`, 'Continuing education, certification exam prep and staff training for nurses, therapists, pharmacy, imaging, lab, home health and allied health professionals.'],
+  'who-we-serve': [`Who we serve | ${SITE}`, 'Courses, renewal hours and exam prep for 14 healthcare professions.'],
+  'exam-prep': [`Exam prep and tutoring | ${SITE}`, 'Diagnostic tests, study plans, tutoring and practice exams for healthcare licensing and certification exams.'],
+  services: [`Services | ${SITE}`, 'Online courses, live workshops, on-site training, exam prep, custom curriculum and patient education materials.'],
+  organizations: [`Training for organizations | ${SITE}`, 'Onboarding, compliance, in-service and group exam prep for hospitals, clinics, agencies and schools.'],
+  about: [`About | ${SITE}`, 'Meet the clinicians and educators behind Health Education Services.'],
+  contact: [`Contact | ${SITE}`, 'Tell us your role and what you need. We reply within one business day.'],
+};
+
+for (const [slug, [title, desc]] of Object.entries(meta)) {
+  let main = pages[slug]();
+  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`);
+  write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
+}
+
+for (const a of A) {
+  let main = aud(a);
+  if (a.levels) {
+    // Render every level panel; site.js shows one at a time.
+    const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+    main = main.replace('<div class="card" id="lvl" style="margin-top:14px"></div>', panels);
+  }
+  write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
+}
+
+const legal = [['privacy', 'Privacy policy'], ['terms', 'Terms of use'], ['accessibility', 'Accessibility']];
+for (const [slug, name] of legal) {
+  write(slug, layout(slug, `${name} | ${SITE}`, name, `<section class="band"><div class="wrap"><h1>${name}</h1><p class="lead">This page is being prepared and will be published before launch.</p></div></section>`));
+}
+
+write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<section class="band"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. Try the menu above, or start from the home page.</p><div class="btns"><a class="btn" href="#home">Go to the home page</a></div></div></section>`));
+fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
+fs.rmdirSync(path.join(out, '404'));
+
+const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s)];
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://example.com/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n');
+
+console.log(`Built ${urls.length + legal.length + 1} pages into dist/`);
