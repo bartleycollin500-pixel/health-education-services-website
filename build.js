@@ -19,7 +19,7 @@ const toPaths = html => html
   .replace(/href="#([a-z0-9-]+)"/g, 'href="/$1/"')
   .replace(/href="@@MAIN"/g, 'href="#main"');
 
-const nav = [['who-we-serve', 'Who we serve'], ['exam-prep', 'Exam prep'], ['services', 'Services'], ['organizations', 'Organizations'], ['about', 'About']];
+const nav = [['who-we-serve', 'Who we serve'], ['exam-prep', 'Exam prep'], ['services', 'Services'], ['organizations', 'Organizations'], ['resources', 'Resources'], ['about', 'About']];
 
 const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <html lang="en">
@@ -47,7 +47,7 @@ ${main}
 <footer class="band"><div class="wrap foot">
   <div><b>${SITE}</b><p>Continuing education, exam prep and staff training for healthcare professionals.</p><p>(555) 014-2290 · hello@example.com</p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
-  <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a></div>
+  <div><b>Learn</b><a href="#exam-prep">Exam prep and tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a></div>
 </div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
 <script src="/site.js" defer></script>
@@ -70,6 +70,7 @@ const meta = {
   'exam-prep': [`Exam prep and tutoring | ${SITE}`, 'Diagnostic tests, study plans, tutoring and practice exams for healthcare licensing and certification exams.'],
   services: [`Services | ${SITE}`, 'Online courses, live workshops, on-site training, exam prep, custom curriculum and patient education materials.'],
   organizations: [`Training for organizations | ${SITE}`, 'Onboarding, compliance, in-service and group exam prep for hospitals, clinics, agencies and schools.'],
+  resources: [`Resources | ${SITE}`, 'Continuing education and certification requirements by state for nurses, APRNs, PTs, PTAs, OTs and OTAs.'],
   about: [`About | ${SITE}`, 'Meet the clinicians and educators behind Health Education Services.'],
   contact: [`Contact | ${SITE}`, 'Tell us your role and what you need. We reply within one business day.'],
 };

@@ -43,6 +43,28 @@ about:()=>`<section class="band"><div class="wrap"><h1>Taught by clinicians and 
   <h2 style="margin-top:36px;font-size:24px">Our experts</h2><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${[['Dr. Pearl Bartley','PB','#0b5d47',''],['Dr. Carment Bartley','CB','#1f6fb2',''],['Camron Bartley, DPT','CB','#7a4cc2','Physical therapy expert'],['Kathryn Bartley, MS-OT','KB','#a16207','Occupational therapy expert']].map(e=>`<div class="card"><div style="width:84px;height:84px;border-radius:50%;background:${e[2]};color:#fff;display:grid;place-items:center;font:800 26px 'Red Hat Display',sans-serif">${e[1]}</div><h3 style="margin-top:14px">${e[0]}</h3>${e[3]?`<p>${e[3]}</p>`:''}<p>Full profile and resume coming soon.</p></div>`).join('')}</div>
   <p class="note">Photos, specialties and resumes will be added when they are ready.</p></div></section>
  <section class="band mint"><div class="wrap"><h2>Our mission</h2><p class="lead">Health Education Services helps healthcare professionals keep their licenses current, pass their exams and grow in their careers.</p></div></section>`,
+resources:()=>{const R=[
+ {h:'Registered nurses and LPNs',c:['RN','LPN'],rows:[
+  ['Ohio','24 contact hours in the 24 months before renewal','Same as RN','Ohio Admin. Code 4723-14-03 (effective Mar. 26, 2026)','https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4723/0/14/4723-14-03_20260326.pdf'],
+  ['Oregon','Practice hours replaced by continuing education from Jan. 1, 2026','Same as RN','Oregon State Board of Nursing CE fact sheet','https://www.oregon.gov/osbn/Documents/Resource_Renewal-CE_Fact_Sheet12-31-25.pdf']]},
+ {h:'Advanced practice registered nurses (APRN)',c:['APRN'],rows:[
+  ['Florida','Specialty certification from an NCCA- or ABSNC-accredited program exempts the nurse from CE; autonomous APRNs add 10 graduate-level hours (Rule 64B9-4.020(4))','Florida Board of Nursing, APRN CE','https://floridasnursing.gov/continuing-education-aaprn/'],
+  ['Oregon','National certification, or 75 hours of CE related to the APRN role','Oregon State Board of Nursing, competency requirements','https://www.oregon.gov/osbn/pages/competency-requirements.aspx']]},
+ {h:'Physical therapists and PTAs',c:['PT','PTA'],rows:[
+  ['Alaska','Rules at 12 AAC 54.400-435','Same rules','Alaska PT/OT board packet, Feb. 2026','https://www.commerce.alaska.gov/web/Portals/5/pub/BoardMeetings/PHYboardpacket_2026_02_26-27.pdf'],
+  ['Idaho','16 hours (Idaho Rule 250.01)','16 hours','FSBPT state requirements table',''],
+  ['Kentucky','Courses of at least 3 hours, approved by the board or FSBPT; 1 contact hour = 60 minutes','Same rule','Kentucky, 201 KAR 22:045','https://apps.legislature.ky.gov/law/kar/titles/201/022/045/16426/'],
+  ['Mississippi','30 continuing competence units per 2-year cycle (July 1 to June 30); at least 7.5 clinical and 15 from certified activities; reported through CE Broker','Coming soon','Mississippi Board of PT, continuing competence','https://www.msbpt.ms.gov/node/55'],
+  ['Texas','30 continuing competence units, board-approved through CCAP','20 continuing competence units, board-approved','Texas Board of PT Examiners rules, 22 TAC 341.2 (May 2026)','https://ptot.texas.gov/wp-content/uploads/2026/05/PTrules_2026.05.pdf']]},
+ {h:'Occupational therapists and OTAs',c:['OT','OTA'],rows:[
+  ['Alaska','Rules at 12 AAC 54.700-725; half of hours must relate to direct patient care','Same rules','Alaska PT/OT board packet, Feb. 2026','https://www.commerce.alaska.gov/web/Portals/5/pub/BoardMeetings/PHYboardpacket_2026_02_26-27.pdf'],
+  ['Connecticut','20 hours in the one-year renewal period','Coming soon','Connecticut DPH, OT continuing education','https://portal.ct.gov/dph/practitioner-licensing--investigations/occupational-therapist/ot-continuing-education'],
+  ['Oregon','CE under OAR 339-020-0010; AOTA-approved sponsors accepted; NBCOT maintenance can count toward part','Same rule','Oregon OT Licensing Board rule OAR 339-020-0010','']]}
+];
+const src=(n,u)=>u?`<a href="${u}" rel="noopener" target="_blank">${esc(n)}</a>`:esc(n);
+return `<section class="band"><div class="wrap"><h1>Resources</h1><p class="lead">Continuing education and certification requirements by state for nurses, APRNs, PTs, PTAs, OTs and OTAs. Verified state rules are listed; others are being confirmed. Always check the state board before enrolling.</p></div></section>
+${R.map((g,i)=>`<section class="band${i%2?'':' mint'}"><div class="wrap"><h2>${g.h}</h2><div class="scroll"><table><thead><tr><th>State</th>${g.c.map(c=>`<th>${c} requirement</th>`).join('')}<th>Source</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1,1+g.c.length).map(x=>`<td>${esc(x)}</td>`).join('')}<td>${src(r[1+g.c.length],r[2+g.c.length])}</td></tr>`).join('')}<tr><td>All other states</td>${g.c.map(()=>'<td>Coming soon</td>').join('')}<td>Being confirmed with each state board</td></tr></tbody></table></div></div></section>`).join('')}
+<section class="band"><div class="wrap"><p class="note">Last reviewed December 3, 2026. State rules change often; confirm on your board's website before you enroll.</p></div></section>`;},
 contact:()=>`<section class="band"><div class="wrap form"><h1>Contact us</h1><p class="lead">Tell us your role and what you need. We reply within one business day.</p>
   <form id="cf"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required>
   <label for="rl">Profession</label><select id="rl" name="profession">${A.map(a=>`<option>${a.n}</option>`).join('')}<option>Organization or school</option></select>
