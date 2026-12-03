@@ -75,6 +75,7 @@ const aiRoles = [
 const ai = A => `<section class="band"><div class="wrap"><div class="hero split" style="--c:#1f6fb2"><div>
 <h1>AI in healthcare</h1>
 <p class="lead">Practical training for the AI tools already arriving on your unit, in your clinic and in patients' homes. Taught by clinicians, built for each role, vendor-neutral, with no coding required.</p>
+<p>The AI track leads our catalog, and it runs alongside every course and exam prep plan: you apply AI to real cases in your own profession as you learn.</p>
 <div class="btns"><a class="btn" href="/ai-in-healthcare/#ai-notify">Get notified when courses open</a><a class="btn ghost" href="#organizations">Train my team</a></div></div>
 <div class="big" aria-hidden="true">AI</div></div></div></section>
 <section class="band mint"><div class="wrap"><h2>The core course, for every role</h2><p class="lead">Everyone who uses AI at work needs the same foundation: how it works, where it fails, and how to protect patients.</p>
@@ -86,4 +87,7 @@ const ai = A => `<section class="band"><div class="wrap"><div class="hero split"
 <section class="band deep"><div class="wrap"><h2>Rolling out AI tools at your organization?</h2><p class="lead">We train your staff before go-live, so new tools are used safely and actually adopted. Custom sessions for nurses, therapists, pharmacy and support staff, with completion reports.</p><div class="btns"><a class="btn" href="#contact">Talk to us</a></div></div></section>
 <div id="ai-notify">${notify(A, '', 'Get notified when AI courses open').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="AI in healthcare"><label for="nf-p">')}</div>`;
 
-module.exports = { faq, notify, notifyThanks, ai };
+// Short AI band for profession and exam prep pages: AI runs alongside every course.
+const aiStrip = text => `<section class="band"><div class="wrap"><div class="card ai-strip"><span class="tag" aria-hidden="true">AI</span><div><h3>AI is part of the learning</h3><p>${text}</p></div><a class="btn ghost" href="#ai-in-healthcare">See the AI track</a></div></div></section>`;
+
+module.exports = { faq, notify, notifyThanks, ai, aiStrip };

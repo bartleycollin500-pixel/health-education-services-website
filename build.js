@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { A, pages, aud, esc } = require('./src/content.js');
-const { faq, notify, notifyThanks, ai } = require('./src/extras.js');
+const { faq, notify, notifyThanks, ai, aiStrip } = require('./src/extras.js');
 
 const SITE = 'Health Education Services';
 // Public address of the site. Change this when the custom domain is connected.
@@ -94,7 +94,7 @@ const meta = {
 
 for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
-  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + notify(A, '', 'Get notified when exam prep opens');
+  if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
@@ -105,7 +105,7 @@ for (const a of A) {
     const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
     main = main.replace('<div class="card" id="lvl" style="margin-top:14px"></div>', panels);
   }
-  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
+  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', aiStrip(`Every course for ${a.n.toLowerCase()} includes applied AI: the tools used in your field, how to check their output, and how to keep patients safe.`) + notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
 
