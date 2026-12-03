@@ -101,7 +101,7 @@ fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
 const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s)];
-fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://example.com/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n');
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://health-education-services.netlify.app/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://health-education-services.netlify.app/sitemap.xml\n');
 
 console.log(`Built ${urls.length + legal.length + 1} pages into dist/`);

@@ -29,5 +29,5 @@ Every push to `main` then publishes the site automatically. Add your domain in t
 - Contact form: create a free form endpoint (for example Formspree) and put its URL in the form's `data-endpoint` attribute in `src/content.js`.
 - Expert profiles on the About page: fields, photos and resumes.
 - Privacy policy, terms and accessibility statement text.
-- Replace `https://example.com` in `build.js` (sitemap and robots.txt) with the real domain.
+- When a custom domain is added, replace `https://health-education-services.netlify.app` in `build.js` (sitemap and robots.txt).
 - Confirm exam names and renewal-hour figures.
