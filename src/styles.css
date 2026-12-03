@@ -71,4 +71,10 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 .skip:focus{left:16px}
 .foot b{color:var(--ink)}
 .foot p{margin-top:6px}
+.prose{max-width:760px}
+.prose h2{font-size:22px;margin-top:34px}
+.prose p,.prose ul{margin-top:10px;line-height:1.65}
+.prose ul{padding-left:22px;list-style:disc}
+.prose li+li{margin-top:6px}
+.prose a{color:var(--green);text-decoration:underline}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}

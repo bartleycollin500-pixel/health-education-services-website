@@ -91,9 +91,10 @@ for (const a of A) {
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
 
-const legal = [['privacy', 'Privacy policy'], ['terms', 'Terms of use'], ['accessibility', 'Accessibility']];
-for (const [slug, name] of legal) {
-  write(slug, layout(slug, `${name} | ${SITE}`, name, `<section class="band"><div class="wrap"><h1>${name}</h1><p class="lead">This page is being prepared and will be published before launch.</p></div></section>`));
+const legalPages = require('./src/legal.js');
+const legal = Object.keys(legalPages);
+for (const [slug, p] of Object.entries(legalPages)) {
+  write(slug, layout(slug, `${p.name} | ${SITE}`, p.desc, p.html));
 }
 
 write('contact/thanks', layout('contact', `Message sent | ${SITE}`, 'Message sent', `<section class="band"><div class="wrap"><h1>Thanks, your message was sent</h1><p class="lead">We reply within one business day.</p><div class="btns"><a class="btn" href="#home">Back to the home page</a></div></div></section>`));
@@ -102,8 +103,8 @@ write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<secti
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
-const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s)];
+const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://health-education-services.netlify.app/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://health-education-services.netlify.app/sitemap.xml\n');
 
-console.log(`Built ${urls.length + legal.length + 1} pages into dist/`);
+console.log(`Built ${urls.length + 1} pages into dist/`);
