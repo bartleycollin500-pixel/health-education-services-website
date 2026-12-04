@@ -38,7 +38,7 @@ ${faqs.map(([h, qs]) => `<h2>${h}</h2>${qs.map(([q, a]) => `<details class="faq"
 
 // Sign-up for course launch news. Netlify Forms collects these as "notify".
 // prof: preselected profession name, or '' for a chooser.
-const notify = (A, prof, heading) => `<section class="band notify"><div class="wrap"><div class="card notify-card">
+const notify = (A, prof, heading) => `<section class="band notify" id="notify-signup"><div class="wrap"><div class="card notify-card">
 <div><h2>${heading}</h2><p>Leave your email and we'll tell you when new courses and exam prep open${prof ? ` for ${prof.toLowerCase()}` : ''}. We only use it for course news.</p></div>
 <form name="notify" method="POST" action="/notify/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="notify"><p hidden><label>Leave this empty <input name="company"></label></p>
 ${prof ? `<input type="hidden" name="profession" value="${prof}">` : `<label for="nf-p">Profession</label><select id="nf-p" name="profession">${A.map(a => `<option>${a.n}</option>`).join('')}</select>`}

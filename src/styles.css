@@ -115,3 +115,20 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 @media(max-width:600px){.photo.wide img{aspect-ratio:4/3}}
 .nav .btn{padding:0 16px}
 @media(min-width:601px) and (max-width:1360px){.nav{gap:8px 14px}.nav a.l{font-size:14px}.logo{font-size:17px}}
+.home-hero{align-items:start}
+@media(min-width:900px){.home-hero{align-items:center}}
+.picker{margin-top:24px;display:grid;gap:4px;max-width:520px}
+.picker-h{font-size:18px;margin:0 0 6px}
+.picker label{font-weight:700;font-size:14px;margin-top:8px}
+.picker .btn{margin-top:14px;justify-self:start}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pill:hover{border-color:var(--c)}
+.offer{display:flex;flex-direction:column}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.offer p:last-of-type{margin-bottom:16px}
+.goal{display:flex;flex-direction:column;scroll-margin-top:90px}
+.goal .btn{margin-top:auto;align-self:flex-start}
+.goal.on{border:2px solid var(--coral);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.goal p:last-of-type{margin-bottom:16px}
