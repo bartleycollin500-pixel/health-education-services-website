@@ -156,10 +156,20 @@ const roleBar = a => {
   return `<div class="rolebar">${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div>` : ''}${sel}</div>`;
 };
 
+
+// Profession-specific CE cards: [status tag, extra class, title, text (HTML), optional [link text, href]].
+const CE_CARDS = {
+  nurses: [
+    ['Board approval in progress (FL)', '', 'Contact hours for license renewal', 'Florida\'s mandatory renewal topics: Prevention of Medical Errors, Human Trafficking, and Laws and Rules. See the topic list and join the waitlist.', ['Join the waitlist', '/nurses/#notify-signup']],
+    ['Taking requests', ' live', 'Specialty certification prep', 'Exam readiness and clinical review for CCRN, CEN and Med-Surg certification, with a nurse tutor. Not CE.', ['Request a tutor', '/tutoring/']],
+    ['Taking requests', ' live', 'Clinical AI and bedside skills refreshers', 'Practical workshops for individuals and teams on clinical AI and bedside skills. Not CE.', ['Ask about a workshop', '/contact/']],
+  ],
+};
+
 const states = s => {
   const st = STATES[s];
   if (!st) return `<div class="card"><p>State-by-state renewal rules for this profession are coming soon. Until then, check your state board before you enroll, or <a href="#contact">ask us</a>.</p></div>`;
-  return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st"><option value="">Select your state...</option>${Object.keys(st).sort().map(k => `<option value="${k}">${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
+  return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st">${Object.keys(st).sort().map(k => `<option value="${k}"${k === (st.Florida ? 'Florida' : Object.keys(st).sort()[0]) ? ' selected' : ''}>${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
   ${Object.entries(st).sort().map(([k, v]) => `<div class="state-out" data-st="${k}"><h3>${k}</h3><p>${esc(v[0])}</p>${v[1].length ? `<div class="chips">${v[1].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<p class="note">Source: <a href="${v[3]}" rel="noopener" target="_blank">${esc(v[2])}</a>. Checked December 2026. Always confirm with your board before you renew.</p></div>`).join('')}
   <div class="state-out" data-st="other" hidden><p>We're adding more states. For now, check your state board's site, or <a href="#contact">ask us</a> and we'll help.</p></div></div>`;
 };
@@ -178,8 +188,9 @@ const aud = a => {
   ${a.levels ? `<div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
  <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll.</p>
-  <div class="grid3">${a.needs.slice(0, 3).map(n => `<div class="card"><p class="tag-soon">In development</p><h3>${esc(n)}</h3><p>Contact hours and approval status will be listed when the course opens.</p></div>`).join('')}</div>
-  <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div></div></section>
+  <div class="grid3">${(CE_CARDS[a.s] || a.needs.slice(0, 3).map(n => ['In development', '', n, 'Contact hours and approval status will be listed when the course opens.'])).map(([tag, cls, h, p, link]) => `<div class="card"><p class="tag-soon${cls}">${tag}</p><h3>${esc(h)}</h3><p>${p}</p>${link ? `<p style="margin-top:10px"><a href="${link[1]}">${link[0]} &rarr;</a></p>` : ''}</div>`).join('')}</div>
+  <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div>
+  <p class="note">Need ${esc(EX[a.s])} prep or one-on-one tutoring now? <a href="#tutoring">Book tutoring</a> or <a href="/exam-prep/?prof=${a.s}#finder">explore exam prep &rarr;</a></p></div></section>
  <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
  <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${esc(exam)} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>
   <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
