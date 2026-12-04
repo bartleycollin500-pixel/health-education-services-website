@@ -25,7 +25,7 @@
       ok.textContent = 'Thanks, your message was sent. We reply within one business day.';
       form.reset();
     } catch {
-      ok.textContent = 'Sorry, that did not send. Please call (786) 623-7097 or email bartleycollin500@gmail.com.';
+      ok.textContent = 'Sorry, that did not send. Please call (786) 623-7097 or email info@bseducation.org.';
     }
     ok.hidden = false;
   });

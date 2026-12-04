@@ -25,7 +25,7 @@ Every push to `main` then publishes the site automatically. Add your domain in t
 
 ## Before launch
 
-- Contact phone and email are temporary until the company domain exists: (786) 623-7097 and bartleycollin500@gmail.com, in `build.js`, `src/content.js` and `src/site.js`.
+- Contact details: phone (786) 623-7097 and email info@bseducation.org, in `build.js`, `src/content.js` and `src/site.js`.
 - Contact form uses Netlify Forms (form name `contact`). Turn on email notifications in Netlify: Project configuration > Notifications > Emails and webhooks > Form submission notifications.
 - Expert profiles on the About page: fields, photos and resumes.
 - Privacy policy, terms and accessibility statement text.

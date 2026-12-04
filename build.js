@@ -46,7 +46,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <meta property="og:image:alt" content="${SITE}: clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d47">${slug === 'home' ? `
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', description: desc, areaServed: 'US' })}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', email: 'info@bseducation.org', description: desc, areaServed: 'US' })}</script>` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 ${main}
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:bartleycollin500@gmail.com">bartleycollin500@gmail.com</a></p></div>
+  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:info@bseducation.org">info@bseducation.org</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep</a><a href="#tutoring">Tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
