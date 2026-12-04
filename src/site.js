@@ -19,8 +19,9 @@
   if (hst) hst.addEventListener('change', () => {
     sync();
     // Keep the state requirements section below in step.
+    // The state requirements section below follows; a state it doesn't cover yet shows "coming soon".
     const st = document.getElementById('st');
-    if (st && [...st.options].some(o => o.value === hst.value)) { st.value = hst.value; st.dispatchEvent(new Event('change')); }
+    if (st) { st.value = [...st.options].some(o => o.value === hst.value) ? hst.value : 'other'; st.dispatchEvent(new Event('change')); }
   });
 
   // Exam finder filter
@@ -58,6 +59,13 @@
     const show = () => outs.forEach(o => { o.hidden = o.dataset.st !== st.value; });
     show();
     st.addEventListener('change', show);
+    // Picking a state in the lower box updates the top "Your state" filter too.
+    st.addEventListener('change', () => {
+      if (!hst || hst.value === st.value || ![...hst.options].some(o => o.value === st.value)) return;
+      hst.value = st.value; sync();
+    });
+    // Start both boxes on the same state.
+    if (hst && [...st.options].some(o => o.value === hst.value)) { st.value = hst.value; show(); }
   }
 
   // Exam finder: preselect a profession passed as ?prof=
