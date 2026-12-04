@@ -27,7 +27,7 @@ const signin = () => `<section class="band"><div class="wrap">
   <div class="grid3">${roles.map(r => `<div class="card aud" style="--c:${r[1]}"><span class="dot" aria-hidden="true">${r[2]}</span><span><h2 style="font-size:20px">${r[0]}</h2><p>${r[3]}</p><p><b>Inside:</b> ${r[4]}</p><div class="btns" style="margin-top:14px"><a class="btn" href="${r[6]}" aria-label="${r[0]}: sign in">${r[5]}</a></div></span></div>`).join('')}</div>
  </div></section>
  <section class="band mint"><div class="wrap"><h2>New to B&amp;S?</h2>
-  <p class="lead">Create a free account to enroll in courses, exam prep or tutoring. Employers can create an account to set up their organization and invite their team. Staff and administrator accounts are set up by B&amp;S.</p>
+  <p class="lead">Create an account to enroll in courses, exam prep or tutoring. Employers can create an account to set up their organization and invite their team. Staff and administrator accounts are set up by B&amp;S.</p>
   <div class="btns"><a class="btn" href="${links.signup}">Create an account</a><a class="btn ghost" href="#organizations">Training a team? See options</a></div>
   <p class="note">Trouble signing in? <a href="#contact">Contact us</a> or email <a href="mailto:info@bseducation.org">info@bseducation.org</a>.</p>
  </div></section>`;
