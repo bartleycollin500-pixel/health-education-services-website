@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .subnav a{white-space:nowrap;padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 .subnav a:hover,.subnav a[aria-current]{background:var(--mint)}
 @media(max-width:600px){.subnav{position:static}}
-.sec{scroll-margin-top:130px}
+.sec{scroll-margin-top:140px}
 .tag-soon{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0 0 6px}
 .statebox label{font-weight:700}
 .statebox select{max-width:360px}
@@ -231,3 +231,5 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .deep .ai-ex-body .note{color:inherit;opacity:.8}
 .person .bio{font-size:14px;margin-top:6px}
 img.av{object-fit:cover}
+
+.pkg{display:flex;flex-direction:column}.pkg .price{margin-top:auto;padding-top:12px}.pkg-cta{font-weight:700;margin-top:4px}
