@@ -33,7 +33,7 @@ const tutoring = aiStrip => `<section class="band"><div class="wrap">
  <section class="band"><div class="wrap"><h2>What we help with</h2>
   <div class="grid3">${help.map(h => `<div class="card"><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')}</div>
  </div></section>
- <section class="band mint" id="programs"><div class="wrap"><h2>Programs</h2><p class="lead">All sessions are live online. Contact us for pricing.</p>
+ <section class="band mint" id="programs"><div class="wrap"><h2>Programs</h2><p class="lead">All sessions are live online.</p>
   <div class="grid3">${programs.map(p => `<div class="card pkg"><h3>${p[0]}</h3><p><b>${p[1]}</b></p><p>${p[2]}</p>${sel(p[0])}</div>`).join('')}</div>
   <div class="card" id="dnp" style="margin-top:16px"><h3>Graduate and DNP project support</h3><p><b>Led by Collin Bartley, BS, MAEd, MA, EdS</b></p><p>One-on-one guidance for DNP and other graduate nursing students through the scholarly project: developing the research or project proposal, choosing a research design, and analyzing and interpreting your data. Sessions are scheduled around your program's milestones.</p>${sel('Graduate and DNP project support')}</div>
   <div class="btns"><a class="btn" href="/contact/?program=${encodeURIComponent('Free 15-minute consult')}">Book a free 15-min consult</a></div><p class="note">Includes a free 15-minute goal and study plan consult. Pricing is shared on the call.</p>
