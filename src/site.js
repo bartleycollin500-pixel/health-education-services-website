@@ -73,9 +73,32 @@
   if (qp && qs.get('package') && [...qp.options].some(o => o.value === qs.get('package'))) qp.value = qs.get('package');
   if (qn && qs.get('request') === 'syllabus') qn.value = 'Sample syllabus';
 
-  // Contact form: preselect a tutoring program passed as ?program= from the Tutoring page.
-  const pg = document.getElementById('pg'), pq = qs.get('program');
-  if (pg && pq && [...pg.options].some(o => o.value === pq)) { pg.value = pq; const nd = document.getElementById('nd'); if (nd) nd.value = 'Exam prep and tutoring'; }
+  // Contact form: pre-fill from links across the site (?profession= ?interest= ?program= ?package= ?exam=).
+  const cfm = document.getElementById('cf');
+  if (cfm) {
+    const rl = document.getElementById('rl'), nd = document.getElementById('nd'), pg = document.getElementById('pg'), ms = document.getElementById('ms'), b2b = document.getElementById('b2b');
+    const has = (s, v) => s && [...s.options].some(o => o.value === v);
+    const INT = { ce: 'Continuing education', exam: 'Exam prep and tutoring', tutoring: 'Exam prep and tutoring', organizations: 'Training for my organization', organization: 'Training for my organization', syllabus: 'Sample syllabus', enrollment: 'Enrolling in a course or program' };
+    const prof = qs.get('profession'), intr = qs.get('interest'), prog = qs.get('program'), pack = qs.get('package'), ex = qs.get('exam');
+    if (prof) { const o = [...rl.options].find(o => o.dataset.s === prof || o.value === prof); if (o) rl.value = o.value; }
+    const iv = INT[intr] || intr;
+    if (has(nd, iv)) nd.value = iv;
+    let line = '';
+    if (has(pg, prog)) { pg.value = prog; nd.value = 'Exam prep and tutoring'; line = prog === 'Free 15-minute consult' ? "I'd like to book a free 15-minute consult." : `I'm interested in the ${prog} tutoring program.`; }
+    if (pack) { if (!intr) nd.value = 'Training for my organization'; line = `I'd like team pricing and a syllabus for the ${pack} package.`; }
+    if (ex) { if (!intr && !prog) nd.value = 'Exam prep and tutoring'; line = (line ? line + ' ' : '') + `I'm preparing for the ${ex}.`; }
+    if (!line && nd.value === 'Sample syllabus' && intr) line = "I'd like a sample syllabus for my team.";
+    if (!line && intr === 'enrollment') line = "I'd like to create an account and enroll.";
+    if (line && ms && !ms.value) ms.value = line;
+    // Organization fields show only for team requests; the tutoring program only for tutoring.
+    const tut = document.getElementById('tut');
+    const b2bShow = () => {
+      b2b.hidden = !['Training for my organization', 'Sample syllabus'].includes(nd.value);
+      tut.hidden = nd.value !== 'Exam prep and tutoring';
+      if (tut.hidden) pg.value = '';
+    };
+    b2bShow(); nd.addEventListener('change', b2bShow);
+  }
 
   // Exam finder: preselect a profession passed as ?prof=
   const pp = new URLSearchParams(location.search).get('prof');
@@ -90,7 +113,7 @@
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!res.ok) throw new Error(res.status);
       ok.textContent = 'Thanks, your message was sent. We reply within one business day.';
-      form.reset();
+      form.reset(); document.getElementById('nd').dispatchEvent(new Event('change'));
     } catch {
       ok.textContent = 'Sorry, that did not send. Please call (786) 623-7097 or email info@bseducation.org.';
     }

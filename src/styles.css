@@ -233,3 +233,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 img.av{object-fit:cover}
 
 .pkg{display:flex;flex-direction:column}.pkg .price{margin-top:auto;padding-top:12px}.pkg-cta{font-weight:700;margin-top:4px}
+.role-card{align-items:stretch}.role-card .dot{align-self:flex-start}.role-body{display:flex;flex-direction:column;flex:1}.role-btn{margin-top:auto;padding-top:14px}
