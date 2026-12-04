@@ -3,10 +3,25 @@
   // Nursing level tabs
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.lvl');
+  // Profession hero preview card follows the level tab and the state filter.
+  const hst = document.getElementById('hst');
+  const cards = document.querySelectorAll('.pc');
+  const sync = () => {
+    const on = document.querySelector('.tab[aria-pressed=true]');
+    const l = on ? on.dataset.l : '0', st = hst ? hst.value : '';
+    cards.forEach(c => { c.hidden = !(c.dataset.l === l && c.dataset.st === st); });
+  };
   tabs.forEach(t => t.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-pressed', x === t));
     panels.forEach(p => { p.hidden = p.dataset.l !== t.dataset.l; });
+    sync();
   }));
+  if (hst) hst.addEventListener('change', () => {
+    sync();
+    // Keep the state requirements section below in step.
+    const st = document.getElementById('st');
+    if (st && [...st.options].some(o => o.value === hst.value)) { st.value = hst.value; st.dispatchEvent(new Event('change')); }
+  });
 
   // Exam finder filter
   const sel = document.getElementById('prof');

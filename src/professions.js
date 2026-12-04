@@ -97,6 +97,65 @@ const P = {
     ['AI in the OR', 'How instrument tracking and AI video tools are used in surgery, and their limits.']]],
 };
 
+
+// Hours per renewal for the hero preview card, from the verified rules in STATES.
+// Keys: state -> { level or 'all': hours }, plus cycle length in years.
+const HRS = {
+  nurses: { Florida: { LPN: 24, RN: 24 }, Georgia: { LPN: 20, RN: 30 }, Texas: { LPN: 20, RN: 20 }, California: { RN: 30 } },
+  'physical-therapy': { Florida: { all: 24 }, Georgia: { all: 30 }, California: { all: 30 }, 'New York': { all: 36, years: 3 }, Texas: { all: 30 } },
+  'occupational-therapy': { Florida: { all: 26 }, Georgia: { all: 24 } },
+};
+// Per nursing level: [code, exam, AI case]. Other professions use one panel.
+const NLEV = [['LPN', 'NCLEX-PN', 'Check an AI-drafted medication pass reminder against the MAR before you act on it.'],
+  ['RN', 'NCLEX-RN', 'Check an AI-drafted discharge note for medication errors before it reaches the patient.'],
+  ['APN', 'NP boards', 'Compare an AI-suggested differential diagnosis with your own assessment and the evidence.']];
+const IC = {
+  ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  clock: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+const stateOrder = s => { const k = Object.keys(STATES[s] || {}); const launch = ['Florida', 'Georgia'].filter(x => k.includes(x)); return [launch, k.filter(x => !launch.includes(x)).sort()]; };
+
+// Hero preview card: one panel per (level, state); site.js shows the selected one.
+const heroCard = (a, ai) => {
+  const st = STATES[a.s] || {};
+  const [launch, rest] = stateOrder(a.s);
+  const states = [...launch, ...rest];
+  const levels = a.levels ? NLEV.map((l, i) => [i, ...l]) : [[0, a.c, EX[a.s], `${ai[0][0]}: ${ai[0][1]}`]];
+  const defL = a.levels ? 1 : 0, defS = states[0] || '';
+  const panel = ([i, code, exam, aiCase], state) => {
+    const h = state && HRS[a.s] && HRS[a.s][state] ? (HRS[a.s][state][a.levels ? code : 'all']) : null;
+    const yrs = (HRS[a.s] && HRS[a.s][state] && HRS[a.s][state].years) || 2;
+    const topics = state && st[state] ? st[state][1] : [];
+    const done = h ? Math.round(h * 0.7) : 0;
+    const ready = [64, 72, 58][i % 3];
+    const fl = state === 'Florida' && a.s === 'nurses';
+    return `<div class="mock-body pc" data-l="${i}" data-st="${state}"${i === defL && state === defS ? '' : ' hidden'}>
+    <p class="mock-k">My license renewal</p>
+    <div class="mock-row"><b>${state ? state + ' ' : ''}${code}</b>${h ? `<span class="mock-tag">${yrs}-year cycle</span>` : ''}</div>
+    ${h ? `<div class="mock-bar" role="img" aria-label="${done} of ${h} hours complete"><span style="width:${Math.round(done / h * 100)}%"></span></div><p class="mock-num"><b>${done} of ${h}</b> hours</p>
+    ${topics.length ? `<ul class="mock-list">${topics.map((t, j) => `<li${j < topics.length - 1 ? ' class="done"' : ''}>${j < topics.length - 1 ? IC.ok : IC.clock}${esc(t)} <span>${j < topics.length - 1 ? 'Done' : 'In progress'}</span></li>`).join('')}</ul>` : `<p class="mock-num">No specific topics required.</p>`}`
+      : `<p class="mock-num">${state ? `${state} rules for this license are being added. Check your board before you renew.` : 'State renewal rules for this profession are being added.'}</p>`}
+    <p class="mock-appr">${IC.clock}<span>${fl ? 'B&amp;S provider approval with the Florida Board of Nursing: in progress' : 'Approval status is shown on each course before you enroll'}</span></p>
+    <p class="mock-k" style="margin-top:14px">${esc(exam)} prep readiness</p>
+    <div class="mock-bar"><span style="width:${ready}%"></span></div><p class="mock-num"><b>${ready}%</b> on your last practice set</p>
+    <div class="mock-ai"><span class="mock-badge">AI case</span><p>${esc(aiCase)}</p></div>
+   </div>`;
+  };
+  return `<figure class="mock prof-mock" aria-label="Illustrative preview of the B&amp;S learning platform for ${esc(a.n.toLowerCase())}">
+   <div class="mock-top"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>learn.bseducation.org</span></div>
+   ${levels.map(l => (states.length ? states : ['']).map(stt => panel(l, stt)).join('')).join('')}
+   <figcaption>Illustrative preview with sample progress. Individual course approval status is shown prior to enrollment.</figcaption>
+  </figure>`;
+};
+
+// Role tabs (nursing) and a compact state filter under the hero.
+const roleBar = a => {
+  const [launch, rest] = stateOrder(a.s);
+  const sel = launch.length || rest.length ? `<label class="hst"><span>Your state</span><select id="hst">${launch.length ? `<optgroup label="Launch states">${launch.map(k => `<option>${k}</option>`).join('')}</optgroup>` : ''}${rest.length ? `<optgroup label="More states">${rest.map(k => `<option>${k}</option>`).join('')}</optgroup>` : ''}</select></label>` : '';
+  if (!a.levels && !sel) return '';
+  return `<div class="rolebar">${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div>` : ''}${sel}</div>`;
+};
+
 const states = s => {
   const st = STATES[s];
   if (!st) return `<div class="card"><p>State-by-state renewal rules for this profession are coming soon. Until then, check your state board before you enroll, or <a href="#contact">ask us</a>.</p></div>`;
@@ -115,8 +174,8 @@ const aud = a => {
    <form class="switch" action="/who-we-serve/" method="get"><label for="sw">Not a ${one}?</label><select id="sw" name="p"><option value="">Switch profession</option>${A.filter(x => x.s !== a.s).map(x => `<option value="${x.s}">${x.n}</option>`).join('')}</select></form></div>
   <div class="hero split" style="--c:${a.k}"><div><p class="eyebrow">Training for ${esc(who)}</p><h1>CE, ${esc(exam)} prep and clinical AI for ${FOR[a.s]}${team ? `, built${peers}` : ''}</h1>
    <p class="lead">Complete your state renewal hours, pass your exam, or learn practical clinical AI with curriculum built around ${esc(focus)}.</p>
-   <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div></div><div class="big" aria-hidden="true">${a.c}</div></div>
-  ${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div><div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
+   <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div>${roleBar(a)}</div>${heroCard(a, ai)}</div>
+  ${a.levels ? `<div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
  <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll.</p>
   <div class="grid3">${a.needs.slice(0, 3).map(n => `<div class="card"><p class="tag-soon">In development</p><h3>${esc(n)}</h3><p>Contact hours and approval status will be listed when the course opens.</p></div>`).join('')}</div>
