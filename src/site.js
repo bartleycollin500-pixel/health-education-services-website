@@ -93,3 +93,15 @@
 })();
 // Close the mobile menu when clicking outside it.
 document.addEventListener('click', e => { const m = document.querySelector('.menu[open]'); if (m && !m.contains(e.target)) m.removeAttribute('open'); });
+
+// Profession pages: choosing an exam chip updates the "Start ___ prep" button.
+(() => {
+  const cta = document.getElementById('exam-cta');
+  const chips = document.querySelectorAll('.exam-pick [data-exam]');
+  if (!cta || !chips.length) return;
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    cta.textContent = 'Start ' + c.dataset.cta + ' prep';
+    cta.href = cta.dataset.base + '&exam=' + encodeURIComponent(c.dataset.exam) + '#finder';
+  }));
+})();

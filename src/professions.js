@@ -176,6 +176,29 @@ const states = s => {
   <div class="state-out" data-st="other" hidden><p>We're adding more states. For now, check your state board's site, or <a href="#contact">ask us</a> and we'll help.</p></div></div>`;
 };
 
+
+// Team entries: [name, initials, color, focus, bio (1-2 lines, optional), headshot path (optional)].
+// Bios and headshots are added here when Collin sends them.
+
+// Exam chips: default selection and the name used in "Start ___ prep".
+const defExam = a => (a.s === 'nurses' ? a.ex.indexOf('NCLEX-RN') : 0);
+const ctaName = e => ({ 'NP boards (AANP, ANCC)': 'NP board', 'CNA state exams': 'CNA exam', 'Home health aide competency': 'home health aide', 'Regional clinical boards': 'clinical board', 'Praxis Speech-Language Pathology': 'Praxis SLP' })[e] || e;
+
+// "See an example" drawers for AI cases: [before, after, safety check]. Made-up examples only.
+const DRAWER = {
+  nurses: [
+    ['Scattered shift notes: "Rm 12 ok mostly, BP lower this afternoon, gave 1400 meds, wife worried, labs pending, PT saw him."',
+     'An SBAR draft: Situation, post-op day 1, BP down from 124/78 to 98/60 since noon. Background, hip repair, on a new antihypertensive. Assessment, alert, no dizziness, urine output adequate. Recommendation, recheck BP in 1 hour, follow up on the pending BMP, update the provider if systolic drops below 90.',
+     'Check every value and time against the chart and MAR before handoff. AI can drop a detail or invent one, and you own the report.'],
+    ['A discharge medication list in clinical shorthand: "metoprolol 25 mg PO BID, furosemide 20 mg PO daily, hold if SBP < 90."',
+     'A plain-language schedule: "Morning: metoprolol (heart) and furosemide (water pill). Evening: metoprolol. Weigh yourself every morning and call if you gain 3 pounds in a day." Offered in English and Spanish.',
+     'Match every drug, dose and time to the discharge orders, keep it at a readable level, and confirm understanding with teach-back.'],
+    ['A patient with heart failure, type 2 diabetes and a recent fall, and a long list of possible nursing diagnoses.',
+     'A ranked draft: risk for falls, excess fluid volume and risk for unstable blood glucose, each with goals and interventions you can edit.',
+     'Treat it as a starting point. Check it against your assessment, facility policy and current evidence. Your clinical judgment sets the priorities.'],
+  ],
+};
+
 const aud = a => {
   const [who, one, focus, ai] = P[a.s];
   const team = TEAM[a.s];
@@ -196,13 +219,16 @@ const aud = a => {
  <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
  <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${esc(exam)} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>
   <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
-  <div class="chips">${a.ex.map(e => `<span class="chip">${esc(e)}</span>`).join('')}</div>
-  <div class="btns"><a class="btn" href="/exam-prep/?prof=${a.s}#finder">Start ${esc(exam)} prep</a><a class="btn ghost" href="#tutoring">Work with a tutor</a></div></div></section>
+  <p class="exam-pick-h" id="exam-pick-h">Choose your exam</p>
+  <div class="chips exam-pick" role="group" aria-labelledby="exam-pick-h">${a.ex.map((e, i) => `<button type="button" class="chip" data-exam="${esc(e)}" data-cta="${esc(ctaName(e))}" aria-pressed="${i === defExam(a)}">${esc(e)}</button>`).join('')}</div>
+  <div class="btns"><a class="btn" id="exam-cta" data-base="/exam-prep/?prof=${a.s}" href="/exam-prep/?prof=${a.s}&amp;exam=${encodeURIComponent(a.ex[defExam(a)])}#finder">Start ${esc(ctaName(a.ex[defExam(a)]))} prep</a><a class="btn ghost" href="#tutoring">Work with a tutor</a></div>
+  <p class="note">Not ready to enroll? <a href="/${a.s}/#notify-signup">Get 5 free sample questions when they're released &rarr;</a></p></div></section>
  <section class="band deep sec" id="ai"><div class="wrap"><p class="eyebrow">Clinical AI</p><h2>Practical AI for ${a.n.toLowerCase()}</h2><p class="lead">Use AI tools to cut documentation time and make clearer patient materials, without compromising clinical judgment or patient privacy.</p>
-  <ul class="ai-points ai-cases">${ai.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>
-  <div class="btns"><a class="btn" href="#ai-in-healthcare">Explore AI training</a></div></div></section>
+  <ul class="ai-points ai-cases">${ai.map(([t, d], i) => { const x = (DRAWER[a.s] || [])[i]; return x ? `<li><details class="ai-ex"><summary><b>${esc(t)}</b>${esc(d)}<span class="ai-more">See an example</span></summary><div class="ai-ex-body"><p><b>Before</b>${esc(x[0])}</p><p><b>After, with AI</b>${esc(x[1])}</p><p class="ai-safe"><b>Clinical safety check</b>${esc(x[2])}</p><p class="note">Made-up example. Never enter real patient information into an AI tool your employer hasn't approved.</p></div></details></li>` : `<li><b>${esc(t)}</b>${esc(d)}</li>`; }).join('')}</ul>
+  <div class="btns"><a class="btn" href="#ai-in-healthcare">Explore AI training</a></div>
+  <p class="note">Training a team or school cohort? <a href="#organizations">Book a team demo &rarr;</a></p></div></section>
  <section class="band sec" id="team"><div class="wrap"><h2>${team ? `Taught by practicing clinicians` : `Instructors for ${a.n.toLowerCase()}`}</h2>
-  ${team ? `<p class="lead">Courses are written and reviewed by clinicians who hold the license you're working on.</p><div class="grid3">${team.map(t => `<div class="card person"><span class="av" style="background:${t[2]}" aria-hidden="true">${t[1]}</span><div><h3>${t[0]}</h3><p>${t[3]}</p></div></div>`).join('')}</div>` : `<p class="lead">We're recruiting ${esc(who)} to write and teach these courses. Do you work in this field and love to teach? <a href="#contact">Tell us about yourself</a>.</p>`}</div></section>
+  ${team ? `<p class="lead">Courses are written and reviewed by clinicians who hold the license you're working on.</p><div class="grid3">${team.map(t => `<div class="card person">${t[5] ? `<img class="av" src="${t[5]}" alt="" width="56" height="56">` : `<span class="av" style="background:${t[2]}" aria-hidden="true">${t[1]}</span>`}<div><h3>${t[0]}</h3><p>${t[3]}</p>${t[4] ? `<p class="bio">${esc(t[4])}</p>` : ''}</div></div>`).join('')}</div>` : `<p class="lead">We're recruiting ${esc(who)} to write and teach these courses. Do you work in this field and love to teach? <a href="#contact">Tell us about yourself</a>.</p>`}</div></section>
  <section class="band"><div class="wrap"><h2>Training your ${a.n.toLowerCase()} team?</h2><p class="lead">Group pricing, on-site sessions and completion reports.</p><div class="btns"><a class="btn" href="#organizations">Request team training</a></div></div></section>`;
 };
 
