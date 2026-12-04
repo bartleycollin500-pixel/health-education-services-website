@@ -81,15 +81,4 @@ contact:()=>`<section class="band"><div class="wrap form"><h1>Contact us</h1><p 
   <label for="nd">I'm interested in</label><select id="nd" name="interest"><option>Continuing education</option><option>Exam prep and tutoring</option><option>Training for my organization</option></select>
   <label for="ms">Message</label><textarea id="ms" name="message" rows="4"></textarea><div class="btns"><button class="btn" type="submit">Send message</button></div><div id="ok" class="ok" hidden role="status"></div></form></div></section>`
 };
-const CE=['nurses','physical-therapy','occupational-therapy'];
-const aud=a=>`<section class="band"><div class="wrap"><p class="crumb"><a href="#who-we-serve">Who we serve</a> / ${a.n}</p>
-  <div class="hero split" style="--c:${a.k}"><div><h1>${a.n}</h1><p class="lead">${esc(a.who)}</p><div class="btns"><a class="btn" href="#contact">${a.cta}</a><a class="btn ghost" href="#exam-prep">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div></div><div class="big" aria-hidden="true">${a.c}</div></div>
-  ${a.levels?`<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l,i)=>`<button class="tab" data-l="${i}" aria-pressed="${i==1}">${l[0]}</button>`).join('')}</div><div class="card" id="lvl" style="margin-top:14px"></div>`:''}</div></section>
- <section class="band" id="track"><div class="wrap"><h2>Your ${a.n.toLowerCase()} track</h2><p class="lead">Pick what you need. Everything here is built for ${a.n.toLowerCase()}.</p><div class="grid3">
-  <div class="card goal" id="goal-ce"><p class="eyebrow">Continuing education</p><h3>Renewal hours</h3><p>Renewal hours chosen for your license and your state's rules, including required topics. Board provider approval is in progress, and each course will show its status.</p><a class="btn ghost" href="${CE.includes(a.s)?'#resources':`/${a.s}/#notify-signup`}">${CE.includes(a.s)?'See CE rules by state':'Get notified when CE opens'}</a></div>
-  <div class="card goal" id="goal-exam"><p class="eyebrow">Exam prep</p><h3>${esc(a.ex.slice(0,3).join(', '))}</h3><p>Diagnostic test, study plan, practice questions and tutoring mapped to your exam blueprint.</p><a class="btn ghost" href="/exam-prep/?prof=${a.s}#finder">See exam prep</a></div>
-  <div class="card goal" id="goal-ai"><p class="eyebrow">Clinical AI</p><h3>AI for ${a.n.toLowerCase()}</h3><p>The AI tools used in your field, how to check their output, and how to keep patients safe.</p><a class="btn ghost" href="#ai-in-healthcare">See the AI track</a></div></div></div></section>
- <section class="band mint"><div class="wrap"><div class="grid3"><div class="card"><h3>What you need</h3><ul class="list">${li(a.needs)}</ul></div><div class="card"><h3>On this page</h3><ul class="list">${li(a.sec)}</ul></div><div class="card"><h3>Exams we prepare you for</h3><div class="chips">${a.ex.map(e=>`<a class="chip" href="#exam-prep">${esc(e)}</a>`).join('')}</div></div></div></div></section>
- <section class="band"><div class="wrap"><h2>Training your ${a.n.toLowerCase()} team?</h2><p class="lead">Group pricing, on-site sessions and completion reports.</p><div class="btns"><a class="btn" href="#organizations">Request team training</a></div></div></section>`;
-
-module.exports={A,pages,aud,esc};
+module.exports={A,pages,esc};

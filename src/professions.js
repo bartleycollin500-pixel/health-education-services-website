@@ -1,0 +1,132 @@
+// One template for all 14 profession pages. Profession data lives in P below;
+// the shared list (name, code, exams, needs) lives in content.js.
+const { A, esc } = require('./content.js');
+
+// Verified state CE rules (checked Dec 4, 2026 on each board's site). Only Florida and Georgia so far.
+const FL_NURSE = 'https://floridasnursing.gov/registered-nurse-renewal/';
+const STATES = {
+  nurses: {
+    Florida: ['RNs and LPNs complete 24 contact hours every two years: 16 general hours, 2 Prevention of Medical Errors, 2 Florida Laws and Rules, 2 Human Trafficking and 2 Recognizing Impairment in the Workplace (every other renewal). Add 2 hours of Domestic Violence every third renewal and 1 hour of HIV/AIDS before the first renewal.', ['Medical errors', 'Laws and rules', 'Human trafficking', 'Impairment'], 'Florida Board of Nursing', FL_NURSE],
+    Georgia: ['RNs renew every two years with one of several options, such as 30 CE hours from a board-approved provider, national certification, or 500 practice hours verified by an employer. LPNs complete 20 CE hours from a board-approved provider or an accredited RN program. No specific topics are required.', [], 'Georgia Board of Nursing, Rule 410-13', 'https://rules.sos.ga.gov/gac/410-13'],
+  },
+  'physical-therapy': {
+    Florida: ['PTs and PTAs complete 24 contact hours every two years, including 2 hours of Prevention of Medical Errors, plus 1 hour of HIV/AIDS before the first renewal.', ['Medical errors'], 'Florida Board of Physical Therapy', 'https://floridasphysicaltherapy.gov/physical-therapist-renewal/'],
+    Georgia: ['PTs and PTAs complete 30 hours every two years (renewal by December 31 of odd years), including at least 4 hours of Georgia Ethics and Jurisprudence. The board has proposed changes to these rules, so check before you renew.', ['Ethics and jurisprudence'], 'Georgia Board of Physical Therapy, Rule 490-4', 'https://rules.sos.ga.gov/gac/490-4'],
+  },
+  'occupational-therapy': {
+    Florida: ['OTs and OTAs complete 26 contact hours every two years, including 2 hours of Prevention of Medical Errors and 2 hours of Laws and Rules. At least 14 hours must be live, and up to 12 can be home study.', ['Medical errors', 'Laws and rules'], 'Florida Board of Occupational Therapy', 'https://floridasoccupationaltherapy.gov/occupational-therapist-renewal/'],
+    Georgia: ['OTs and OTAs complete 24 hours every two years (licenses expire March 31 of even years), including 12 hours on hands-on patient care and 2 hours of ethics. Up to 12 hours can be online or home study.', ['Ethics', 'Hands-on care'], 'Georgia Board of Occupational Therapy FAQ', 'https://sos.ga.gov/page/occupational-therapy-faq'],
+  },
+};
+
+// Team members who teach each profession today. Everyone else shows "instructors being added".
+const TEAM = {
+  nurses: [['Pearl Bartley, DNP', 'PB', '#0b5d47', 'Nursing'], ['Carmen Bartley, DNP', 'CB', '#1f6fb2', 'Nursing'], ['Collin Bartley, BS, MAEd, MA, EdS', 'CB', '#b4233c', 'Nursing students, study skills and DNP projects']],
+  'physical-therapy': [['Camron Bartley, DPT', 'CB', '#7a4cc2', 'Physical therapy']],
+  'occupational-therapy': [['Kathryn Bartley, MS-OT', 'KB', '#a16207', 'Occupational therapy']],
+};
+
+// Short exam name used in headings.
+const EX = { nurses: 'NCLEX', 'physical-therapy': 'NPTE', 'occupational-therapy': 'NBCOT', pharmacists: 'NAPLEX', 'pharmacy-technicians': 'PTCE', radiology: 'ARRT', phlebotomy: 'phlebotomy certification', 'home-health': 'CNA exam', respiratory: 'NBRC', laboratory: 'ASCP', 'medical-assistants': 'CMA', 'speech-language': 'Praxis', dental: 'NBDHE', surgical: 'CST' };
+
+// Who the headline names.
+const FOR = { nurses: 'nurses', 'physical-therapy': 'PTs and PTAs', 'occupational-therapy': 'OTs and OTAs', pharmacists: 'pharmacists', 'pharmacy-technicians': 'pharmacy technicians', radiology: 'radiologic technologists', phlebotomy: 'phlebotomists', 'home-health': 'home health teams', respiratory: 'respiratory therapists', laboratory: 'lab professionals', 'medical-assistants': 'medical assistants', 'speech-language': 'SLPs', dental: 'dental teams', surgical: 'surgical technologists' };
+
+// [audience, short name for "Not a ___?", clinical focus, [AI use cases]]
+const P = {
+  nurses: ['LPNs, RNs and advanced practice nurses', 'nurse', 'bedside assessment, medication safety, care coordination and nursing scope of practice', [
+    ['Shift handoff and SBAR summaries', 'Organize patient status updates into clear SBAR handoffs, and check that critical changes are not dropped.'],
+    ['Discharge education', 'Turn medication schedules and warning signs into readable handouts, including other languages.'],
+    ['Care plan support', 'Compare nursing diagnoses and evidence-based care pathways for patients with several conditions.']]],
+  'physical-therapy': ['physical therapists and PTAs', 'PT', 'rehab workflows, functional outcome tracking and PT scope of practice', [
+    ['Faster SOAP and progress notes', 'Turn structured session observations into draft evaluations, daily notes and discharge summaries you review and sign.'],
+    ['Home exercise programs', 'Write plain-language exercise instructions matched to literacy level, language and the equipment at home.'],
+    ['Evidence and protocol summaries', 'Summarize clinical practice guidelines and rehab studies for complex cases, then check them against the source.']]],
+  'occupational-therapy': ['occupational therapists and OTAs', 'OT', 'ADL independence, sensory strategies, adaptive equipment and OT scope of practice', [
+    ['Functional goals and evaluations', 'Turn ADL assessments and home safety observations into measurable functional goals.'],
+    ['Activity modifications', 'Brainstorm graded task adaptations and sensory strategies for pediatric, neuro or older adult clients.'],
+    ['Caregiver and school guides', 'Draft jargon-free carryover instructions for families, teachers and care teams.']]],
+  pharmacists: ['pharmacists', 'pharmacist', 'pharmacotherapy, interaction screening, MTM and patient counseling', [
+    ['MTM summaries', 'Organize comprehensive medication reviews and polypharmacy action plans for prescribers and patients.'],
+    ['Literature and guideline summaries', 'Compare trial endpoints, dosing adjustments and guideline updates, then verify against primary sources.'],
+    ['Counseling scripts', 'Write plain-language explanations for high-alert medications, inhalers and injectables.']]],
+  'pharmacy-technicians': ['pharmacy technicians', 'pharmacy technician', 'dispensing accuracy, inventory, sterile compounding and technician scope of practice', [
+    ['Calculation practice', 'Generate dosage and compounding calculation drills with worked answers to check your math.'],
+    ['Inventory and workflow checklists', 'Draft checklists for counts, expiring stock and recalls that your pharmacist reviews.'],
+    ['Spotting AI errors in pharmacy software', 'Learn where automated checks and AI suggestions miss look-alike, sound-alike drugs.']]],
+  radiology: ['radiologic technologists', 'radiologic technologist', 'positioning, radiation safety, image quality and modality protocols', [
+    ['AI image triage', 'How AI flags and prioritizes studies, and what a technologist should still check.'],
+    ['Protocol quick references', 'Turn department protocols into short positioning and technique reference cards.'],
+    ['Patient prep instructions', 'Write clear prep and contrast instructions in plain language and other languages.']]],
+  phlebotomy: ['phlebotomists', 'phlebotomist', 'venipuncture, specimen handling, order of draw and patient safety', [
+    ['Order of draw and tube guides', 'Build quick-reference guides from your lab\'s requirements and check them against the source.'],
+    ['Patient communication', 'Practice calming scripts for anxious, pediatric and hard-stick patients.'],
+    ['Labeling and error prevention', 'How AI-assisted labeling and tracking systems work, and where errors still happen.']]],
+  'home-health': ['home health aides, CNAs, home health nurses and agencies', 'home health worker', 'safe transfers, fall prevention, dementia care and visit documentation', [
+    ['Visit notes', 'Turn quick visit observations into clear notes your supervisor reviews.'],
+    ['Family care instructions', 'Write simple care and safety instructions for families and caregivers.'],
+    ['Remote monitoring alerts', 'What AI-powered monitoring devices flag in the home, and when to call the nurse.']]],
+  respiratory: ['respiratory therapists', 'respiratory therapist', 'mechanical ventilation, ABG interpretation, airway management and pulmonary diagnostics', [
+    ['Ventilator weaning summaries', 'Summarize breathing trial results and ABG trends into clear updates for the ICU team.'],
+    ['COPD and asthma action plans', 'Write personalized inhaler technique steps and zone-based action plans for patients.'],
+    ['Case simulation and review', 'Work through ARDS, neonatal and cardiopulmonary scenarios step by step.']]],
+  laboratory: ['medical laboratory scientists and technicians', 'lab professional', 'quality control, test methods, safety and result reporting', [
+    ['AI in the lab', 'How AI supports digital microscopy and result flagging, and how to verify what it reports.'],
+    ['QC troubleshooting', 'Use AI to organize QC trends and possible causes, then confirm against your procedures.'],
+    ['Procedure summaries', 'Turn long SOPs into short bench references that you check against the source.']]],
+  'medical-assistants': ['medical assistants', 'medical assistant', 'vitals, injections, EKGs, scheduling and patient communication', [
+    ['Ambient scribe basics', 'How AI scribes capture visits, and what the MA should check before the note is signed.'],
+    ['Patient messages', 'Draft clear replies and reminders for the provider to review.'],
+    ['Front-office workflows', 'Use AI for scheduling and intake without exposing patient information.']]],
+  'speech-language': ['speech-language pathologists and SLPAs', 'SLP', 'articulation, dysphagia, AAC and cognitive-communication therapy', [
+    ['Therapy stimuli and word lists', 'Generate age-appropriate targets, minimal pairs and reading passages built around client interests.'],
+    ['Evaluation and IEP reports', 'Turn test scores and language samples into draft reports that are easy for parents to read.'],
+    ['Dysphagia and diet texture handouts', 'Create clear IDDSI-aligned food and liquid guides for patients and caregivers.']]],
+  dental: ['dental hygienists, assistants and dental teams', 'dental professional', 'periodontal care, infection control, radiography and chairside communication', [
+    ['Treatment plan explanations', 'Turn periodontal charting and treatment recommendations into clear summaries for patients.'],
+    ['Insurance narratives', 'Draft clinical narratives for scaling and root planing and other claims, reviewed by the clinician.'],
+    ['Home care guides', 'Customize post-op and oral hygiene instructions for each patient\'s risks.']]],
+  surgical: ['surgical technologists and sterile processing staff', 'surgical technologist', 'sterile technique, instrumentation, case preparation and OR safety', [
+    ['Preference card upkeep', 'Organize surgeon preference cards and flag outdated items for review.'],
+    ['Instrument and procedure study', 'Quiz yourself on instruments and procedure steps with AI-made flashcards you verify.'],
+    ['AI in the OR', 'How instrument tracking and AI video tools are used in surgery, and their limits.']]],
+};
+
+const states = s => {
+  const st = STATES[s];
+  if (!st) return `<div class="card"><p>State-by-state renewal rules for this profession are coming soon. Until then, check your state board before you enroll, or <a href="#contact">ask us</a>.</p></div>`;
+  return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st"><option value="">Select your state...</option>${Object.keys(st).map(k => `<option value="${k}">${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
+  ${Object.entries(st).map(([k, v]) => `<div class="state-out" data-st="${k}"><h3>${k}</h3><p>${esc(v[0])}</p>${v[1].length ? `<div class="chips">${v[1].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<p class="note">Source: <a href="${v[3]}" rel="noopener" target="_blank">${esc(v[2])}</a>. Checked December 2026. Always confirm with your board before you renew.</p></div>`).join('')}
+  <div class="state-out" data-st="other" hidden><p>We're adding more states. For now, check your state board's site, or <a href="#contact">ask us</a> and we'll help.</p></div></div>`;
+};
+
+const aud = a => {
+  const [who, one, focus, ai] = P[a.s];
+  const team = TEAM[a.s];
+  const exam = EX[a.s];
+  const peers = team ? ` with practicing ${a.s === 'nurses' ? 'nurses' : a.c + 's'}` : '';
+  return `<section class="band"><div class="wrap">
+  <div class="crumbbar"><p class="crumb"><a href="#home">Home</a> / <a href="#who-we-serve">Professions</a> / ${a.n}</p>
+   <form class="switch" action="/who-we-serve/" method="get"><label for="sw">Not a ${one}?</label><select id="sw" name="p"><option value="">Switch profession</option>${A.filter(x => x.s !== a.s).map(x => `<option value="${x.s}">${x.n}</option>`).join('')}</select></form></div>
+  <div class="hero split" style="--c:${a.k}"><div><p class="eyebrow">Training for ${esc(who)}</p><h1>CE, ${esc(exam)} prep and clinical AI for ${FOR[a.s]}${team ? `, built${peers}` : ''}</h1>
+   <p class="lead">Complete your state renewal hours, pass your exam, or learn practical clinical AI with curriculum built around ${esc(focus)}.</p>
+   <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div></div><div class="big" aria-hidden="true">${a.c}</div></div>
+  ${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div><div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
+ <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
+ <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll.</p>
+  <div class="grid3">${a.needs.slice(0, 3).map(n => `<div class="card"><p class="tag-soon">In development</p><h3>${esc(n)}</h3><p>Contact hours and approval status will be listed when the course opens.</p></div>`).join('')}</div>
+  <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div></div></section>
+ <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
+ <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${esc(exam)} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>
+  <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
+  <div class="chips">${a.ex.map(e => `<span class="chip">${esc(e)}</span>`).join('')}</div>
+  <div class="btns"><a class="btn" href="/exam-prep/?prof=${a.s}#finder">Start ${esc(exam)} prep</a><a class="btn ghost" href="#tutoring">Work with a tutor</a></div></div></section>
+ <section class="band deep sec" id="ai"><div class="wrap"><p class="eyebrow">Clinical AI</p><h2>Practical AI for ${a.n.toLowerCase()}</h2><p class="lead">Use AI tools to cut documentation time and make clearer patient materials, without compromising clinical judgment or patient privacy.</p>
+  <ul class="ai-points ai-cases">${ai.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>
+  <div class="btns"><a class="btn" href="#ai-in-healthcare">Explore AI training</a></div></div></section>
+ <section class="band sec" id="team"><div class="wrap"><h2>${team ? `Taught by practicing clinicians` : `Instructors for ${a.n.toLowerCase()}`}</h2>
+  ${team ? `<p class="lead">Courses are written and reviewed by clinicians who hold the license you're working on.</p><div class="grid3">${team.map(t => `<div class="card person"><span class="av" style="background:${t[2]}" aria-hidden="true">${t[1]}</span><div><h3>${t[0]}</h3><p>${t[3]}</p></div></div>`).join('')}</div>` : `<p class="lead">We're recruiting ${esc(who)} to write and teach these courses. Do you work in this field and love to teach? <a href="#contact">Tell us about yourself</a>.</p>`}</div></section>
+ <section class="band"><div class="wrap"><h2>Training your ${a.n.toLowerCase()} team?</h2><p class="lead">Group pricing, on-site sessions and completion reports.</p><div class="btns"><a class="btn" href="#organizations">Request team training</a></div></div></section>`;
+};
+
+module.exports = { aud };

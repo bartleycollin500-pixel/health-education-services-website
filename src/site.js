@@ -23,14 +23,27 @@
     pk.addEventListener('submit', e => {
       if (!prof.value) return;
       e.preventDefault();
-      location.href = '/' + prof.value + '/?goal=' + goal.value + '#goal-' + goal.value;
+      location.href = '/' + prof.value + '/?goal=' + goal.value + '#' + goal.value;
     });
   }
 
-  // Profession pages: highlight the goal chosen on the home page.
+  // Profession pages: mark the section chosen on the home page.
   const g = new URLSearchParams(location.search).get('goal');
-  const card = g && document.getElementById('goal-' + g);
-  if (card) card.classList.add('on');
+  const sec = g && document.getElementById(g);
+  if (sec) document.querySelectorAll('.subnav a').forEach(a => { if (a.hash === '#' + g) a.setAttribute('aria-current', 'true'); });
+
+  // Profession pages: switch profession.
+  const sw = document.getElementById('sw');
+  if (sw) sw.addEventListener('change', () => { if (sw.value) location.href = '/' + sw.value + '/'; });
+
+  // Profession pages: state renewal lookup. Without JavaScript every state shows.
+  const st = document.getElementById('st');
+  if (st) {
+    const outs = document.querySelectorAll('.state-out');
+    const show = () => outs.forEach(o => { o.hidden = o.dataset.st !== st.value; });
+    show();
+    st.addEventListener('change', show);
+  }
 
   // Exam finder: preselect a profession passed as ?prof=
   const pp = new URLSearchParams(location.search).get('prof');
