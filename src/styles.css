@@ -151,3 +151,36 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .person{display:flex;gap:14px;align-items:center}
 .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 18px "Red Hat Display",sans-serif}
 .person h3{margin:0 0 2px;font-size:17px}.person p{margin:0}
+
+/* Home hero: platform preview mockup */
+.mock{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 40px -18px rgba(11,93,71,.35);overflow:hidden;max-width:560px;justify-self:center;width:100%}
+.mock-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--mint);font-size:13px;color:var(--soft)}
+.mock-dots{display:flex;gap:6px}.mock-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock-body{padding:20px 22px 22px}
+.mock-k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mock-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:20px}
+.mock-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--green)}
+.mock-bar{height:10px;border-radius:999px;background:var(--mint);margin-top:12px;overflow:hidden}.mock-bar span{display:block;height:100%;background:var(--green);border-radius:inherit}
+.mock-num{font-size:14px;color:var(--soft);margin-top:6px}.mock-num b{color:var(--ink)}
+.mock-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14px}
+.mock-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.mock-list li span{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
+.mock-list svg{width:18px;height:18px;flex:none;color:var(--soft)}.mock-list li.done svg{color:var(--green)}
+.mock-list li:not(.done) span{color:var(--coral);font-weight:700}
+.mock-ai{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--deep);color:#fff;display:flex;gap:12px;align-items:flex-start}
+.mock-ai p{font-size:14px;color:#e8f2ee}
+.mock-badge{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--coral);color:#fff}
+.mock figcaption{font-size:12px;color:var(--soft);padding:0 22px 14px}
+/* Home: "Will my hours count?" trust bar */
+.trust{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);display:grid;gap:10px}
+.trust-h{font-weight:800;font-family:"Red Hat Display",sans-serif;font-size:16px}
+.trust ul{list-style:none;padding:0;margin:0;display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.trust li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft)}
+.trust svg{width:20px;height:20px;flex:none;color:var(--green);margin-top:1px}.trust li.soon svg{color:var(--coral)}
+/* Home: profession pills sit in two balanced rows on desktop */
+@media(min-width:1100px){.pill{white-space:nowrap;padding:0 13px}}
+@media(min-width:900px){.hero.split.home-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}}
+.home-hero h1{font-size:clamp(32px,3.9vw,50px);max-width:20ch}
+.home-hero .lead{margin-top:12px}
+.home-hero .picker{margin-top:18px}
+@media(max-width:480px){.mock-body{padding:16px}.mock-list li{font-size:13px}.mock-list li span{white-space:normal;text-align:right}}

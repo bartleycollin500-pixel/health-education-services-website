@@ -82,7 +82,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
   <a class="logo" href="#home" aria-label="B&amp;S ${SITE}, home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn ghost signin" href="#sign-in">Sign in</a>
-  <a class="btn" href="#contact">Contact us</a>
+  <a class="btn ghost" href="#contact">Contact us</a>
 </nav></header>
 <main id="main">
 ${main}
@@ -122,7 +122,6 @@ for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
   if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
   if (slug === 'organizations') main += employer(A);
-  if (slug === 'home') main = main.replace('<!--home-photo-->', photo('home'));
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
