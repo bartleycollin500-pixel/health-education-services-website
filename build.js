@@ -118,7 +118,7 @@ for (const a of A) {
 }
 
 write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${SITE}`, 'One-on-one and small-group tutoring from clinicians in your profession: licensure and certification exams, retakes, nursing and allied health courses, and clinical skills.', tutoring(aiStrip)));
-write('sign-in', layout('sign-in', `Sign in | ${SITE}`, 'Sign in to the B&S learning platform as a learner, instructor or administrator, or create a learner account.', signin()));
+write('sign-in', layout('sign-in', `Sign in | ${SITE}`, 'Sign in to the B&S learning platform as a participant, employer, staff member or administrator, or create an account.', signin()));
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
 write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A).replace('<div class="big" aria-hidden="true">AI</div>', photo('ai-in-healthcare'))));
 write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
