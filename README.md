@@ -29,5 +29,5 @@ Every push to `main` then publishes the site automatically. Add your domain in t
 - Contact form uses Netlify Forms (form name `contact`). Turn on email notifications in Netlify: Project configuration > Notifications > Emails and webhooks > Form submission notifications.
 - Expert profiles on the About page: fields, photos and resumes.
 - Privacy policy, terms and accessibility statement text.
-- When a custom domain is added, replace `https://health-education-services.netlify.app` in `build.js` (sitemap and robots.txt).
+- The public address is `BASE` in `build.js` (https://bseducation.org). It feeds canonical links, link previews, the sitemap and robots.txt.
 - Confirm exam names and renewal-hour figures.
