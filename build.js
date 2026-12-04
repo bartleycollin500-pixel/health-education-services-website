@@ -26,6 +26,7 @@ const toPaths = html => html
 
 const { tutoring } = require('./src/tutoring.js');
 const { photo, P } = require('./src/photos.js');
+const { signin } = require('./src/signin.js');
 const nav = [['who-we-serve', 'Who we serve'], ['exam-prep', 'Exam prep'], ['tutoring', 'Tutoring'],['services', 'Services'], ['organizations', 'Organizations'], ['resources', 'Resources'], ['about', 'About']];
 
 const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
@@ -59,6 +60,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <header class="band"><nav class="wrap nav" aria-label="Main">
   <a class="logo" href="#home" aria-label="B&amp;S ${SITE}, home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
+  <a class="btn ghost signin" href="#sign-in">Sign in</a>
   <a class="btn" href="#contact">Contact us</a>
 </nav></header>
 <main id="main">
@@ -68,7 +70,7 @@ ${main}
   <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:info@bseducation.org">info@bseducation.org</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep</a><a href="#tutoring">Tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
-  <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
+  <div><b>Company</b><a href="#sign-in">Sign in to the learning platform</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
 </div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
 <script src="/site.js" defer></script>
 </body>
@@ -116,6 +118,7 @@ for (const a of A) {
 }
 
 write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${SITE}`, 'One-on-one and small-group tutoring from clinicians in your profession: licensure and certification exams, retakes, nursing and allied health courses, and clinical skills.', tutoring(aiStrip)));
+write('sign-in', layout('sign-in', `Sign in | ${SITE}`, 'Sign in to the B&S learning platform as a participant, employer, staff member or administrator, or create an account.', signin()));
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
 write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A).replace('<div class="big" aria-hidden="true">AI</div>', photo('ai-in-healthcare'))));
 write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
@@ -133,7 +136,7 @@ write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<secti
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
-const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq', 'ai-in-healthcare', 'tutoring'];
+const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq', 'ai-in-healthcare', 'tutoring', 'sign-in'];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${BASE}/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 
