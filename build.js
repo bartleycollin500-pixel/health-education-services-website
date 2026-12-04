@@ -25,6 +25,7 @@ const toPaths = html => html
   .replace(/href="@@MAIN"/g, 'href="#main"');
 
 const { tutoring } = require('./src/tutoring.js');
+const { photo, P } = require('./src/photos.js');
 const nav = [['who-we-serve', 'Who we serve'], ['exam-prep', 'Exam prep'], ['tutoring', 'Tutoring'],['services', 'Services'], ['organizations', 'Organizations'], ['resources', 'Resources'], ['about', 'About']];
 
 const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
@@ -98,11 +99,13 @@ for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
   if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
   if (slug === 'organizations') main += employer(A);
+  if (slug === 'home') main = main.replace('<div class="badges">', photo('home', [16, 7], 'wide') + '<div class="badges">');
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
 for (const a of A) {
   let main = aud(a);
+  if (P[a.s]) main = main.replace(`<div class="big" aria-hidden="true">${a.c}</div>`, photo(a.s));
   if (a.levels) {
     // Render every level panel; site.js shows one at a time.
     const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
@@ -114,7 +117,7 @@ for (const a of A) {
 
 write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${SITE}`, 'One-on-one and small-group tutoring from clinicians in your profession: licensure and certification exams, retakes, nursing and allied health courses, and clinical skills.', tutoring(aiStrip)));
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
-write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A)));
+write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A).replace('<div class="big" aria-hidden="true">AI</div>', photo('ai-in-healthcare'))));
 write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
 write('notify/thanks', layout('notify', `You're on the list | ${SITE}`, 'Sign-up confirmed', notifyThanks));
 

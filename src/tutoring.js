@@ -1,4 +1,5 @@
 // Tutoring for healthcare students and professionals (its own program, separate from exam prep courses).
+const { photo } = require('./photos.js');
 const tutors = [
   ['Nursing', '#0b5d47', 'RN', 'Pearl Bartley, DNP and Carmen Bartley, DNP', 'NCLEX-RN and NCLEX-PN, nursing school courses, care plans and clinical judgment.'],
   ['Physical therapy', '#1f6fb2', 'PT', 'Camron Bartley, DPT', 'NPTE for PTs and PTAs, PT program coursework and clinical reasoning.'],
@@ -25,6 +26,7 @@ const tutoring = aiStrip => `<section class="band"><div class="wrap">
   <h1>One-on-one tutoring from clinicians and educators in your field</h1>
   <p class="lead">For nursing and allied health students, new graduates and working professionals. Content tutoring comes from a clinician who holds the license you're working toward, and study-skills coaching from an educator who has worked with nursing students at every level. Sessions are live online, scheduled around classes and shifts.</p>
   <div class="btns"><a class="btn" href="#contact">Book a tutoring session</a><a class="btn ghost" href="/tutoring/#programs">See programs</a></div>
+  ${photo('tutoring', [16, 7], 'wide')}
  </div></section>
  <section class="band mint"><div class="wrap"><h2>Who tutors you</h2><p class="lead">You're matched with a tutor from your own field.</p>
   <div class="grid3">${tutors.map(t => `<div class="card aud" style="--c:${t[1]}"><span class="dot" aria-hidden="true">${t[2]}</span><span><h3>${t[0]}</h3><p><b>${t[3]}</b></p><p>${t[4]}</p></span></div>`).join('')}</div>
