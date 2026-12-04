@@ -1,18 +1,24 @@
 // Sign-in hub: the website is the front door to the B&S learning platform.
-// Each role has its own sign-in address on the platform. Set ROUTES_LIVE to
-// true once the platform's role routes are published; until then every
-// button opens the platform's home page.
+// Each role has its own sign-in address on the platform. PORTAL_LIVE gates all
+// of them: while it is false, every button goes to the contact form.
 const LEARN = 'https://learn.bseducation.org';
+const PORTAL_LIVE = false; // flip to true once learn.bseducation.org is live
 const ROUTES_LIVE = true;
-const SIGNUP_LIVE = false;
-const route = q => ROUTES_LIVE ? `${LEARN}/#/signin${q}` : `${LEARN}/`;
+const SIGNUP_LIVE = false; // flip to true once self-serve sign-up works on the platform
+
+// Until the portal is live, every button goes to the contact form.
+const fallback = '/contact/?interest=enrollment';
+const route = q => {
+  if (!PORTAL_LIVE) return fallback;
+  return ROUTES_LIVE ? `${LEARN}/#/signin${q}` : `${LEARN}/`;
+};
+
 const links = {
   participant: route(''),
   employer: route('?role=employer'),
   staff: route('?role=staff'),
   admin: route('?role=admin'),
-  // Self-serve sign-up waits for real accounts on the platform (Supabase). Until then it goes to the contact form.
-  signup: SIGNUP_LIVE ? route('?new') : '/contact/?interest=enrollment',
+  signup: (PORTAL_LIVE && SIGNUP_LIVE) ? route('?new') : fallback,
 };
 
 const roles = [
@@ -25,7 +31,7 @@ const roles = [
 const signin = () => `<section class="band"><div class="wrap">
   <p class="eyebrow">B&amp;S learning platform</p>
   <h1>Sign in</h1>
-  <p class="lead">Everything you're enrolled in lives on our learning platform. Choose your account type below to sign in. We email you a secure sign-in link, so there's no password to remember.</p>
+  <p class="lead">${PORTAL_LIVE ? "Everything you're enrolled in lives on our learning platform. Choose your account type below to sign in. We email you a secure sign-in link, so there's no password to remember." : "Our learning platform opens soon. Until then, choose your account type below and we'll get you set up and enrolled."}</p>
   <div class="grid3">${roles.map(r => `<div class="card aud role-card" style="--c:${r[1]}"><span class="dot" aria-hidden="true">${r[2]}</span><span class="role-body"><h2 style="font-size:20px">${r[0]}</h2><p>${r[3]}</p><p><b>Inside:</b> ${r[4]}</p><div class="btns role-btn"><a class="btn" href="${r[6]}" aria-label="${r[0]}: sign in">${r[5]}</a></div></span></div>`).join('')}</div>
  </div></section>
  <section class="band mint"><div class="wrap"><h2>New to B&amp;S?</h2>
