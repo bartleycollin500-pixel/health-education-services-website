@@ -139,7 +139,7 @@ for (const a of A) {
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
 
-write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${SITE}`, 'One-on-one and small-group tutoring from clinicians in your profession: licensure and certification exams, retakes, nursing and allied health courses, and clinical skills.', tutoring(aiStrip)));
+write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${SITE}`, 'One-on-one and small-group tutoring from clinicians in your profession: licensure and certification exams, retakes, nursing and allied health courses, and clinical skills.', tutoring(aiStrip) + notify(A, '', 'Get the free sample diagnostic when it\'s ready').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="Tutoring sample diagnostic"><label for="nf-p">')));
 write('sign-in', layout('sign-in', `Sign in | ${SITE}`, 'Sign in to the B&S learning platform as a participant, employer, staff member or administrator, or create an account.', signin()));
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
 write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A).replace('<div class="big" aria-hidden="true">AI</div>', photo('ai-in-healthcare'))));
