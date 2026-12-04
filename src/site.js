@@ -68,6 +68,11 @@
     if (hst && [...st.options].some(o => o.value === hst.value)) { st.value = hst.value; show(); }
   }
 
+  // Organizations quote form: preselect the package or request type from the link that was clicked.
+  const qs = new URLSearchParams(location.search), qp = document.getElementById('q-pkg'), qn = document.getElementById('q-need');
+  if (qp && qs.get('package') && [...qp.options].some(o => o.value === qs.get('package'))) qp.value = qs.get('package');
+  if (qn && qs.get('request') === 'syllabus') qn.value = 'Sample syllabus';
+
   // Exam finder: preselect a profession passed as ?prof=
   const pp = new URLSearchParams(location.search).get('prof');
   if (sel && pp && [...sel.options].some(o => o.value === pp)) { sel.value = pp; sel.dispatchEvent(new Event('change')); }
