@@ -20,6 +20,29 @@ const li=x=>x.map(i=>`<li>${esc(i)}</li>`).join('');
 const formats=[['One-on-one tutoring','A licensed clinician in your field, scheduled around your shifts.'],['Small-group cohorts','Six to ten learners, live weekly sessions over four to eight weeks.'],['Question banks and practice exams','Timed, exam-style questions with explained answers and a score report.'],['Review boot camps','Two- to three-day intensives in the final weeks before test day.']];
 // Shorter names for the home page profession pills, so all 14 fit in two rows.
 const SHORT={'pharmacy-technicians':'Pharmacy techs',radiology:'Radiology techs','home-health':'Home health',respiratory:'Respiratory therapy',laboratory:'Lab professionals','speech-language':'Speech-language',dental:'Dental hygiene',surgical:'Surgical techs','occupational-therapy':'Occupational therapy'};
+// Home hero preview card: sample renewal trackers (made-up progress, real Florida required topics
+// as checked on the board sites Dec 4, 2026). Tabs are switched by site.js; without JS the RN panel shows.
+const OK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CLOCK='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const TRACK=[
+ ['rn','RN','Florida RN',18,24,'contact hours',[['Prevention of Medical Errors','2 h',1],['Florida Laws and Rules','2 h',1],['Human Trafficking','2 h',1],['Recognizing Impairment in the Workplace','In progress',0]],'Check an AI-drafted discharge note for medication errors before it reaches the patient.'],
+ ['pt','PT','Florida PT',20,24,'contact hours',[['Prevention of Medical Errors','2 h',1],['General PT hours','18 of 22 h',0]],'Review an AI-generated home exercise program for contraindications before you share it.'],
+ ['ot','OT','Florida OT',16,26,'contact hours',[['Prevention of Medical Errors','2 h',1],['Florida Laws and Rules','2 h',1],['Live hours (14 required)','10 of 14 h',0]],'Check an AI-drafted progress note against your documentation standards.'],
+];
+const MOCK=`<figure class="mock" aria-label="Illustrative renewal tracker on the B&amp;S learning platform">
+   <div class="mock-top"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>learn.bseducation.org</span></div>
+   <div class="mock-tabs" role="tablist" aria-label="Choose a license">${TRACK.map((t,i)=>`<button type="button" role="tab" id="mt-${t[0]}" aria-controls="mp-${t[0]}" aria-selected="${i===0}"${i?' tabindex="-1"':''}>${t[1]}</button>`).join('')}</div>
+   ${TRACK.map((t,i)=>`<div class="mock-body" role="tabpanel" id="mp-${t[0]}" aria-labelledby="mt-${t[0]}"${i?' hidden':''}>
+    <p class="mock-k">My license renewal</p>
+    <div class="mock-row"><b>${t[2]}</b><span class="mock-tag">2-year cycle</span></div>
+    <div class="mock-bar" role="img" aria-label="${t[3]} of ${t[4]} ${t[5]} complete"><span style="width:${Math.round(t[3]/t[4]*100)}%"></span></div>
+    <p class="mock-num"><b>${t[3]} of ${t[4]}</b> ${t[5]}</p>
+    <p class="mock-k" style="margin-top:16px">Florida requirements</p>
+    <ul class="mock-list">${t[6].map(r=>`<li${r[2]?' class="done"':''}>${r[2]?OK:CLOCK}${r[0]} <span>${r[1]}</span></li>`).join('')}</ul>
+    <div class="mock-ai"><span class="mock-badge">AI case</span><p>${t[7]}</p></div>
+   </div>`).join('')}
+   <figcaption>Illustrative Florida renewal tracker preview. Individual course approval status is shown prior to enrollment.</figcaption>
+  </figure>`;
 const pages={
 home:()=>`<section class="band"><div class="wrap hero split home-hero">
   <div><p class="eyebrow">Clinician-built training for 14 healthcare professions</p><h1>Continuing education, exam prep and clinical AI built for your license</h1><p class="lead">Earn renewal hours, prepare for your boards and <a href="#ai-in-healthcare">learn to use AI tools safely in your daily work</a>, from charting and care plans to medication checks. Every program is built by clinicians in your discipline and matched to your state's renewal rules.</p>
@@ -27,24 +50,7 @@ home:()=>`<section class="band"><div class="wrap hero split home-hero">
    <label for="pk-prof">Your profession</label><select id="pk-prof" name="profession" required><option value="">Select your profession...</option>${A.map(a=>`<option value="${a.s}">${a.n} (${a.c})</option>`).join('')}</select>
    <label for="pk-goal">What do you need?</label><select id="pk-goal" name="goal"><option value="ce">License renewal and CE hours</option><option value="exam">Licensing or certification exam prep</option><option value="ai">Clinical AI for my role</option></select>
    <button class="btn" type="submit" id="pk-go">View my track &rarr;</button></form></div>
-  <figure class="mock" aria-label="Sample preview of a renewal tracker on the B&amp;S learning platform">
-   <div class="mock-top"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>learn.bseducation.org</span></div>
-   <div class="mock-body">
-    <p class="mock-k">My license renewal</p>
-    <div class="mock-row"><b>Florida RN</b><span class="mock-tag">2-year cycle</span></div>
-    <div class="mock-bar" role="img" aria-label="18 of 24 contact hours complete"><span style="width:75%"></span></div>
-    <p class="mock-num"><b>18 of 24</b> contact hours</p>
-    <p class="mock-k" style="margin-top:16px">Florida required topics</p>
-    <ul class="mock-list">
-     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Prevention of Medical Errors <span>2 h</span></li>
-     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Florida Laws and Rules <span>2 h</span></li>
-     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Human Trafficking <span>2 h</span></li>
-     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recognizing Impairment in the Workplace <span>In progress</span></li>
-    </ul>
-    <div class="mock-ai"><span class="mock-badge">AI case</span><p>Check an AI-drafted discharge note for medication errors before it reaches the patient.</p></div>
-   </div>
-   <figcaption>Sample preview with made-up data. Our learning platform is in development.</figcaption>
-  </figure></div>
+  ${MOCK}</div>
   <div class="wrap"><nav class="pills" aria-label="Professions">${A.map(a=>`<a class="pill" href="#${a.s}" style="--c:${a.k}"><i aria-hidden="true"></i>${SHORT[a.s]||a.n}</a>`).join('')}</nav></div>
   <div class="wrap"><div class="trust" role="region" aria-label="Will my hours count?"><p class="trust-h">Will my hours count?</p><ul>
    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built to Florida and Georgia renewal rules, checked against each state board's published requirements</span></li>
@@ -63,7 +69,7 @@ home:()=>`<section class="band"><div class="wrap hero split home-hero">
  <section class="band deep"><div class="wrap"><div class="ai-lead"><div><p class="eyebrow">Leading every course</p><h2>AI in healthcare, built into everything we teach</h2><p class="lead">AI is changing documentation, imaging, pharmacy and patient monitoring. Our clinician-taught AI track leads the way, and AI runs alongside every course and exam prep plan, so you practice applying it in your own role.</p><div class="btns"><a class="btn" href="#ai-in-healthcare">Explore the AI track</a></div></div>
   <ul class="ai-points"><li><b>Core for every role</b>Safety, privacy, bias and spotting AI errors</li><li><b>Built for your profession</b>Nursing documentation, pharmacy counseling, therapy progress notes, imaging and lab workflows</li><li><b>Woven into every course</b>Applied AI cases in CE and exam prep</li></ul></div></div></section>
  <section class="band mint"><div class="wrap"><h2>Preparing for a licensing or certification exam?</h2><p class="lead">Start with a free diagnostic, then get a study plan and a tutor who works in your field.</p>
-  <div class="chips">${['NCLEX-RN','NCLEX-PN','NPTE','NBCOT','NAPLEX','PTCE','ARRT','NBRC','ASCP','CMA','Praxis SLP','NBDHE','CST'].map(e=>`<a class="chip" href="#exam-prep">${e}</a>`).join('')}</div>
+  <div class="chips">${['NCLEX-RN','NCLEX-PN','NPTE','NBCOT','NAPLEX','PTCE','ARRT','Phlebotomy (NHA CPT)','CNA','NBRC','ASCP','CMA','Praxis SLP','NBDHE','CST'].map(e=>`<a class="chip" href="#exam-prep">${e}</a>`).join('')}</div>
   <div class="btns"><a class="btn" href="#exam-prep">Take a free practice quiz</a></div></div></section>
  <section class="band"><div class="wrap"><h2>Training your whole team?</h2><p class="lead">Hospitals, clinics, home health agencies and schools get group pricing, custom programs and reporting on who completed what.</p><div class="btns"><a class="btn" href="#organizations">Book a consultation</a></div></div></section>`,
 'who-we-serve':()=>`<section class="band"><div class="wrap"><h1>Who we serve</h1><p class="lead">Fourteen professions, each with its own courses, renewal hours and exam prep.</p><div class="grid3">${A.map(a=>`<a class="card aud" href="#${a.s}" style="--c:${a.k}"><span class="dot">${a.c.length>4?a.c.slice(0,4):a.c}</span><span><h3>${a.n}</h3><p>${esc(a.who)}</p></span></a>`).join('')}</div></div></section>`,

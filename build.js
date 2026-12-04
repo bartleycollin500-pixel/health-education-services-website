@@ -82,7 +82,9 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
   <a class="logo" href="#home" aria-label="B&amp;S ${SITE}, home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn ghost signin" href="#sign-in">Sign in</a>
-  <a class="btn ghost" href="#contact">Contact us</a>
+  <a class="btn ghost contact" href="#contact">Contact us</a>
+  <details class="menu"><summary aria-label="Menu"><span aria-hidden="true">&#9776;</span></summary><div class="menu-panel">
+  ${nav.map(([s, n]) => `<a href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="#contact">Contact us</a></div></details>
 </nav></header>
 <main id="main">
 ${main}
@@ -92,7 +94,7 @@ ${main}
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep</a><a href="#tutoring">Tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#sign-in">Sign in to the learning platform</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#security">Security &amp; Data Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
-</div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
+</div><p class="wrap note">&copy; ${new Date().getFullYear()} B&amp;S ${SITE}</p></footer>
 <script src="/site.js" defer></script>
 </body>
 </html>
