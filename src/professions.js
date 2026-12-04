@@ -113,7 +113,9 @@ const IC = {
   ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   clock: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
-const stateOrder = s => { const k = Object.keys(STATES[s] || {}); const launch = ['Florida', 'Georgia'].filter(x => k.includes(x)); return [launch, k.filter(x => !launch.includes(x)).sort()]; };
+// Professions without verified rules still get the state filter, with these states.
+const DEFAULT_STATES = ['Florida', 'Georgia', 'California', 'New York', 'Texas'];
+const stateOrder = s => { const k = STATES[s] ? Object.keys(STATES[s]) : DEFAULT_STATES; const launch = ['Florida', 'Georgia'].filter(x => k.includes(x)); return [launch, k.filter(x => !launch.includes(x)).sort()]; };
 
 // Hero preview card: one panel per (level, state); site.js shows the selected one.
 const heroCard = (a, ai) => {
@@ -134,7 +136,7 @@ const heroCard = (a, ai) => {
     <div class="mock-row"><b>${state ? state + ' ' : ''}${code}</b>${h ? `<span class="mock-tag">${yrs}-year cycle</span>` : ''}</div>
     ${h ? `<div class="mock-bar" role="img" aria-label="${done} of ${h} hours complete"><span style="width:${Math.round(done / h * 100)}%"></span></div><p class="mock-num"><b>${done} of ${h}</b> hours</p>
     ${topics.length ? `<ul class="mock-list">${topics.map((t, j) => `<li${j < topics.length - 1 ? ' class="done"' : ''}>${j < topics.length - 1 ? IC.ok : IC.clock}${esc(t)} <span>${j < topics.length - 1 ? 'Done' : 'In progress'}</span></li>`).join('')}</ul>` : `<p class="mock-num">No specific topics required.</p>`}`
-      : `<p class="mock-num">${state ? `${state} rules for this license are being added. Check your board before you renew.` : 'State renewal rules for this profession are being added.'}</p>`}
+      : `<p class="mock-num">${state ? `${state} renewal rules for ${a.levels ? code + 's' : FOR[a.s]} are being added. Check your board before you renew.` : 'State renewal rules for this profession are being added.'}</p>`}
     <p class="mock-appr">${IC.clock}<span>${fl ? 'B&amp;S provider approval with the Florida Board of Nursing: in progress' : 'Approval status is shown on each course before you enroll'}</span></p>
     <p class="mock-k" style="margin-top:14px">${esc(exam)} prep readiness</p>
     <div class="mock-bar"><span style="width:${ready}%"></span></div><p class="mock-num"><b>${ready}%</b> on your last practice set</p>
@@ -187,7 +189,7 @@ const aud = a => {
    <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div>${roleBar(a)}</div>${heroCard(a, ai)}</div>
   ${a.levels ? `<div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
- <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll.</p>
+ <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. ${a.s === 'nurses' ? "We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll." : "We're pursuing board provider approval across disciplines, and each course will show its approval status before you enroll."}</p>
   <div class="grid3">${(CE_CARDS[a.s] || a.needs.slice(0, 3).map(n => ['In development', '', n, 'Contact hours and approval status will be listed when the course opens.'])).map(([tag, cls, h, p, link]) => `<div class="card"><p class="tag-soon${cls}">${tag}</p><h3>${esc(h)}</h3><p>${p}</p>${link ? `<p style="margin-top:10px"><a href="${link[1]}">${link[0]} &rarr;</a></p>` : ''}</div>`).join('')}</div>
   <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div>
   <p class="note">Need ${esc(EX[a.s])} prep or one-on-one tutoring now? <a href="#tutoring">Book tutoring</a> or <a href="/exam-prep/?prof=${a.s}#finder">explore exam prep &rarr;</a></p></div></section>
