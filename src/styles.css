@@ -184,3 +184,24 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .home-hero .lead{margin-top:12px}
 .home-hero .picker{margin-top:18px}
 @media(max-width:480px){.mock-body{padding:16px}.mock-list li{font-size:13px}.mock-list li span{white-space:normal;text-align:right}}
+
+/* Mobile header: logo, Sign in and a menu button on one row */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;font-size:22px;line-height:1}
+.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:8px;display:grid}
+.menu-panel a{padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
+.menu-panel a:hover,.menu-panel a[aria-current]{background:var(--mint)}
+@media(max-width:1199px){.nav{flex-wrap:nowrap;gap:10px}.nav a.l,.nav .contact{display:none}.menu{display:block}.logo{font-size:16px;min-width:0}.nav .signin{padding:0 14px}}
+@media(max-width:420px){.logo{font-size:0;gap:0}}
+/* Home hero preview: license tabs */
+.mock-tabs{display:flex;gap:6px;padding:12px 22px 0}
+.mock-tabs button{font:700 13px "Red Hat Text",sans-serif;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.mock-tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.mock-body[hidden]{display:none}
+@media(max-width:480px){.mock-tabs{padding:12px 16px 0}}
+
+/* Home exam chips: link to each profession's exam prep; two even rows on desktop */
+.exam-chips .chip{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+.exam-chips .chip:hover{border-color:var(--green)}
+@media(min-width:1000px){.exam-chips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}.exam-chips .chip{padding:0 8px;white-space:nowrap}}

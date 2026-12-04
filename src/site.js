@@ -65,3 +65,16 @@
     ok.hidden = false;
   });
 }
+
+// Home hero preview: switch between license tabs (arrow keys move between tabs).
+(() => {
+  const tabs = [...document.querySelectorAll('.mock-tabs [role=tab]')];
+  if (!tabs.length) return;
+  const pick = t => tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } });
+  });
+})();
+// Close the mobile menu when clicking outside it.
+document.addEventListener('click', e => { const m = document.querySelector('.menu[open]'); if (m && !m.contains(e.target)) m.removeAttribute('open'); });
