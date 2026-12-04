@@ -90,8 +90,13 @@
     if (!line && nd.value === 'Sample syllabus' && intr) line = "I'd like a sample syllabus for my team.";
     if (!line && intr === 'enrollment') line = "I'd like to create an account and enroll.";
     if (line && ms && !ms.value) ms.value = line;
-    // Organization fields show only for team requests.
-    const b2bShow = () => { b2b.hidden = !['Training for my organization', 'Sample syllabus'].includes(nd.value); };
+    // Organization fields show only for team requests; the tutoring program only for tutoring.
+    const tut = document.getElementById('tut');
+    const b2bShow = () => {
+      b2b.hidden = !['Training for my organization', 'Sample syllabus'].includes(nd.value);
+      tut.hidden = nd.value !== 'Exam prep and tutoring';
+      if (tut.hidden) pg.value = '';
+    };
     b2bShow(); nd.addEventListener('change', b2bShow);
   }
 
