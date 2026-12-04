@@ -3,7 +3,7 @@
 // true once the platform's role routes are published; until then every
 // button opens the platform's home page.
 const LEARN = 'https://learn.bseducation.org';
-const ROUTES_LIVE = false;
+const ROUTES_LIVE = true;
 const route = q => ROUTES_LIVE ? `${LEARN}/#/signin${q}` : `${LEARN}/`;
 const links = {
   participant: route(''),
