@@ -14,6 +14,28 @@
     document.querySelectorAll('#exams tr').forEach(r => { r.hidden = !!sel.value && r.dataset.prof !== sel.value; });
   });
 
+  // Home role picker: go to the profession's page, with the chosen goal highlighted.
+  const pk = document.getElementById('picker');
+  if (pk) {
+    const prof = document.getElementById('pk-prof'), goal = document.getElementById('pk-goal'), go = document.getElementById('pk-go');
+    const label = () => { const o = prof.selectedOptions[0]; go.innerHTML = (prof.value ? 'View the ' + o.textContent.replace(/ \(.*\)$/, '') + ' track' : 'View my track') + ' &rarr;'; };
+    prof.addEventListener('change', label);
+    pk.addEventListener('submit', e => {
+      if (!prof.value) return;
+      e.preventDefault();
+      location.href = '/' + prof.value + '/?goal=' + goal.value + '#goal-' + goal.value;
+    });
+  }
+
+  // Profession pages: highlight the goal chosen on the home page.
+  const g = new URLSearchParams(location.search).get('goal');
+  const card = g && document.getElementById('goal-' + g);
+  if (card) card.classList.add('on');
+
+  // Exam finder: preselect a profession passed as ?prof=
+  const pp = new URLSearchParams(location.search).get('prof');
+  if (sel && pp && [...sel.options].some(o => o.value === pp)) { sel.value = pp; sel.dispatchEvent(new Event('change')); }
+
   // Contact form: submits to Netlify Forms in the background and shows a confirmation.
   const form = document.getElementById('cf');
   if (form) form.addEventListener('submit', async e => {

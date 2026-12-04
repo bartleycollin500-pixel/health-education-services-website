@@ -101,7 +101,7 @@ for (const [slug, [title, desc]] of Object.entries(meta)) {
   let main = pages[slug]();
   if (slug === 'exam-prep') main = main.replace('<tbody id="exams"></tbody>', `<tbody id="exams">${examRows}</tbody>`) + aiStrip('Your study plan includes how AI tools show up in real practice, so you are ready for the job, not just test day.') + notify(A, '', 'Get notified when exam prep opens');
   if (slug === 'organizations') main += employer(A);
-  if (slug === 'home') main = main.replace('<div class="badges">', photo('home', [16, 7], 'wide') + '<div class="badges">');
+  if (slug === 'home') main = main.replace('<!--home-photo-->', photo('home'));
   write(slug === 'home' ? '' : slug, layout(slug, title, desc, main));
 }
 
