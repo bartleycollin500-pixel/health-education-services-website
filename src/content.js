@@ -18,15 +18,40 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const badge=a=>`<a class="badge" href="#${a.s}" style="--c:${a.k}"><b>${a.c}</b><span>${a.n}</span></a>`;
 const li=x=>x.map(i=>`<li>${esc(i)}</li>`).join('');
 const formats=[['One-on-one tutoring','A licensed clinician in your field, scheduled around your shifts.'],['Small-group cohorts','Six to ten learners, live weekly sessions over four to eight weeks.'],['Question banks and practice exams','Timed, exam-style questions with explained answers and a score report.'],['Review boot camps','Two- to three-day intensives in the final weeks before test day.']];
+// Shorter names for the home page profession pills, so all 14 fit in two rows.
+const SHORT={'pharmacy-technicians':'Pharmacy techs',radiology:'Radiology techs','home-health':'Home health',respiratory:'Respiratory therapy',laboratory:'Lab professionals','speech-language':'Speech-language',dental:'Dental hygiene',surgical:'Surgical techs','occupational-therapy':'Occupational therapy'};
 const pages={
 home:()=>`<section class="band"><div class="wrap hero split home-hero">
-  <div><p class="eyebrow">Clinician-built training for 14 healthcare professions</p><h1>Continuing education, exam prep and clinical AI built for your license</h1><p class="lead">No generic, one-size-fits-all courses. Every program is built for your discipline with clinicians who practice it, and matched to your clinical workflows, scope of practice and state renewal rules.</p>
+  <div><p class="eyebrow">Clinician-built training for 14 healthcare professions</p><h1>Continuing education, exam prep and clinical AI built for your license</h1><p class="lead">Earn renewal hours, prepare for your boards and <a href="#ai-in-healthcare">learn to use AI tools safely in your daily work</a>, from charting and care plans to medication checks. Every program is built by clinicians in your discipline and matched to your state's renewal rules.</p>
   <form class="card picker" id="picker" action="/who-we-serve/" method="get"><h2 class="picker-h">Find training built for your role</h2>
    <label for="pk-prof">Your profession</label><select id="pk-prof" name="profession" required><option value="">Select your profession...</option>${A.map(a=>`<option value="${a.s}">${a.n} (${a.c})</option>`).join('')}</select>
    <label for="pk-goal">What do you need?</label><select id="pk-goal" name="goal"><option value="ce">License renewal and CE hours</option><option value="exam">Licensing or certification exam prep</option><option value="ai">Clinical AI for my role</option></select>
    <button class="btn" type="submit" id="pk-go">View my track &rarr;</button></form></div>
-  <!--home-photo--></div>
-  <div class="wrap"><nav class="pills" aria-label="Professions">${A.map(a=>`<a class="pill" href="#${a.s}" style="--c:${a.k}"><i aria-hidden="true"></i>${a.n}</a>`).join('')}</nav></div></section>
+  <figure class="mock" aria-label="Sample preview of a renewal tracker on the B&amp;S learning platform">
+   <div class="mock-top"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>learn.bseducation.org</span></div>
+   <div class="mock-body">
+    <p class="mock-k">My license renewal</p>
+    <div class="mock-row"><b>Florida RN</b><span class="mock-tag">2-year cycle</span></div>
+    <div class="mock-bar" role="img" aria-label="18 of 24 contact hours complete"><span style="width:75%"></span></div>
+    <p class="mock-num"><b>18 of 24</b> contact hours</p>
+    <p class="mock-k" style="margin-top:16px">Florida required topics</p>
+    <ul class="mock-list">
+     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Prevention of Medical Errors <span>2 h</span></li>
+     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Florida Laws and Rules <span>2 h</span></li>
+     <li class="done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Human Trafficking <span>2 h</span></li>
+     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recognizing Impairment in the Workplace <span>In progress</span></li>
+    </ul>
+    <div class="mock-ai"><span class="mock-badge">AI case</span><p>Check an AI-drafted discharge note for medication errors before it reaches the patient.</p></div>
+   </div>
+   <figcaption>Sample preview with made-up data. Our learning platform is in development.</figcaption>
+  </figure></div>
+  <div class="wrap"><nav class="pills" aria-label="Professions">${A.map(a=>`<a class="pill" href="#${a.s}" style="--c:${a.k}"><i aria-hidden="true"></i>${SHORT[a.s]||a.n}</a>`).join('')}</nav></div>
+  <div class="wrap"><div class="trust" role="region" aria-label="Will my hours count?"><p class="trust-h">Will my hours count?</p><ul>
+   <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built to Florida and Georgia renewal rules, checked against each state board's published requirements</span></li>
+   <li class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Provider approval in progress, starting with the Florida Board of Nursing</span></li>
+   <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every course shows its approval status before you enroll</span></li>
+   <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Courses built and taught by licensed clinicians (DNP, DPT, MS-OT)</span></li>
+  </ul></div></div></section>
  <section class="band mint"><div class="wrap"><h2>Why clinicians choose us</h2><div class="grid3">
   <div class="card"><h3>Taught by your peers</h3><p>Nurses teach nurses and therapists teach therapists. Your instructors work in your field and know its documentation and patient care realities. As we add professions, each one gets instructors who practice it.</p></div>
   <div class="card"><h3>Matched to your scope and state</h3><p>Start from your credential and your state, so you spend time only on courses that count toward your license renewal or your exam blueprint.</p></div>
