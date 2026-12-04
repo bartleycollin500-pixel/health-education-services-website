@@ -73,6 +73,10 @@
   if (qp && qs.get('package') && [...qp.options].some(o => o.value === qs.get('package'))) qp.value = qs.get('package');
   if (qn && qs.get('request') === 'syllabus') qn.value = 'Sample syllabus';
 
+  // Contact form: preselect a tutoring program passed as ?program= from the Tutoring page.
+  const pg = document.getElementById('pg'), pq = qs.get('program');
+  if (pg && pq && [...pg.options].some(o => o.value === pq)) { pg.value = pq; const nd = document.getElementById('nd'); if (nd) nd.value = 'Exam prep and tutoring'; }
+
   // Exam finder: preselect a profession passed as ?prof=
   const pp = new URLSearchParams(location.search).get('prof');
   if (sel && pp && [...sel.options].some(o => o.value === pp)) { sel.value = pp; sel.dispatchEvent(new Event('change')); }
