@@ -2,7 +2,8 @@
 // Run: node build.js
 const fs = require('fs');
 const path = require('path');
-const { A, pages, aud, esc } = require('./src/content.js');
+const { A, pages, esc } = require('./src/content.js');
+const { aud } = require('./src/professions.js');
 const { faq, notify, notifyThanks, ai, aiStrip, employer, quoteThanks } = require('./src/extras.js');
 
 const SITE = 'Health Education Services';
@@ -113,7 +114,7 @@ for (const a of A) {
     const panels = a.levels.map((l, i) => `<div class="card lvl" data-l="${i}"${i === 1 ? '' : ' hidden'} style="margin-top:14px"><h3>${l[0]}</h3><p>${esc(l[1])}</p><ul class="list">${l[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
     main = main.replace('<div class="card" id="lvl" style="margin-top:14px"></div>', panels);
   }
-  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', aiStrip(`Every course for ${a.n.toLowerCase()} includes applied AI: the tools used in your field, how to check their output, and how to keep patients safe.`) + notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
+  main = main.replace('<section class="band"><div class="wrap"><h2>Training your', notify(A, a.n, 'Get notified when courses open') + '\n <section class="band mint"><div class="wrap"><h2>Training your');
   write(a.s, layout('audience', `${a.n} | ${SITE}`, a.who, main));
 }
 
