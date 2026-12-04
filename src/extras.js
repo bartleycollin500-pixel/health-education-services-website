@@ -108,7 +108,7 @@ const employer = A => `<section class="band mint"><div class="wrap"><p class="ey
 <label for="q-size">Number of staff to train</label><select id="q-size" name="staff-count"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
 <label for="q-pkg">Interested in</label><select id="q-pkg" name="package">${packages.map(p => `<option>${p[0]}</option>`).join('')}<option>Aide and CNA training</option><option>Compliance and in-service</option><option>Group exam prep</option><option>Something custom</option></select>
 <label for="q-fmt">Preferred format</label><select id="q-fmt" name="format"><option>Live on site</option><option>Live online</option><option>Self-paced</option><option>A mix</option></select>
-<label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4"></textarea>
+<label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" aria-describedby="q-msg-hint"></textarea><p class="note" id="q-msg-hint">Please don't include patient names or other patient information.</p>
 <div class="btns"><button class="btn" type="submit">Request a quote</button></div></form></div></section>`;
 
 const quoteThanks = `<section class="band"><div class="wrap"><h1>Thanks, we got your request</h1><p class="lead">We'll reply with a quote within one business day.</p><div class="btns"><a class="btn" href="#organizations">Back to training for organizations</a></div></div></section>`;
