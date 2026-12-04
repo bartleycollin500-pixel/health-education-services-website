@@ -4,13 +4,15 @@
 // button opens the platform's home page.
 const LEARN = 'https://learn.bseducation.org';
 const ROUTES_LIVE = true;
+const SIGNUP_LIVE = false;
 const route = q => ROUTES_LIVE ? `${LEARN}/#/signin${q}` : `${LEARN}/`;
 const links = {
   participant: route(''),
   employer: route('?role=employer'),
   staff: route('?role=staff'),
   admin: route('?role=admin'),
-  signup: route('?new'),
+  // Self-serve sign-up waits for real accounts on the platform (Supabase). Until then it goes to the contact form.
+  signup: SIGNUP_LIVE ? route('?new') : '/contact/?interest=enrollment',
 };
 
 const roles = [
@@ -24,7 +26,7 @@ const signin = () => `<section class="band"><div class="wrap">
   <p class="eyebrow">B&amp;S learning platform</p>
   <h1>Sign in</h1>
   <p class="lead">Everything you're enrolled in lives on our learning platform. Choose your account type below to sign in. We email you a secure sign-in link, so there's no password to remember.</p>
-  <div class="grid3">${roles.map(r => `<div class="card aud" style="--c:${r[1]}"><span class="dot" aria-hidden="true">${r[2]}</span><span><h2 style="font-size:20px">${r[0]}</h2><p>${r[3]}</p><p><b>Inside:</b> ${r[4]}</p><div class="btns" style="margin-top:14px"><a class="btn" href="${r[6]}" aria-label="${r[0]}: sign in">${r[5]}</a></div></span></div>`).join('')}</div>
+  <div class="grid3">${roles.map(r => `<div class="card aud role-card" style="--c:${r[1]}"><span class="dot" aria-hidden="true">${r[2]}</span><span class="role-body"><h2 style="font-size:20px">${r[0]}</h2><p>${r[3]}</p><p><b>Inside:</b> ${r[4]}</p><div class="btns role-btn"><a class="btn" href="${r[6]}" aria-label="${r[0]}: sign in">${r[5]}</a></div></span></div>`).join('')}</div>
  </div></section>
  <section class="band mint"><div class="wrap"><h2>New to B&amp;S?</h2>
   <p class="lead">Create an account to enroll in courses, exam prep or tutoring. Employers can create an account to set up their organization and invite their team. Staff and administrator accounts are set up by B&amp;S.</p>
