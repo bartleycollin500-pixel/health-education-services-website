@@ -69,7 +69,7 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <meta property="og:image:alt" content="${SITE}: clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d47">${slug === 'home' ? `
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', email: 'info@bseducation.org', description: desc, areaServed: 'US' })}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', email: 'info@bseducation.org', address: { '@type': 'PostalAddress', streetAddress: '14103 SW 153rd Terrace', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33177', addressCountry: 'US' }, description: desc, areaServed: 'US' })}</script>` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">

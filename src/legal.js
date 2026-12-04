@@ -1,7 +1,10 @@
 // Privacy policy, terms of use and accessibility statement.
 // Plain HTML; "#slug" links become real paths at build time.
-const UPDATED = 'December 3, 2026';
+const UPDATED = 'December 4, 2026';
 const NAME = 'Health Education Services';
+const MAIL = '14103 SW 153rd Terrace<br>Miami, FL 33177';
+const contactBlock = `<h2>How to reach us</h2>
+<p>${NAME}<br>${MAIL}<br>Email: <a href="mailto:info@bseducation.org">info@bseducation.org</a><br>Phone: <a href="tel:+17866237097">(786) 623-7097</a></p>`;
 
 const page = (title, intro, body) => `<section class="band"><div class="wrap prose">
 <h1>${title}</h1>
@@ -40,7 +43,9 @@ const privacy = page('Privacy policy',
 <p>The site is served over an encrypted (HTTPS) connection. No method of sending or storing information online is completely secure, but we take reasonable steps to protect what you send us.</p>
 
 <h2>Changes to this policy</h2>
-<p>If we change this policy, we'll post the new version here and update the date above.</p>`);
+<p>If we change this policy, we'll post the new version here and update the date above.</p>
+
+${contactBlock}`);
 
 const terms = page('Terms of use',
   `By using this website, you agree to these terms. If you don't agree, please don't use the site.`,
@@ -69,7 +74,9 @@ const terms = page('Terms of use',
 <p>These terms are governed by the laws of the State of Florida, without regard to its conflict-of-law rules.</p>
 
 <h2>Changes and questions</h2>
-<p>We may update these terms and will post the new version here with a new date. Questions are welcome through our <a href="#contact">contact page</a>.</p>`);
+<p>We may update these terms and will post the new version here with a new date. Questions are welcome through our <a href="#contact">contact page</a>.</p>
+
+${contactBlock}`);
 
 const accessibility = page('Accessibility',
   `${NAME} wants everyone, including people with disabilities, to be able to use this website and our courses.`,
