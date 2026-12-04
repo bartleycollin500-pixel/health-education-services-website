@@ -90,8 +90,40 @@ const accessibility = page('Accessibility',
 <h2>Tell us about a problem</h2>
 <p>If something on this site is hard to use, please let us know through our <a href="#contact">contact page</a>, or call or email us using the details at the bottom of this page. Tell us the page and what happened, and we'll respond within one business day.</p>`);
 
+const security = page('Security and data privacy',
+  `How ${NAME} protects this website, our learning platform and the information you share with us. We describe only what is true today, and we mark what is still being built.`,
+  `<h2>We don't need patient information</h2>
+<p>Our courses, exam prep and AI practice tools are built so you never have to enter protected health information (PHI): no patient names, record numbers, dates of birth, Social Security numbers or other details that could identify a patient. Practice cases use made-up patients. Please don't type real patient details into our forms, emails or tools.</p>
+<ul>
+<li><b>On this website (in place now):</b> our contact and quote forms remind you not to include patient information.</li>
+<li><b>On the learning platform (being built into launch):</b> free-text boxes and AI practice tools will show a no-PHI warning, ask you to confirm before you start, and check for common identifiers, such as Social Security, phone and record numbers, before anything is sent.</li>
+</ul>
+
+<h2>Your work isn't used to train AI</h2>
+<p>We don't use what you type, upload or submit to train AI models. When the learning platform uses an outside AI service, we'll use business settings that don't keep your inputs or use them for training, and we won't store the full text of your AI prompts in our logs.</p>
+
+<h2>How this website is protected (in place now)</h2>
+<ul>
+<li>Every page is served only over HTTPS, using modern TLS encryption (TLS 1.2 or newer), and browsers are told never to load our site without it.</li>
+<li>Security headers stop other sites from framing our pages, limit what code can run, and keep the full page address private when you follow a link away from our site.</li>
+<li>No advertising, tracking pixels, analytics tools or tracking cookies. See our <a href="#privacy">privacy policy</a>.</li>
+<li>Form messages go only to our team, and our email runs on Google Workspace.</li>
+</ul>
+
+<h2>How the learning platform is designed (being built into launch)</h2>
+<ul>
+<li><b>Encryption:</b> data is encrypted in transit with TLS and stored by our database provider with AES-256 encryption at rest.</li>
+<li><b>No passwords to steal:</b> you sign in with a secure, one-time link sent to your email, so we never store a password for you.</li>
+<li><b>Role-based access:</b> participants, employers, staff and administrators each see only what their role needs. An employer sees their own team's enrollments and progress, never another organization's. Staff and administrator accounts are by invitation only.</li>
+<li><b>No ads behind sign-in:</b> pages you see after signing in carry no marketing or advertising code.</li>
+</ul>
+
+<h2>Report a security concern</h2>
+<p>If you think you've found a security problem, or you accidentally sent us patient information, email <a href="mailto:info@bseducation.org?subject=Security">info@bseducation.org</a> with "Security" in the subject. We'll confirm we got it within one business day, and we'll delete any patient information we received.</p>`);
+
 module.exports = {
   privacy: { name: 'Privacy policy', desc: `How ${NAME} collects, uses and protects the information you share through this website.`, html: privacy },
   terms: { name: 'Terms of use', desc: `The terms for using the ${NAME} website, courses information and exam prep.`, html: terms },
+  security: { name: 'Security and data privacy', desc: `How ${NAME} protects this website and our learning platform: no patient information, encryption, sign-in and access controls, and no AI training on your work.`, html: security },
   accessibility: { name: 'Accessibility', desc: `${NAME}'s commitment to an accessible website and courses, and how to report a problem.`, html: accessibility },
 };

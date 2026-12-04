@@ -17,6 +17,26 @@ fs.copyFileSync(path.join(__dirname, 'src/site.js'), path.join(out, 'site.js'));
 fs.copyFileSync(path.join(__dirname, 'src/share.png'), path.join(out, 'share.png'));
 fs.copyFileSync(path.join(__dirname, 'src/favicon.svg'), path.join(out, 'favicon.svg'));
 
+// Security headers for every page (Netlify reads dist/_headers).
+// HSTS includes subdomains, so learn.bseducation.org must stay HTTPS-only.
+const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com", "img-src 'self' data: https://images.unsplash.com", "connect-src 'self'", "form-action 'self'", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+fs.writeFileSync(path.join(out, '_headers'), `/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: ${CSP}
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+`);
+fs.mkdirSync(path.join(out, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(out, '.well-known', 'security.txt'), `Contact: mailto:info@bseducation.org
+Expires: ${new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 19)}Z
+Preferred-Languages: en
+Canonical: ${BASE}/.well-known/security.txt
+Policy: ${BASE}/security/
+`);
+
 // "#slug" links become real paths; "#home" is the root.
 const toPaths = html => html
   .replace(/href="#home"/g, 'href="/"')
@@ -71,7 +91,7 @@ ${main}
   <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:info@bseducation.org">info@bseducation.org</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep</a><a href="#tutoring">Tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
-  <div><b>Company</b><a href="#sign-in">Sign in to the learning platform</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
+  <div><b>Company</b><a href="#sign-in">Sign in to the learning platform</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#security">Security &amp; Data Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>
 </div><p class="wrap note">&copy; ${new Date().getFullYear()} ${SITE}</p></footer>
 <script src="/site.js" defer></script>
 </body>

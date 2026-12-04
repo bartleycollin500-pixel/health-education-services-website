@@ -79,6 +79,6 @@ contact:()=>`<section class="band"><div class="wrap form"><h1>Contact us</h1><p 
   <form id="cf" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="company"></label></p><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required>
   <label for="rl">Profession</label><select id="rl" name="profession">${A.map(a=>`<option>${a.n}</option>`).join('')}<option>Organization or school</option></select>
   <label for="nd">I'm interested in</label><select id="nd" name="interest"><option>Continuing education</option><option>Exam prep and tutoring</option><option>Training for my organization</option></select>
-  <label for="ms">Message</label><textarea id="ms" name="message" rows="4"></textarea><div class="btns"><button class="btn" type="submit">Send message</button></div><div id="ok" class="ok" hidden role="status"></div></form></div></section>`
+  <label for="ms">Message</label><textarea id="ms" name="message" rows="4" aria-describedby="ms-hint"></textarea><p class="note" id="ms-hint">Please don't include patient names or other patient information.</p><div class="btns"><button class="btn" type="submit">Send message</button></div><div id="ok" class="ok" hidden role="status"></div></form></div></section>`
 };
 module.exports={A,pages,esc};
