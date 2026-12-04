@@ -113,3 +113,5 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .photo figcaption{font-size:12px;color:var(--soft);margin-top:6px}
 .photo figcaption a{color:inherit}
 @media(max-width:600px){.photo.wide img{aspect-ratio:4/3}}
+.nav .btn{padding:0 16px}
+@media(min-width:601px) and (max-width:1360px){.nav{gap:8px 14px}.nav a.l{font-size:14px}.logo{font-size:17px}}
