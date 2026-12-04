@@ -97,12 +97,106 @@ const P = {
     ['AI in the OR', 'How instrument tracking and AI video tools are used in surgery, and their limits.']]],
 };
 
+
+// Hours per renewal for the hero preview card, from the verified rules in STATES.
+// Keys: state -> { level or 'all': hours }, plus cycle length in years.
+const HRS = {
+  nurses: { Florida: { LPN: 24, RN: 24 }, Georgia: { LPN: 20, RN: 30 }, Texas: { LPN: 20, RN: 20 }, California: { RN: 30 } },
+  'physical-therapy': { Florida: { all: 24 }, Georgia: { all: 30 }, California: { all: 30 }, 'New York': { all: 36, years: 3 }, Texas: { all: 30 } },
+  'occupational-therapy': { Florida: { all: 26 }, Georgia: { all: 24 } },
+};
+// Per nursing level: [code, exam, AI case]. Other professions use one panel.
+const NLEV = [['LPN', 'NCLEX-PN', 'Check an AI-drafted medication pass reminder against the MAR before you act on it.'],
+  ['RN', 'NCLEX-RN', 'Check an AI-drafted discharge note for medication errors before it reaches the patient.'],
+  ['APN', 'NP boards', 'Compare an AI-suggested differential diagnosis with your own assessment and the evidence.']];
+const IC = {
+  ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  clock: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.5 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+// Professions without verified rules still get the state filter, with these states.
+const DEFAULT_STATES = ['Florida', 'Georgia', 'California', 'New York', 'Texas'];
+const stateOrder = s => { const k = STATES[s] ? Object.keys(STATES[s]) : DEFAULT_STATES; const launch = ['Florida', 'Georgia'].filter(x => k.includes(x)); return [launch, k.filter(x => !launch.includes(x)).sort()]; };
+
+// Hero preview card: one panel per (level, state); site.js shows the selected one.
+const heroCard = (a, ai) => {
+  const st = STATES[a.s] || {};
+  const [launch, rest] = stateOrder(a.s);
+  const states = [...launch, ...rest];
+  const levels = a.levels ? NLEV.map((l, i) => [i, ...l]) : [[0, a.c, EX[a.s], `${ai[0][0]}: ${ai[0][1]}`]];
+  const defL = a.levels ? 1 : 0, defS = states[0] || '';
+  const panel = ([i, code, exam, aiCase], state) => {
+    const h = state && HRS[a.s] && HRS[a.s][state] ? (HRS[a.s][state][a.levels ? code : 'all']) : null;
+    const yrs = (HRS[a.s] && HRS[a.s][state] && HRS[a.s][state].years) || 2;
+    const topics = state && st[state] ? st[state][1] : [];
+    const done = h ? Math.round(h * 0.7) : 0;
+    const ready = [64, 72, 58][i % 3];
+    const fl = state === 'Florida' && a.s === 'nurses';
+    return `<div class="mock-body pc" data-l="${i}" data-st="${state}"${i === defL && state === defS ? '' : ' hidden'}>
+    <p class="mock-k">My license renewal</p>
+    <div class="mock-row"><b>${state ? state + ' ' : ''}${code}</b>${h ? `<span class="mock-tag">${yrs}-year cycle</span>` : ''}</div>
+    ${h ? `<div class="mock-bar" role="img" aria-label="${done} of ${h} hours complete"><span style="width:${Math.round(done / h * 100)}%"></span></div><p class="mock-num"><b>${done} of ${h}</b> hours</p>
+    ${topics.length ? `<ul class="mock-list">${topics.map((t, j) => `<li${j < topics.length - 1 ? ' class="done"' : ''}>${j < topics.length - 1 ? IC.ok : IC.clock}${esc(t)} <span>${j < topics.length - 1 ? 'Done' : 'In progress'}</span></li>`).join('')}</ul>` : `<p class="mock-num">No specific topics required.</p>`}`
+      : `<p class="mock-num">${state ? `${state} renewal rules for ${a.levels ? code + 's' : FOR[a.s]} are being added. Check your board before you renew.` : 'State renewal rules for this profession are being added.'}</p>`}
+    <p class="mock-appr">${IC.clock}<span>${fl ? 'B&amp;S provider approval with the Florida Board of Nursing: in progress' : 'Approval status is shown on each course before you enroll'}</span></p>
+    <p class="mock-k" style="margin-top:14px">${esc(exam)} prep readiness</p>
+    <div class="mock-bar"><span style="width:${ready}%"></span></div><p class="mock-num"><b>${ready}%</b> on your last practice set</p>
+    <div class="mock-ai"><span class="mock-badge">AI case</span><p>${esc(aiCase)}</p></div>
+   </div>`;
+  };
+  return `<figure class="mock prof-mock" aria-label="Illustrative preview of the B&amp;S learning platform for ${esc(a.n.toLowerCase())}">
+   <div class="mock-top"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>learn.bseducation.org</span></div>
+   ${levels.map(l => (states.length ? states : ['']).map(stt => panel(l, stt)).join('')).join('')}
+   <figcaption>Illustrative preview with sample progress. Individual course approval status is shown prior to enrollment.</figcaption>
+  </figure>`;
+};
+
+// Role tabs (nursing) and a compact state filter under the hero.
+const roleBar = a => {
+  const [launch, rest] = stateOrder(a.s);
+  const sel = launch.length || rest.length ? `<label class="hst"><span>Your state</span><select id="hst">${launch.length ? `<optgroup label="Launch states">${launch.map(k => `<option>${k}</option>`).join('')}</optgroup>` : ''}${rest.length ? `<optgroup label="More states">${rest.map(k => `<option>${k}</option>`).join('')}</optgroup>` : ''}</select></label>` : '';
+  if (!a.levels && !sel) return '';
+  return `<div class="rolebar">${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div>` : ''}${sel}</div>`;
+};
+
+
+// Profession-specific CE cards: [status tag, extra class, title, text (HTML), optional [link text, href]].
+const CE_CARDS = {
+  nurses: [
+    ['Board approval in progress (FL)', '', 'Contact hours for license renewal', 'Florida\'s mandatory renewal topics: Prevention of Medical Errors, Human Trafficking, and Laws and Rules. See the topic list and join the waitlist.', ['Join the waitlist', '/nurses/#notify-signup']],
+    ['Taking requests', ' live', 'Specialty certification prep', 'Exam readiness and clinical review for CCRN, CEN and Med-Surg certification, with a nurse tutor. Not CE.', ['Request a tutor', '/tutoring/']],
+    ['Taking requests', ' live', 'Clinical AI and bedside skills refreshers', 'Practical workshops for individuals and teams on clinical AI and bedside skills. Not CE.', ['Ask about a workshop', '/contact/']],
+  ],
+};
+
 const states = s => {
   const st = STATES[s];
   if (!st) return `<div class="card"><p>State-by-state renewal rules for this profession are coming soon. Until then, check your state board before you enroll, or <a href="#contact">ask us</a>.</p></div>`;
-  return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st"><option value="">Select your state...</option>${Object.keys(st).sort().map(k => `<option value="${k}">${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
+  return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st">${Object.keys(st).sort().map(k => `<option value="${k}"${k === (st.Florida ? 'Florida' : Object.keys(st).sort()[0]) ? ' selected' : ''}>${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
   ${Object.entries(st).sort().map(([k, v]) => `<div class="state-out" data-st="${k}"><h3>${k}</h3><p>${esc(v[0])}</p>${v[1].length ? `<div class="chips">${v[1].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<p class="note">Source: <a href="${v[3]}" rel="noopener" target="_blank">${esc(v[2])}</a>. Checked December 2026. Always confirm with your board before you renew.</p></div>`).join('')}
   <div class="state-out" data-st="other" hidden><p>We're adding more states. For now, check your state board's site, or <a href="#contact">ask us</a> and we'll help.</p></div></div>`;
+};
+
+
+// Team entries: [name, initials, color, focus, bio (1-2 lines, optional), headshot path (optional)].
+// Bios and headshots are added here when Collin sends them.
+
+// Exam chips: default selection and the name used in "Start ___ prep".
+const defExam = a => (a.s === 'nurses' ? a.ex.indexOf('NCLEX-RN') : 0);
+const ctaName = e => ({ 'NP boards (AANP, ANCC)': 'NP board', 'CNA state exams': 'CNA exam', 'Home health aide competency': 'home health aide', 'Regional clinical boards': 'clinical board', 'Praxis Speech-Language Pathology': 'Praxis SLP' })[e] || e;
+
+// "See an example" drawers for AI cases: [before, after, safety check]. Made-up examples only.
+const DRAWER = {
+  nurses: [
+    ['Scattered shift notes: "Rm 12 ok mostly, BP lower this afternoon, gave 1400 meds, wife worried, labs pending, PT saw him."',
+     'An SBAR draft: Situation, post-op day 1, BP down from 124/78 to 98/60 since noon. Background, hip repair, on a new antihypertensive. Assessment, alert, no dizziness, urine output adequate. Recommendation, recheck BP in 1 hour, follow up on the pending BMP, update the provider if systolic drops below 90.',
+     'Check every value and time against the chart and MAR before handoff. AI can drop a detail or invent one, and you own the report.'],
+    ['A discharge medication list in clinical shorthand: "metoprolol 25 mg PO BID, furosemide 20 mg PO daily, hold if SBP < 90."',
+     'A plain-language schedule: "Morning: metoprolol (heart) and furosemide (water pill). Evening: metoprolol. Weigh yourself every morning and call if you gain 3 pounds in a day." Offered in English and Spanish.',
+     'Match every drug, dose and time to the discharge orders, keep it at a readable level, and confirm understanding with teach-back.'],
+    ['A patient with heart failure, type 2 diabetes and a recent fall, and a long list of possible nursing diagnoses.',
+     'A ranked draft: risk for falls, excess fluid volume and risk for unstable blood glucose, each with goals and interventions you can edit.',
+     'Treat it as a starting point. Check it against your assessment, facility policy and current evidence. Your clinical judgment sets the priorities.'],
+  ],
 };
 
 const aud = a => {
@@ -115,22 +209,26 @@ const aud = a => {
    <form class="switch" action="/who-we-serve/" method="get"><label for="sw">Not a ${one}?</label><select id="sw" name="p"><option value="">Switch profession</option>${A.filter(x => x.s !== a.s).map(x => `<option value="${x.s}">${x.n}</option>`).join('')}</select></form></div>
   <div class="hero split" style="--c:${a.k}"><div><p class="eyebrow">Training for ${esc(who)}</p><h1>CE, ${esc(exam)} prep and clinical AI for ${FOR[a.s]}${team ? `, built${peers}` : ''}</h1>
    <p class="lead">Complete your state renewal hours, pass your exam, or learn practical clinical AI with curriculum built around ${esc(focus)}.</p>
-   <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div></div><div class="big" aria-hidden="true">${a.c}</div></div>
-  ${a.levels ? `<div class="tabs" role="group" aria-label="Nursing level">${a.levels.map((l, i) => `<button class="tab" data-l="${i}" aria-pressed="${i == 1}">${l[0]}</button>`).join('')}</div><div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
+   <div class="btns"><a class="btn" href="/${a.s}/#ce">CE courses</a><a class="btn ghost" href="/${a.s}/#exam">Exam prep</a><a class="btn ghost" href="#tutoring">Tutoring</a></div>${roleBar(a)}</div>${heroCard(a, ai)}</div>
+  ${a.levels ? `<div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
- <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll.</p>
-  <div class="grid3">${a.needs.slice(0, 3).map(n => `<div class="card"><p class="tag-soon">In development</p><h3>${esc(n)}</h3><p>Contact hours and approval status will be listed when the course opens.</p></div>`).join('')}</div>
-  <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div></div></section>
+ <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. ${a.s === 'nurses' ? "We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll." : "We're pursuing board provider approval across disciplines, and each course will show its approval status before you enroll."}</p>
+  <div class="grid3">${(CE_CARDS[a.s] || a.needs.slice(0, 3).map(n => ['In development', '', n, 'Contact hours and approval status will be listed when the course opens.'])).map(([tag, cls, h, p, link]) => `<div class="card"><p class="tag-soon${cls}">${tag}</p><h3>${esc(h)}</h3><p>${p}</p>${link ? `<p style="margin-top:10px"><a href="${link[1]}">${link[0]} &rarr;</a></p>` : ''}</div>`).join('')}</div>
+  <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div>
+  <p class="note">Need ${esc(EX[a.s])} prep or one-on-one tutoring now? <a href="#tutoring">Book tutoring</a> or <a href="/exam-prep/?prof=${a.s}#finder">explore exam prep &rarr;</a></p></div></section>
  <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
  <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${esc(exam)} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>
   <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
-  <div class="chips">${a.ex.map(e => `<span class="chip">${esc(e)}</span>`).join('')}</div>
-  <div class="btns"><a class="btn" href="/exam-prep/?prof=${a.s}#finder">Start ${esc(exam)} prep</a><a class="btn ghost" href="#tutoring">Work with a tutor</a></div></div></section>
+  <p class="exam-pick-h" id="exam-pick-h">Choose your exam</p>
+  <div class="chips exam-pick" role="group" aria-labelledby="exam-pick-h">${a.ex.map((e, i) => `<button type="button" class="chip" data-exam="${esc(e)}" data-cta="${esc(ctaName(e))}" aria-pressed="${i === defExam(a)}">${esc(e)}</button>`).join('')}</div>
+  <div class="btns"><a class="btn" id="exam-cta" data-base="/exam-prep/?prof=${a.s}" href="/exam-prep/?prof=${a.s}&amp;exam=${encodeURIComponent(a.ex[defExam(a)])}#finder">Start ${esc(ctaName(a.ex[defExam(a)]))} prep</a><a class="btn ghost" href="#tutoring">Work with a tutor</a></div>
+  <p class="note">Not ready to enroll? <a href="/${a.s}/#notify-signup">Get 5 free sample questions when they're released &rarr;</a></p></div></section>
  <section class="band deep sec" id="ai"><div class="wrap"><p class="eyebrow">Clinical AI</p><h2>Practical AI for ${a.n.toLowerCase()}</h2><p class="lead">Use AI tools to cut documentation time and make clearer patient materials, without compromising clinical judgment or patient privacy.</p>
-  <ul class="ai-points ai-cases">${ai.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>
-  <div class="btns"><a class="btn" href="#ai-in-healthcare">Explore AI training</a></div></div></section>
+  <ul class="ai-points ai-cases">${ai.map(([t, d], i) => { const x = (DRAWER[a.s] || [])[i]; return x ? `<li><details class="ai-ex"><summary><b>${esc(t)}</b>${esc(d)}<span class="ai-more">See an example</span></summary><div class="ai-ex-body"><p><b>Before</b>${esc(x[0])}</p><p><b>After, with AI</b>${esc(x[1])}</p><p class="ai-safe"><b>Clinical safety check</b>${esc(x[2])}</p><p class="note">Made-up example. Never enter real patient information into an AI tool your employer hasn't approved.</p></div></details></li>` : `<li><b>${esc(t)}</b>${esc(d)}</li>`; }).join('')}</ul>
+  <div class="btns"><a class="btn" href="#ai-in-healthcare">Explore AI training</a></div>
+  <p class="note">Training a team or school cohort? <a href="#organizations">Book a team demo &rarr;</a></p></div></section>
  <section class="band sec" id="team"><div class="wrap"><h2>${team ? `Taught by practicing clinicians` : `Instructors for ${a.n.toLowerCase()}`}</h2>
-  ${team ? `<p class="lead">Courses are written and reviewed by clinicians who hold the license you're working on.</p><div class="grid3">${team.map(t => `<div class="card person"><span class="av" style="background:${t[2]}" aria-hidden="true">${t[1]}</span><div><h3>${t[0]}</h3><p>${t[3]}</p></div></div>`).join('')}</div>` : `<p class="lead">We're recruiting ${esc(who)} to write and teach these courses. Do you work in this field and love to teach? <a href="#contact">Tell us about yourself</a>.</p>`}</div></section>
+  ${team ? `<p class="lead">Courses are written and reviewed by clinicians who hold the license you're working on.</p><div class="grid3">${team.map(t => `<div class="card person">${t[5] ? `<img class="av" src="${t[5]}" alt="" width="56" height="56">` : `<span class="av" style="background:${t[2]}" aria-hidden="true">${t[1]}</span>`}<div><h3>${t[0]}</h3><p>${t[3]}</p>${t[4] ? `<p class="bio">${esc(t[4])}</p>` : ''}</div></div>`).join('')}</div>` : `<p class="lead">We're recruiting ${esc(who)} to write and teach these courses. Do you work in this field and love to teach? <a href="#contact">Tell us about yourself</a>.</p>`}</div></section>
  <section class="band"><div class="wrap"><h2>Training your ${a.n.toLowerCase()} team?</h2><p class="lead">Group pricing, on-site sessions and completion reports.</p><div class="btns"><a class="btn" href="#organizations">Request team training</a></div></div></section>`;
 };
 
