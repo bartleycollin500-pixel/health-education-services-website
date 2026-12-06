@@ -4,7 +4,7 @@ const tutors = [
   ['Nursing', '#0b5d47', 'RN', 'Pearl Bartley, DNP and Carmen Bartley, DNP', 'NCLEX-RN and NCLEX-PN, nursing school courses, care plans and clinical judgment.'],
   ['Physical therapy', '#1f6fb2', 'PT', 'Camron Bartley, DPT', 'NPTE for PTs and PTAs, PT program coursework and clinical reasoning.'],
   ['Occupational therapy', '#7a3fb0', 'OT', 'Kathryn Bartley, MS-OT', 'NBCOT for OTRs and COTAs, OT program coursework and fieldwork prep.'],
-  ['Nursing students and DNP projects', '#c2410c', 'Ed', 'Collin Bartley, BS, MAEd, MA, EdS', 'An educator who has worked with nursing students at every level: study skills, test-taking strategy and course support, plus DNP research and project proposals and data analysis.'],
+  ['Nursing students and DNP projects', '#c2410c', 'Ed', 'Collin Bartley, AS, BA, MA, MS, EdS', 'An educator who has worked with nursing students at every level: study skills, test-taking strategy and course support, plus DNP research and project proposals and data analysis.'],
 ];
 
 const help = [
@@ -35,7 +35,7 @@ const tutoring = aiStrip => `<section class="band"><div class="wrap">
  </div></section>
  <section class="band mint" id="programs"><div class="wrap"><h2>Programs</h2><p class="lead">All sessions are live online.</p>
   <div class="grid3">${programs.map(p => `<div class="card pkg"><h3>${p[0]}</h3><p><b>${p[1]}</b></p><p>${p[2]}</p>${sel(p[0])}</div>`).join('')}</div>
-  <div class="card" id="dnp" style="margin-top:16px"><h3>Graduate and DNP project support</h3><p><b>Led by Collin Bartley, BS, MAEd, MA, EdS</b></p><p>One-on-one guidance for DNP and other graduate nursing students through the scholarly project: developing the research or project proposal, choosing a research design, and analyzing and interpreting your data. Sessions are scheduled around your program's milestones.</p>${sel('Graduate and DNP project support')}</div>
+  <div class="card" id="dnp" style="margin-top:16px"><h3>Graduate and DNP project support</h3><p><b>Led by Collin Bartley, AS, BA, MA, MS, EdS</b></p><p>One-on-one guidance for DNP and other graduate nursing students through the scholarly project: developing the research or project proposal, choosing a research design, and analyzing and interpreting your data. Sessions are scheduled around your program's milestones.</p>${sel('Graduate and DNP project support')}</div>
   <div class="btns"><a class="btn" href="/contact/?program=${encodeURIComponent('Free 15-minute consult')}">Book a free 15-min consult</a></div><p class="note">Includes a free 15-minute goal and study plan consult. Pricing is shared on the call.</p>
  </div></section>
  <section class="band"><div class="wrap"><h2>How it works</h2>

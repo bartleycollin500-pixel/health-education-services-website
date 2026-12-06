@@ -26,7 +26,7 @@ const STATES = {
 
 // Team members who teach each profession today. Everyone else shows "instructors being added".
 const TEAM = {
-  nurses: [['Pearl Bartley, DNP', 'PB', '#0b5d47', 'Nursing'], ['Carmen Bartley, DNP', 'CB', '#1f6fb2', 'Nursing'], ['Collin Bartley, BS, MAEd, MA, EdS', 'CB', '#b4233c', 'Nursing students, study skills and DNP projects']],
+  nurses: [['Pearl Bartley, DNP', 'PB', '#0b5d47', 'Nursing'], ['Carmen Bartley, DNP', 'CB', '#1f6fb2', 'Nursing'], ['Collin Bartley, AS, BA, MA, MS, EdS', 'CB', '#b4233c', 'Nursing students, study skills and DNP projects']],
   'physical-therapy': [['Camron Bartley, DPT', 'CB', '#7a4cc2', 'Physical therapy']],
   'occupational-therapy': [['Kathryn Bartley, MS-OT', 'KB', '#a16207', 'Occupational therapy']],
 };
