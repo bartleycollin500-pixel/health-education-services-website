@@ -114,7 +114,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .photo figcaption a{color:inherit}
 @media(max-width:600px){.photo.wide img{aspect-ratio:4/3}}
 .nav .btn{padding:0 16px}
-@media(min-width:601px) and (max-width:1360px){.nav{gap:8px 14px}.nav a.l{font-size:14px}.logo{font-size:17px}}
+@media(min-width:601px){.nav{gap:8px 11px}.nav a.l{font-size:14px}.logo{font-size:17px}}
 .home-hero{align-items:start}
 @media(min-width:900px){.home-hero{align-items:center}}
 .picker{margin-top:24px;display:grid;gap:4px;max-width:520px}
@@ -191,7 +191,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:8px;display:grid}
 .menu-panel a{padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
 .menu-panel a:hover,.menu-panel a[aria-current]{background:var(--mint)}
-@media(max-width:1199px){.nav{flex-wrap:nowrap;gap:10px}.nav a.l,.nav .contact{display:none}.menu{display:block}.logo{font-size:16px;min-width:0}.nav .signin{padding:0 14px}}
+@media(max-width:1279px){.nav{flex-wrap:nowrap;gap:10px}.nav a.l,.nav .contact{display:none}.menu{display:block}.logo{font-size:16px;min-width:0}.nav .signin{padding:0 14px}}
 @media(max-width:420px){.logo{font-size:0;gap:0}}
 /* Home hero preview: license tabs */
 .mock-tabs{display:flex;gap:6px;padding:12px 22px 0}

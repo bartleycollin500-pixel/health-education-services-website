@@ -78,7 +78,7 @@
   if (cfm) {
     const rl = document.getElementById('rl'), nd = document.getElementById('nd'), pg = document.getElementById('pg'), ms = document.getElementById('ms'), b2b = document.getElementById('b2b');
     const has = (s, v) => s && [...s.options].some(o => o.value === v);
-    const INT = { ce: 'Continuing education', exam: 'Exam prep and tutoring', tutoring: 'Exam prep and tutoring', organizations: 'Training for my organization', organization: 'Training for my organization', syllabus: 'Sample syllabus', enrollment: 'Enrolling in a course or program' };
+    const INT = { ce: 'Continuing education', exam: 'Exam prep and tutoring', tutoring: 'Exam prep and tutoring', organizations: 'Training for my organization', organization: 'Training for my organization', syllabus: 'Sample syllabus', enrollment: 'Enrolling in a course or program', 'ai-workshop': 'AI team workshop', 'ai-briefing': 'AI leadership briefing', 'nursing-school': 'Nursing school partnership' };
     const prof = qs.get('profession'), intr = qs.get('interest'), prog = qs.get('program'), pack = qs.get('package'), ex = qs.get('exam');
     if (prof) { const o = [...rl.options].find(o => o.dataset.s === prof || o.value === prof); if (o) rl.value = o.value; }
     const iv = INT[intr] || intr;
@@ -93,7 +93,7 @@
     // Organization fields show only for team requests; the tutoring program only for tutoring.
     const tut = document.getElementById('tut');
     const b2bShow = () => {
-      b2b.hidden = !['Training for my organization', 'Sample syllabus'].includes(nd.value);
+      b2b.hidden = !['Training for my organization', 'Sample syllabus', 'AI team workshop', 'AI leadership briefing', 'Nursing school partnership'].includes(nd.value);
       tut.hidden = nd.value !== 'Exam prep and tutoring';
       if (tut.hidden) pg.value = '';
     };
