@@ -1,7 +1,7 @@
 // Tutoring for healthcare students and professionals (its own program, separate from exam prep courses).
 const { photo } = require('./photos.js');
 const tutors = [
-  ['Nursing', '#0b5d47', 'RN', 'Pearl Bartley, DNP and Carmen Bartley, PhD, MSN, RN', 'NCLEX-RN and NCLEX-PN, nursing school courses, care plans and clinical judgment.'],
+  ['Nursing', '#0b5d47', 'RN', 'Pearl Harrison-Bartley, DNP and Carmen Bartley, PhD, MSN, RN', 'NCLEX-RN and NCLEX-PN, nursing school courses, care plans and clinical judgment.'],
   ['Physical therapy', '#1f6fb2', 'PT', 'Camron Bartley, DPT', 'NPTE for PTs and PTAs, PT program coursework and clinical reasoning.'],
   ['Occupational therapy', '#7a3fb0', 'OT', 'Kathryn Bartley, MS-OT', 'NBCOT for OTRs and COTAs, OT program coursework and fieldwork prep.'],
   ['Nursing students and DNP projects', '#c2410c', 'Ed', 'Collin Bartley, AS, BA, MA, MS, EdS', 'An educator who has worked with nursing students at every level: study skills, test-taking strategy and course support, plus DNP research and project proposals and data analysis.'],
