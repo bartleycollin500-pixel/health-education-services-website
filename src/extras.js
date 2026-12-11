@@ -1,4 +1,5 @@
-const { statusLine } = require('./approval.js');
+const { statusLine, availLine } = require('./approval.js');
+const { aiCourses, employerPackages } = require('./catalog.js');
 const { phiBlock } = require('./legal.js');
 // FAQ page and the "get notified" sign-up form.
 // "#slug" links become real paths at build time.
@@ -59,16 +60,6 @@ const aiCore = [
   ['Ethics and your license', 'Documentation, accountability and what your board expects when you use AI.'],
   ['Talking with patients', 'Answering patient questions about AI in their care, honestly and simply.'],
 ];
-const aiNursing = [
-  ['AI in Nursing Practice: What It Is and What It Isn\'t', '1 hour'],
-  ['Ambient Scribes and AI Documentation', '1.5 hours'],
-  ['Verifying AI Output Safely', '2 hours'],
-  ['AI Ethics, Bias and Patient Safety', '2 hours'],
-  ['Patient Privacy and AI (HIPAA)', '1 hour, for every profession'],
-  ['Clinical Decision Support and Early Warning Tools', '1.5 hours'],
-  ['AI for Nurse Educators and Preceptors', '1 hour'],
-  ['Leading AI Adoption on Your Unit', '2 hours, also for employers'],
-];
 const aiRoles = [
   ['Home health and hospice', 'Remote patient monitoring, AI scheduling and patient-messaging tools in the home.'],
   ['Radiology technologists', 'AI image triage and quality tools, and how they change the imaging workflow.'],
@@ -84,22 +75,18 @@ const ai = A => `<section class="band"><div class="wrap"><div class="hero split"
 <section class="band mint"><div class="wrap"><h2>The core course, for every role</h2><p class="lead">Everyone who uses AI at work needs the same foundation: how it works, where it fails, and how to protect patients.</p>
 <div class="grid3">${aiCore.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
 <section class="band"><div class="wrap"><h2>First up: AI for nurses</h2><p class="lead">Eight short courses, coming soon. Each is offered live, live online and self-paced.</p>
-<div class="scroll"><table><thead><tr><th>Course</th><th>Length</th><th>Approval status</th></tr></thead><tbody>${aiNursing.map(([c, l]) => `<tr><td>${c}</td><td>${l}</td><td>${statusLine('pending').replace(/<\/?p[^>]*>/g, '')}</td></tr>`).join('')}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Course</th><th>Length</th><th>Status</th></tr></thead><tbody>${aiCourses.map(c => `<tr><td>${c.title}</td><td>${c.length}</td><td>${availLine(c.availability).replace(/<\/?p[^>]*>/g, '')}. ${statusLine(c.approvalStatus).replace(/<\/?p[^>]*>/g, '')}</td></tr>`).join('')}</tbody></table></div>
 <h2 style="margin-top:40px">Coming next</h2><div class="grid3">${aiRoles.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 <p class="note">More professions will follow. Courses are in development, vendor-neutral, and not yet approved for continuing education credit; titles and lengths may change.</p></div></section>
 <section class="band deep"><div class="wrap"><h2>Rolling out AI tools at your organization?</h2><p class="lead">We train your staff before go-live, so new tools are used safely and actually adopted. Custom sessions for nurses, therapists, pharmacy and support staff, with completion reports.</p><div class="btns"><a class="btn" href="#contact">Talk to us</a></div></div></section>
 <div id="ai-notify">${notify(A, '', 'Get notified when AI courses open').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="AI in healthcare"><label for="nf-p">')}</div>`;
 
 // Employer AI packages and quote form (Organizations page). Prices by quote for now.
-const packages = [
-  ['AI Essentials for Teams', 'About 4 to 5 hours', 'The foundation every staff member needs before using AI tools.', ['AI in Nursing Practice: What It Is and What It Isn\'t', 'Verifying AI Output Safely', 'Patient Privacy and AI (HIPAA)']],
-  ['AI-Ready Clinical Staff', 'Essentials plus three courses', 'For units adopting AI documentation and decision support.', ['Everything in AI Essentials for Teams', 'Ambient Scribes and AI Documentation', 'AI Ethics, Bias and Patient Safety', 'Clinical Decision Support and Early Warning Tools']],
-  ['AI Leadership Package', 'For managers, educators and preceptors', 'For the people leading AI adoption, with a hands-on policy workshop.', ['AI in Nursing Practice: What It Is and What It Isn\'t', 'Patient Privacy and AI (HIPAA)', 'AI for Nurse Educators and Preceptors', 'Leading AI Adoption on Your Unit', 'AI policy workshop: your team leaves with a one-page AI policy draft']],
-];
 
 const employer = A => `<section class="band mint"><div class="wrap"><p class="eyebrow">For employers</p><h2>AI training packages for your staff</h2><p class="lead">Get your team ready before AI tools go live. Every package is clinician-taught and vendor-neutral. Available now as live workshops and custom cohorts; self-paced modules opening soon.</p>
-<div class="grid3">${packages.map(([n, len, who, items]) => `<div class="card pkg"><h3>${n}</h3><p class="note">${len}</p><p>${who}</p><ul class="list">${items.map(i => `<li>${i}</li>`).join('')}</ul>${statusLine('pending')}<p class="price">Pricing by quote</p><a class="pkg-cta" href="/organizations/?package=${encodeURIComponent(n)}#quote">Request team pricing &amp; syllabus &rarr;</a></div>`).join('')}</div>
+<div class="grid3">${employerPackages.map(({ name: n, length: len, who, items, availability, approvalStatus }) => `<div class="card pkg"><h3>${n}</h3>${availLine(availability)}<p class="note">${len}</p><p>${who}</p><ul class="list">${items.map(i => `<li>${i}</li>`).join('')}</ul>${statusLine(approvalStatus)}<p class="price">Pricing by quote</p><a class="pkg-cta" href="/organizations/?package=${encodeURIComponent(n)}#quote">Request team pricing &amp; syllabus &rarr;</a></div>`).join('')}</div>
 <div class="card" style="margin-top:18px"><h3>Every package includes</h3><ul class="list"><li>Live on site, live online or self-paced</li><li>Group pricing</li><li>Completion reports for your records and surveys</li><li>A certificate for each learner (continuing education credit only for courses once they are approved; otherwise a training certificate)</li></ul></div>
+<div class="grid2" style="margin-top:18px"><div class="card"><h3>What a quote gives you</h3><ul class="list"><li>A written proposal: the courses, format and schedule we recommend for your team</li><li>Per-learner or per-session pricing</li><li>A sample syllabus for each course</li><li>Whether each course carries CE credit yet, or counts as professional development</li></ul></div><div class="card"><h3>What a completion report shows</h3><p>For each learner: name, role, course, completion date and certificate type (CE certificate or training certificate).</p><p><b>Reports never include patient information.</b></p></div></div>
 <div class="card" style="margin-top:18px"><h3>Training for aides and CNAs too</h3><p>In-service and skills training for home health aides, CNAs and support staff, tracked per employee.</p></div></div></section>
 <section class="band" id="quote"><div class="wrap form"><h2>Request team pricing or a syllabus</h2><p class="lead">Tell us about your team and we'll reply within one business day.</p>
 <form name="organization-quote" method="POST" action="/quote/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="organization-quote"><p hidden><label>Leave this empty <input name="company"></label></p>
@@ -110,7 +97,7 @@ const employer = A => `<section class="band mint"><div class="wrap"><p class="ey
 <label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required>
 <label for="q-phone">Phone (optional)</label><input id="q-phone" name="phone" type="tel" autocomplete="tel">
 <label for="q-size">Number of learners</label><select id="q-size" name="learners"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
-<label for="q-pkg">Interest area</label><select id="q-pkg" name="package">${packages.map(p => `<option>${p[0]}</option>`).join('')}<option>Aide and CNA training</option><option>Compliance and in-service</option><option>Group exam prep</option><option>Something custom</option></select>
+<label for="q-pkg">Interest area</label><select id="q-pkg" name="package">${employerPackages.map(p => `<option>${p.name}</option>`).join('')}<option>Aide and CNA training</option><option>Compliance and in-service</option><option>Group exam prep</option><option>Something custom</option></select>
 <label for="q-fmt">Preferred format</label><select id="q-fmt" name="format"><option>Online, self-paced</option><option>Live online</option><option>On site at our location</option><option>A mix</option></select>
 <label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" aria-describedby="q-phi-warn"></textarea>
 ${phiBlock('q-phi')}

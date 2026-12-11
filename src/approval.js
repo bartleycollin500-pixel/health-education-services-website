@@ -11,4 +11,10 @@ const statusLine = (s, hours, by) => {
   if (s === 'approved' && !(hours && by)) throw new Error('approved needs hours and approver');
   return `<p class="status status-${s}">${TEXT[s](hours, by)}</p>`;
 };
-module.exports = { statusLine };
+// Availability badge: only 'available-now' or 'opening-soon'.
+const AVAIL = { 'available-now': 'Available now', 'opening-soon': 'Opening soon' };
+const availLine = a => {
+  if (!AVAIL[a]) throw new Error(`Unknown availability: ${a}`);
+  return `<p class="avail avail-${a}">${AVAIL[a]}</p>`;
+};
+module.exports = { statusLine, availLine };
