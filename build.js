@@ -85,15 +85,15 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
   <a class="logo" href="#home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn ghost signin" href="#sign-in">Sign in</a>
-  <a class="btn contact" href="#contact">Contact us</a>
-  <details class="menu"><summary><span aria-hidden="true">&#9776;</span> Menu</summary><div class="menu-panel">
+  <a class="btn contact" href="#organizations">Train your team</a>
+  <details class="menu"><summary><span aria-hidden="true">&#9776;</span> Menu</summary><div class="menu-panel"><a class="menu-cta" href="#organizations">Train your team</a>
   ${nav.map(([s, n]) => `<a href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="#contact">Contact us</a></div></details>
 </nav></header>
 <main id="main">
 ${main}
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:info@bseducation.org">info@bseducation.org</a></p></div>
+  <div><span class="logo foot-logo"><i aria-hidden="true">B<em>&amp;</em>S</i><b>${SITE}</b></span><p>Clinician-taught exam prep and CE that prepares healthcare teams to practice safely with AI, in formats that fit around clinical shifts.</p><p><a href="tel:+17866237097">(786) 623-7097</a><br><a href="mailto:info@bseducation.org">info@bseducation.org</a></p></div>
   <div><b>Professions</b>${A.map(a => `<a href="#${a.s}">${a.n}</a>`).join('')}</div>
   <div><b>Learn</b><a href="#exam-prep">Exam prep</a><a href="#tutoring">Tutoring</a><a href="#services">Services</a><a href="#organizations">Training for organizations</a><a href="#resources">CE requirements by state</a><a href="#ai-readiness">AI readiness for teams</a><a href="#ai-in-healthcare">AI in healthcare</a></div>
   <div><b>Company</b><a href="#sign-in">Sign in to the learning platform</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#security">Security &amp; Data Privacy</a><a href="#terms">Terms</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></div>

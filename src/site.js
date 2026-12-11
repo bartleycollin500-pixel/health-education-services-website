@@ -140,7 +140,7 @@
   const btn = m.querySelector('summary');
   document.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; btn.focus(); } });
-  m.addEventListener('toggle', () => { if (m.open && matchMedia('(max-width:1279px)').matches) { const a = m.querySelector('.menu-panel a'); if (a) a.focus(); } });
+  m.addEventListener('toggle', () => { if (m.open && matchMedia('(max-width:1379px)').matches) { const a = m.querySelector('.menu-panel a'); if (a) a.focus(); } });
 })();
 
 // Profession pages: choosing an exam chip updates the "Start ___ prep" button.

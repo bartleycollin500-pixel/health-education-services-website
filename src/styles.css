@@ -196,7 +196,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:8px;display:grid}
 .menu-panel a{padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
 .menu-panel a:hover,.menu-panel a[aria-current]{background:var(--mint)}
-@media(max-width:1279px){.nav{flex-wrap:nowrap;gap:10px}.nav a.l,.nav .contact{display:none}.menu{display:block}.logo{font-size:16px;min-width:0}.nav .signin{padding:0 14px}}
+@media(max-width:699px){.nav .contact{display:none}}
+@media(max-width:1379px){.nav{flex-wrap:nowrap;gap:10px}.nav a.l{display:none}.menu{display:block}.logo{font-size:16px;min-width:0}.nav .signin{padding:0 14px}}
 @media(max-width:420px){.logo{font-size:0;gap:0}}
 /* Home hero preview: license tabs */
 .mock-tabs{display:flex;gap:6px;padding:12px 22px 0}
@@ -260,3 +261,7 @@ img.av{object-fit:cover}
 .menu summary{width:auto;gap:8px;padding:0 14px;font-size:15px;font-weight:700}
 .menu summary span{font-size:20px}
 .menu summary:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.fit{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px}
+.fit li::before{content:"✓ ";color:var(--btn);font-weight:700}
+.menu-panel .menu-cta{background:var(--btn);color:#fff;font-weight:700;margin-bottom:4px}
+.menu-panel .menu-cta:hover{background:var(--btn);text-decoration:underline}
