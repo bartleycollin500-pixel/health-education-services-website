@@ -85,8 +85,8 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
   <a class="logo" href="#home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn ghost signin" href="#sign-in">Sign in</a>
-  <a class="btn ghost contact" href="#contact">Contact us</a>
-  <details class="menu"><summary aria-label="Menu"><span aria-hidden="true">&#9776;</span></summary><div class="menu-panel">
+  <a class="btn contact" href="#contact">Contact us</a>
+  <details class="menu"><summary><span aria-hidden="true">&#9776;</span> Menu</summary><div class="menu-panel">
   ${nav.map(([s, n]) => `<a href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="#contact">Contact us</a></div></details>
 </nav></header>
 <main id="main">
@@ -146,7 +146,7 @@ write('tutoring', layout('tutoring', `Tutoring for healthcare professionals | ${
 write('sign-in', layout('sign-in', `Sign in | ${SITE}`, 'Sign in to the B&S learning platform as a participant, employer, staff member or administrator, or create an account.', signin()));
 write('faq', layout('faq', `FAQ | ${SITE}`, 'Answers about renewal credit, certificates, exam prep, tutoring, team training and pricing.', faq()));
 write('ai-in-healthcare', layout('ai-in-healthcare', `AI in healthcare training | ${SITE}`, 'Clinician-taught AI training for nurses, therapists, pharmacy, imaging, lab and home health: safety, privacy, bias and the tools for your role.', ai(A).replace('<div class="big" aria-hidden="true">AI</div>', photo('ai-in-healthcare'))));
-write('ai-readiness', layout('ai-readiness', `AI readiness for healthcare teams | ${SITE}`, 'Training that helps nurses, therapists and their leaders use AI tools safely, with the clinician always in charge: online course, team workshops, leadership briefings and nursing school modules.', aiReadiness(photo('ai-in-healthcare')) + notify(A, '', 'Get notified when AI in Clinical Practice opens').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="AI in Clinical Practice"><label for="nf-p">')));
+write('ai-readiness', layout('ai-readiness', `AI readiness for healthcare teams | ${SITE}`, 'Training that helps nurses, therapists and their leaders use AI tools safely, with the clinician always in charge: online course, team workshops, leadership briefings and nursing school modules.', aiReadiness(photo('ai-in-healthcare')).replace('<section class="band deep"><div class="wrap"><h2>Not sure', notify(A, '', 'Self-paced course opening soon').replace('<p>Leave your email and we\'ll tell you when new courses and exam prep open', '<p>AI in Clinical Practice, about 90 minutes online at your own pace. Leave your email and we\'ll tell you when it opens').replace('<label for="nf-p">', '<input type="hidden" name="interest" value="AI in Clinical Practice"><label for="nf-p">') + '\n<section class="band deep"><div class="wrap"><h2>Not sure')));
 write('quote/thanks', layout('organizations', `Quote request sent | ${SITE}`, 'Quote request sent', quoteThanks));
 write('notify/thanks', layout('notify', `You're on the list | ${SITE}`, 'Sign-up confirmed', notifyThanks));
 
@@ -156,7 +156,7 @@ for (const [slug, p] of Object.entries(legalPages)) {
   write(slug, layout(slug, `${p.name} | ${SITE}`, p.desc, p.html));
 }
 
-write('contact/thanks', layout('contact', `Message sent | ${SITE}`, 'Message sent', `<section class="band"><div class="wrap"><h1>Thanks, your message was sent</h1><p class="lead">We reply within one business day.</p><div class="btns"><a class="btn" href="#home">Back to the home page</a></div></div></section>`));
+write('contact/thanks', layout('contact', `Message sent | ${SITE}`, 'Message sent', `<section class="band"><div class="wrap"><h1>Thanks, your message was sent</h1><p class="lead">What happens next: we'll reply from info@bseducation.org within one business day. Need it sooner? Call <a href="tel:+17866237097">(786) 623-7097</a>.</p><div class="btns"><a class="btn" href="#resources">See CE requirements by state</a><a class="btn ghost" href="#exam-prep">Find my exam</a></div></div></section>`));
 
 write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<section class="band"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. Try the menu above, or start from the home page.</p><div class="btns"><a class="btn" href="#home">Go to the home page</a></div></div></section>`));
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));

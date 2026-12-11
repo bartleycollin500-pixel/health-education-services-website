@@ -93,11 +93,11 @@
     // Organization fields show only for team requests; the tutoring program only for tutoring.
     const tut = document.getElementById('tut');
     const b2bShow = () => {
-      b2b.hidden = !['Training for my organization', 'Sample syllabus', 'AI team workshop', 'AI leadership briefing', 'Nursing school partnership'].includes(nd.value);
+      b2b.hidden = !(['Training for my organization', 'Sample syllabus', 'AI team workshop', 'AI leadership briefing', 'Nursing school partnership'].includes(nd.value) || rl.value === 'Organization or school');
       tut.hidden = nd.value !== 'Exam prep and tutoring';
       if (tut.hidden) pg.value = '';
     };
-    b2bShow(); nd.addEventListener('change', b2bShow);
+    b2bShow(); nd.addEventListener('change', b2bShow); rl.addEventListener('change', b2bShow);
   }
 
   // Exam finder: preselect a profession passed as ?prof=
@@ -112,7 +112,9 @@
     try {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!res.ok) throw new Error(res.status);
-      ok.textContent = 'Thanks, your message was sent. We reply within one business day.';
+      const team = !document.getElementById('b2b').hidden;
+      ok.innerHTML = 'Thanks, your message was sent. What happens next: we\'ll reply from info@bseducation.org within one business day' + (team ? ' to set up a short call about your team.' : '.') + ' Meanwhile, <a href="' + (team ? '/ai-readiness/' : '/resources/') + '">' + (team ? 'see AI workshops for teams' : 'check CE requirements for your state') + '</a>.';
+      ok.focus();
       form.reset(); document.getElementById('nd').dispatchEvent(new Event('change'));
     } catch {
       ok.textContent = 'Sorry, that did not send. Please call (786) 623-7097 or email info@bseducation.org.';
@@ -131,8 +133,15 @@
     b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } });
   });
 })();
-// Close the mobile menu when clicking outside it.
-document.addEventListener('click', e => { const m = document.querySelector('.menu[open]'); if (m && !m.contains(e.target)) m.removeAttribute('open'); });
+// Mobile menu: close on outside click or Escape (focus goes back to the Menu button); opening moves focus to the first link.
+(() => {
+  const m = document.querySelector('.menu');
+  if (!m) return;
+  const btn = m.querySelector('summary');
+  document.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; btn.focus(); } });
+  m.addEventListener('toggle', () => { if (m.open && matchMedia('(max-width:1279px)').matches) { const a = m.querySelector('.menu-panel a'); if (a) a.focus(); } });
+})();
 
 // Profession pages: choosing an exam chip updates the "Start ___ prep" button.
 (() => {

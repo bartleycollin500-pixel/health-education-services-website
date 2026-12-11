@@ -48,7 +48,7 @@ ${phiBlock(prof ? 'nf-phi' : 'nf-phi2', true)}
 <label for="nf-e${prof ? '' : '2'}">Email</label><div class="inline"><input id="nf-e${prof ? '' : '2'}" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn" type="submit">Notify me</button></div>
 </form></div></div></section>`;
 
-const notifyThanks = `<section class="band"><div class="wrap"><h1>You're on the list</h1><p class="lead">We'll email you when new courses and exam prep open. To be removed from the list, just <a href="#contact">tell us</a>.</p><div class="btns"><a class="btn" href="#home">Back to the home page</a></div></div></section>`;
+const notifyThanks = `<section class="band"><div class="wrap"><h1>You're on the list</h1><p class="lead">We'll email you when new courses and exam prep open. To be removed from the list, just <a href="#contact">tell us</a>.</p><p>While you wait, check what your state requires for renewal, or find the exam you're preparing for.</p><div class="btns"><a class="btn" href="#resources">See CE requirements by state</a><a class="btn ghost" href="#exam-prep">Find my exam</a></div></div></section>`;
 
 // AI in healthcare track. Courses are in development; topics below are planned.
 const aiCore = [
@@ -116,7 +116,7 @@ const employer = A => `<section class="band mint"><div class="wrap"><p class="ey
 ${phiBlock('q-phi')}
 <div class="btns"><button class="btn" type="submit">Send request</button></div></form></div></section>`;
 
-const quoteThanks = `<section class="band"><div class="wrap"><h1>Thanks, we got your request</h1><p class="lead">We'll reply within one business day.</p><div class="btns"><a class="btn" href="#organizations">Back to training for organizations</a></div></div></section>`;
+const quoteThanks = `<section class="band"><div class="wrap"><h1>Thanks, we got your request</h1><p class="lead">What happens next: we'll email you from info@bseducation.org within one business day to set up a short call about your team's needs, then send a written quote. Need it sooner? Call <a href="tel:+17866237097">(786) 623-7097</a>.</p><div class="btns"><a class="btn" href="#ai-readiness">See AI workshops for teams</a><a class="btn ghost" href="#organizations">Back to training for organizations</a></div></div></section>`;
 
 // Short AI band for profession and exam prep pages: AI runs alongside every course.
 const aiStrip = text => `<section class="band"><div class="wrap"><div class="card ai-strip"><span class="tag" aria-hidden="true">AI</span><div><h3>AI is part of the learning</h3><p>${text}</p></div><a class="btn ghost" href="#ai-in-healthcare">See the AI track</a></div></div></section>`;
