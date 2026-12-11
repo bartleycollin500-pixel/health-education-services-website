@@ -17,10 +17,13 @@ fs.copyFileSync(path.join(__dirname, 'src/styles.css'), path.join(out, 'styles.c
 fs.copyFileSync(path.join(__dirname, 'src/site.js'), path.join(out, 'site.js'));
 fs.copyFileSync(path.join(__dirname, 'src/share.png'), path.join(out, 'share.png'));
 fs.copyFileSync(path.join(__dirname, 'src/favicon.svg'), path.join(out, 'favicon.svg'));
+// Self-hosted Red Hat fonts (SIL Open Font License, see fonts/OFL.txt): no third-party font requests.
+fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+for (const f of fs.readdirSync(path.join(__dirname, 'src/fonts'))) fs.copyFileSync(path.join(__dirname, 'src/fonts', f), path.join(out, 'fonts', f));
 
 // Security headers for every page (Netlify reads dist/_headers).
 // HSTS includes subdomains, so learn.bseducation.org must stay HTTPS-only.
-const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com", "img-src 'self' data: https://images.unsplash.com", "connect-src 'self'", "form-action 'self'", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' data: https://images.unsplash.com", "connect-src 'self'", "form-action 'self'", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
 fs.writeFileSync(path.join(out, '_headers'), `/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Content-Security-Policy: ${CSP}
@@ -71,16 +74,15 @@ const layout = (slug, title, desc, main) => toPaths(`<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d47">${slug === 'home' ? `
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE, url: BASE + '/', telephone: '+1-786-623-7097', email: 'info@bseducation.org', address: { '@type': 'PostalAddress', streetAddress: '14103 SW 153rd Terrace', addressLocality: 'Miami', addressRegion: 'FL', postalCode: '33177', addressCountry: 'US' }, description: desc, areaServed: 'US' })}</script>` : ''}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/red-hat-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band"><nav class="wrap nav" aria-label="Main">
-  <a class="logo" href="#home" aria-label="B&amp;S ${SITE}, home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
+  <a class="logo" href="#home"><i aria-hidden="true">B<em>&amp;</em>S</i>${SITE}</a>
   ${nav.map(([s, n]) => `<a class="l" href="#${s}"${s === slug || (slug === 'audience' && s === 'who-we-serve') ? ' aria-current="page"' : ''}>${n}</a>`).join('\n  ')}
   <a class="btn ghost signin" href="#sign-in">Sign in</a>
   <a class="btn ghost contact" href="#contact">Contact us</a>
@@ -160,8 +162,10 @@ write('404', layout('404', `Page not found | ${SITE}`, 'Page not found', `<secti
 fs.renameSync(path.join(out, '404', 'index.html'), path.join(out, '404.html'));
 fs.rmdirSync(path.join(out, '404'));
 
+// lastmod = build date (every deploy rebuilds every page).
+const LASTMOD = new Date().toISOString().slice(0, 10);
 const urls = ['', ...Object.keys(meta).filter(s => s !== 'home'), ...A.map(a => a.s), ...legal, 'faq', 'ai-readiness', 'ai-in-healthcare', 'tutoring', 'sign-in'];
-fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${BASE}/${u}${u ? '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${BASE}/${u}${u ? '/' : ''}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 
 console.log(`Built ${urls.length + 1} pages into dist/`);

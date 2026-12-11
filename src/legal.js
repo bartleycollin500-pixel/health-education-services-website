@@ -28,7 +28,7 @@ const privacy = page('Privacy policy',
 <ul>
 <li><b>Netlify</b> hosts the website and receives form submissions (contact, quote and course news sign-ups) on our behalf.</li>
 <li><b>Google Workspace</b> is our business email, where we read and answer your messages.</li>
-<li><b>Google Fonts</b> supplies the typefaces on our pages, so your browser contacts Google's servers to load them.</li>
+<li><b>Unsplash</b> serves some of the photos on our pages, so your browser loads those images from Unsplash's servers, which receive your IP address and browser type.</li>
 </ul>
 <p>Each service handles information under its own privacy policy. We don't sell, rent or trade your personal information, and we don't share it for others' marketing.</p>
 
