@@ -234,3 +234,10 @@ img.av{object-fit:cover}
 
 .pkg{display:flex;flex-direction:column}.pkg .price{margin-top:auto;padding-top:12px}.pkg-cta{font-weight:700;margin-top:4px}
 .role-card{align-items:stretch}.role-card .dot{align-self:flex-start}.role-body{display:flex;flex-direction:column;flex:1}.role-btn{margin-top:auto;padding-top:14px}
+
+.status{font-size:14px;font-weight:600;line-height:1.4;color:#7a4300;background:#fff4dc;border-radius:8px;padding:6px 10px;margin:10px 0}
+.status-professional-development{color:#36454f;background:#eaf0f3}
+.status-approved{color:#0b5d47;background:#e1f3ea}
+.phi-warn{background:#fff4dc;border-left:4px solid #b45309;border-radius:6px;padding:10px 12px;font-size:15px;color:#3b2a10;margin:16px 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0 16px;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0b5d47}

@@ -1,3 +1,5 @@
+const { statusLine } = require('./approval.js');
+const { phiBlock } = require('./legal.js');
 // FAQ page and the "get notified" sign-up form.
 // "#slug" links become real paths at build time.
 
@@ -42,6 +44,7 @@ const notify = (A, prof, heading) => `<section class="band notify" id="notify-si
 <div><h2>${heading}</h2><p>Leave your email and we'll tell you when new courses and exam prep open${prof ? ` for ${prof.toLowerCase()}` : ''}. We only use it for course news.</p></div>
 <form name="notify" method="POST" action="/notify/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="notify"><p hidden><label>Leave this empty <input name="company"></label></p>
 ${prof ? `<input type="hidden" name="profession" value="${prof}">` : `<label for="nf-p">Profession</label><select id="nf-p" name="profession">${A.map(a => `<option>${a.n}</option>`).join('')}</select>`}
+${phiBlock(prof ? 'nf-phi' : 'nf-phi2', true)}
 <label for="nf-e${prof ? '' : '2'}">Email</label><div class="inline"><input id="nf-e${prof ? '' : '2'}" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn" type="submit">Notify me</button></div>
 </form></div></div></section>`;
 
@@ -81,7 +84,7 @@ const ai = A => `<section class="band"><div class="wrap"><div class="hero split"
 <section class="band mint"><div class="wrap"><h2>The core course, for every role</h2><p class="lead">Everyone who uses AI at work needs the same foundation: how it works, where it fails, and how to protect patients.</p>
 <div class="grid3">${aiCore.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
 <section class="band"><div class="wrap"><h2>First up: AI for nurses</h2><p class="lead">Eight short courses, coming soon. Each is offered live, live online and self-paced.</p>
-<div class="scroll"><table><thead><tr><th>Course</th><th>Length</th></tr></thead><tbody>${aiNursing.map(([c, l]) => `<tr><td>${c}</td><td>${l}</td></tr>`).join('')}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Course</th><th>Length</th><th>Approval status</th></tr></thead><tbody>${aiNursing.map(([c, l]) => `<tr><td>${c}</td><td>${l}</td><td>${statusLine('pending').replace(/<\/?p[^>]*>/g, '')}</td></tr>`).join('')}</tbody></table></div>
 <h2 style="margin-top:40px">Coming next</h2><div class="grid3">${aiRoles.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 <p class="note">More professions will follow. Courses are in development, vendor-neutral, and not yet approved for continuing education credit; titles and lengths may change.</p></div></section>
 <section class="band deep"><div class="wrap"><h2>Rolling out AI tools at your organization?</h2><p class="lead">We train your staff before go-live, so new tools are used safely and actually adopted. Custom sessions for nurses, therapists, pharmacy and support staff, with completion reports.</p><div class="btns"><a class="btn" href="#contact">Talk to us</a></div></div></section>
@@ -95,21 +98,22 @@ const packages = [
 ];
 
 const employer = A => `<section class="band mint"><div class="wrap"><p class="eyebrow">For employers</p><h2>AI training packages for your staff</h2><p class="lead">Get your team ready before AI tools go live. Every package is clinician-taught and vendor-neutral. Available now as live workshops and custom cohorts; self-paced modules opening soon.</p>
-<div class="grid3">${packages.map(([n, len, who, items]) => `<div class="card pkg"><h3>${n}</h3><p class="note">${len}</p><p>${who}</p><ul class="list">${items.map(i => `<li>${i}</li>`).join('')}</ul><p class="price">Pricing by quote</p><a class="pkg-cta" href="/organizations/?package=${encodeURIComponent(n)}#quote">Request team pricing &amp; syllabus &rarr;</a></div>`).join('')}</div>
+<div class="grid3">${packages.map(([n, len, who, items]) => `<div class="card pkg"><h3>${n}</h3><p class="note">${len}</p><p>${who}</p><ul class="list">${items.map(i => `<li>${i}</li>`).join('')}</ul>${statusLine('pending')}<p class="price">Pricing by quote</p><a class="pkg-cta" href="/organizations/?package=${encodeURIComponent(n)}#quote">Request team pricing &amp; syllabus &rarr;</a></div>`).join('')}</div>
 <div class="card" style="margin-top:18px"><h3>Every package includes</h3><ul class="list"><li>Live on site, live online or self-paced</li><li>Group pricing</li><li>Completion reports for your records and surveys</li><li>A certificate for each learner (continuing education credit only for courses once they are approved; otherwise a training certificate)</li></ul></div>
 <div class="card" style="margin-top:18px"><h3>Training for aides and CNAs too</h3><p>In-service and skills training for home health aides, CNAs and support staff, tracked per employee.</p></div></div></section>
 <section class="band" id="quote"><div class="wrap form"><h2>Request team pricing or a syllabus</h2><p class="lead">Tell us about your team and we'll reply within one business day.</p>
-<form name="quote" method="POST" action="/quote/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave this empty <input name="company"></label></p>
+<form name="organization-quote" method="POST" action="/quote/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="organization-quote"><p hidden><label>Leave this empty <input name="company"></label></p>
 <label for="q-need">What would you like?</label><select id="q-need" name="request"><option>Team pricing and syllabus</option><option value="Sample syllabus">A sample syllabus</option><option>A consultation call</option></select>
 <label for="q-org">Organization</label><input id="q-org" name="organization" autocomplete="organization" required>
 <label for="q-type">Type of organization</label><select id="q-type" name="org-type"><option>Hospital</option><option>Clinic or practice</option><option>Home health or hospice agency</option><option>Nursing home or assisted living</option><option>Pharmacy</option><option>School or training program</option><option>Other</option></select>
 <label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required>
 <label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required>
 <label for="q-phone">Phone (optional)</label><input id="q-phone" name="phone" type="tel" autocomplete="tel">
-<label for="q-size">Number of staff to train</label><select id="q-size" name="staff-count"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
-<label for="q-pkg">Interested in</label><select id="q-pkg" name="package">${packages.map(p => `<option>${p[0]}</option>`).join('')}<option>Aide and CNA training</option><option>Compliance and in-service</option><option>Group exam prep</option><option>Something custom</option></select>
-<label for="q-fmt">Preferred format</label><select id="q-fmt" name="format"><option>Live on site</option><option>Live online</option><option>Self-paced</option><option>A mix</option></select>
-<label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" aria-describedby="q-msg-hint"></textarea><p class="note" id="q-msg-hint">Please don't include patient names or other patient information.</p>
+<label for="q-size">Number of learners</label><select id="q-size" name="learners"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
+<label for="q-pkg">Interest area</label><select id="q-pkg" name="package">${packages.map(p => `<option>${p[0]}</option>`).join('')}<option>Aide and CNA training</option><option>Compliance and in-service</option><option>Group exam prep</option><option>Something custom</option></select>
+<label for="q-fmt">Preferred format</label><select id="q-fmt" name="format"><option>Online, self-paced</option><option>Live online</option><option>On site at our location</option><option>A mix</option></select>
+<label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" aria-describedby="q-phi-warn"></textarea>
+${phiBlock('q-phi')}
 <div class="btns"><button class="btn" type="submit">Send request</button></div></form></div></section>`;
 
 const quoteThanks = `<section class="band"><div class="wrap"><h1>Thanks, we got your request</h1><p class="lead">We'll reply within one business day.</p><div class="btns"><a class="btn" href="#organizations">Back to training for organizations</a></div></div></section>`;

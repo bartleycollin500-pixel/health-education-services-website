@@ -1,6 +1,7 @@
 // One template for all 14 profession pages. Profession data lives in P below;
 // the shared list (name, code, exams, needs) lives in content.js.
 const { A, esc } = require('./content.js');
+const { statusLine } = require('./approval.js');
 
 // Verified state CE rules (checked Dec 4, 2026 on each board's site). Only Florida and Georgia so far.
 const FL_NURSE = 'https://floridasnursing.gov/registered-nurse-renewal/';
@@ -159,12 +160,12 @@ const roleBar = a => {
 };
 
 
-// Profession-specific CE cards: [status tag, extra class, title, text (HTML), optional [link text, href]].
+// Profession-specific CE cards: [tag, extra class, title, text (HTML), optional [link text, href], approvalStatus].
 const CE_CARDS = {
   nurses: [
-    ['Board approval in progress (FL)', '', 'Contact hours for license renewal', 'Florida\'s mandatory renewal topics: Prevention of Medical Errors, Human Trafficking, and Laws and Rules. See the topic list and join the waitlist.', ['Join the waitlist', '/nurses/#notify-signup']],
-    ['Taking requests', ' live', 'Specialty certification prep', 'Exam readiness and clinical review for CCRN, CEN and Med-Surg certification, with a nurse tutor. Not CE.', ['Request a tutor', '/tutoring/']],
-    ['Taking requests', ' live', 'Clinical AI and bedside skills refreshers', 'Practical workshops for individuals and teams on clinical AI and bedside skills. Not CE.', ['Ask about a workshop', '/contact/']],
+    ['Coming soon', '', 'Contact hours for license renewal', 'Florida\'s mandatory renewal topics: Prevention of Medical Errors, Human Trafficking, and Laws and Rules. See the topic list and join the waitlist.', ['Join the waitlist', '/nurses/#notify-signup'], 'pending'],
+    ['Taking requests', ' live', 'Specialty certification prep', 'Exam readiness and clinical review for CCRN, CEN and Med-Surg certification, with a nurse tutor.', ['Request a tutor', '/tutoring/'], 'professional-development'],
+    ['Taking requests', ' live', 'Clinical AI and bedside skills refreshers', 'Practical workshops for individuals and teams on clinical AI and bedside skills.', ['Ask about a workshop', '/contact/'], 'professional-development'],
   ],
 };
 
@@ -213,11 +214,11 @@ const aud = a => {
   ${a.levels ? `<div class="card" id="lvl" style="margin-top:14px"></div>` : ''}</div></section>
  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="/${a.s}/#ce">CE courses</a><a href="/${a.s}/#exam">Exam prep</a><a href="/${a.s}/#ai">Clinical AI</a><a href="/${a.s}/#states">State requirements</a></div></nav>
  <section class="band sec" id="ce"><div class="wrap"><p class="eyebrow">Continuing education</p><h2>Continuing education for ${a.n.toLowerCase()}</h2><p class="lead">Renewal hours chosen for your license and your state's rules. ${a.s === 'nurses' ? "We're applying for board provider approval, starting with Florida nursing, and each course will show its approval status before you enroll." : "We're pursuing board provider approval across disciplines, and each course will show its approval status before you enroll."}</p>
-  <div class="grid3">${(CE_CARDS[a.s] || a.needs.slice(0, 3).map(n => ['In development', '', n, 'Contact hours and approval status will be listed when the course opens.'])).map(([tag, cls, h, p, link]) => `<div class="card"><p class="tag-soon${cls}">${tag}</p><h3>${esc(h)}</h3><p>${p}</p>${link ? `<p style="margin-top:10px"><a href="${link[1]}">${link[0]} &rarr;</a></p>` : ''}</div>`).join('')}</div>
+  <div class="grid3">${(CE_CARDS[a.s] || a.needs.slice(0, 3).map(n => ['In development', '', n, 'Contact hours will be listed when the course opens.', null, 'professional-development'])).map(([tag, cls, h, p, link, st]) => `<div class="card"><p class="tag-soon${cls}">${tag}</p><h3>${esc(h)}</h3><p>${p}</p>${statusLine(st)}${link ? `<p style="margin-top:10px"><a href="${link[1]}">${link[0]} &rarr;</a></p>` : ''}</div>`).join('')}</div>
   <div class="btns"><a class="btn" href="/${a.s}/#notify-signup">Get notified when courses open</a></div>
   <p class="note">Need ${esc(EX[a.s])} prep or one-on-one tutoring now? <a href="#tutoring">Book tutoring</a> or <a href="/exam-prep/?prof=${a.s}#finder">explore exam prep &rarr;</a></p></div></section>
  <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
- <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${a.s === 'nurses' ? 'Nursing exam' : 'Exam'} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>
+ <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${a.s === 'nurses' ? 'Nursing exam' : 'Exam'} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>${statusLine('professional-development')}
   <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
   <p class="exam-pick-h" id="exam-pick-h">Choose your exam</p>
   <div class="chips exam-pick" role="group" aria-labelledby="exam-pick-h">${a.ex.map((e, i) => `<button type="button" class="chip" data-exam="${esc(e)}" data-cta="${esc(ctaName(e))}" aria-pressed="${i === defExam(a)}">${esc(e)}</button>`).join('')}</div>

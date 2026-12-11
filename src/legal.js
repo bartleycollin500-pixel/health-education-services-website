@@ -1,6 +1,6 @@
 // Privacy policy, terms of use and accessibility statement.
 // Plain HTML; "#slug" links become real paths at build time.
-const UPDATED = 'December 4, 2026';
+const UPDATED = 'December 11, 2026';
 const NAME = 'Health Education Services';
 const MAIL = '14103 SW 153rd Terrace<br>Miami, FL 33177';
 const contactBlock = `<h2>How to reach us</h2>
@@ -18,20 +18,27 @@ const privacy = page('Privacy policy',
   `<h2>Information you give us</h2>
 <p>When you use our contact form, you give us your name, email address, profession, the topic you're interested in, and your message. We use this only to answer you, and, if you ask, to arrange courses, tutoring or training.</p>
 <p>When you sign up to be notified about new courses, you give us your email address and profession. We use these only to send you course news, and we remove you whenever you ask.</p>
-<p>Please don't send patient information or other protected health information through the form. We don't need it to help you.</p>
+<p>When you ask for team pricing or a syllabus, you give us your name, work email, organization, the number of learners, and the format and topics you're interested in. We use these only to prepare a quote and follow up with you.</p>
+<p><b>We don't collect patient information.</b> This website isn't built to receive protected health information (PHI), and every form asks you to confirm that you won't send it. If PHI reaches us by mistake, we delete it.</p>
 
 <h2>Information collected automatically</h2>
 <p>This website doesn't use advertising, tracking cookies, or analytics tools. Like most websites, our hosting provider records basic technical information when you visit, such as your IP address, browser type and the pages requested, to keep the site running and secure.</p>
 
-<h2>Services that help run this site</h2>
+<h2>Subprocessors: services that help run this site</h2>
 <ul>
-<li><b>Netlify</b> hosts the website and receives contact form messages on our behalf.</li>
+<li><b>Netlify</b> hosts the website and receives form submissions (contact, quote and course news sign-ups) on our behalf.</li>
+<li><b>Google Workspace</b> is our business email, where we read and answer your messages.</li>
 <li><b>Google Fonts</b> supplies the typefaces on our pages, so your browser contacts Google's servers to load them.</li>
 </ul>
 <p>Each service handles information under its own privacy policy. We don't sell, rent or trade your personal information, and we don't share it for others' marketing.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep contact messages for as long as we need them to respond and to keep a record of our work with you, and then delete them.</p>
+<ul>
+<li><b>Contact and quote requests:</b> kept for up to 2 years after our last conversation with you, then deleted.</li>
+<li><b>Course news sign-ups:</b> kept until you unsubscribe or ask us to remove you.</li>
+<li><b>Hosting logs:</b> kept by Netlify for a short period under its own policy to run and secure the site.</li>
+<li><b>Anything containing patient information sent by mistake:</b> deleted as soon as we find it.</li>
+</ul>
 
 <h2>Your choices</h2>
 <p>You can ask us to see, correct or delete the personal information you've sent us. You can also ask us to stop contacting you at any time. Use our <a href="#contact">contact page</a> or the email address at the bottom of this page.</p>
@@ -81,7 +88,7 @@ ${contactBlock}`);
 const accessibility = page('Accessibility',
   `${NAME} wants everyone, including people with disabilities, to be able to use this website and our courses.`,
   `<h2>Our goal</h2>
-<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+<p>We are committed to meeting the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, on this website and in our courses. We test new pages against this standard before they go live and fix problems we find.</p>
 
 <h2>What we've done</h2>
 <ul>
@@ -95,7 +102,7 @@ const accessibility = page('Accessibility',
 <p>If you need a course, tutoring session or handout in another format, such as captions, a transcript, large print or extra exam-prep time, tell us when you enroll and we'll work with you to provide it.</p>
 
 <h2>Tell us about a problem</h2>
-<p>If something on this site is hard to use, please let us know through our <a href="#contact">contact page</a>, or call or email us using the details at the bottom of this page. Tell us the page and what happened, and we'll respond within one business day.</p>`);
+<p>If something on this site is hard to use, email <a href="mailto:info@bseducation.org?subject=Accessibility%20issue">info@bseducation.org</a> with the subject "Accessibility issue", use our <a href="#contact">contact page</a>, or call <a href="tel:+17866237097">(786) 623-7097</a>. Tell us the page and what happened, and we'll respond within one business day.</p>`);
 
 const security = page('Security and data privacy',
   `How ${NAME} protects this website, our learning platform and the information you share with us. We describe only what is true today, and we mark what is still being built.`,
@@ -128,7 +135,12 @@ const security = page('Security and data privacy',
 <h2>Report a security concern</h2>
 <p>If you think you've found a security problem, or you accidentally sent us patient information, email <a href="mailto:info@bseducation.org?subject=Security">info@bseducation.org</a> with "Security" in the subject. We'll confirm we got it within one business day, and we'll delete any patient information we received.</p>`);
 
+// Shown on every form, above the submit button, with a required acknowledgment.
+const phiBlock = (id, short) => `<p class="phi-warn" id="${id}-warn"><b>Do not send patient information.</b> ${short ? 'Only your email and profession are needed.' : 'Leave out patient names, dates of birth, record numbers and any other protected health information (PHI). We don\'t need it to help you.'}</p>
+<label class="check" for="${id}"><input type="checkbox" id="${id}" name="phi-acknowledgment" value="Acknowledged" required> I understand I must not submit patient or protected health information.</label>`;
+
 module.exports = {
+  phiBlock,
   privacy: { name: 'Privacy policy', desc: `How ${NAME} collects, uses and protects the information you share through this website.`, html: privacy },
   terms: { name: 'Terms of use', desc: `The terms for using the ${NAME} website, courses information and exam prep.`, html: terms },
   security: { name: 'Security and data privacy', desc: `How ${NAME} protects this website and our learning platform: no patient information, encryption, sign-in and access controls, and no AI training on your work.`, html: security },
