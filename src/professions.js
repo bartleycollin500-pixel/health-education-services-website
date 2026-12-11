@@ -3,27 +3,10 @@
 const { A, esc } = require('./content.js');
 const { statusLine } = require('./approval.js');
 
-// Verified state CE rules (checked Dec 4, 2026 on each board's site). Only Florida and Georgia so far.
-const FL_NURSE = 'https://floridasnursing.gov/registered-nurse-renewal/';
-const STATES = {
-  nurses: {
-    Florida: ['RNs and LPNs complete 24 contact hours every two years: 16 general hours, 2 Prevention of Medical Errors, 2 Florida Laws and Rules, 2 Human Trafficking and 2 Recognizing Impairment in the Workplace (every other renewal). Add 2 hours of Domestic Violence every third renewal and 1 hour of HIV/AIDS before the first renewal.', ['Medical errors', 'Laws and rules', 'Human trafficking', 'Impairment'], 'Florida Board of Nursing', FL_NURSE],
-    California: ['RNs complete 30 contact hours every two years. Newly licensed RNs are exempt for their first two years except for 1 hour of implicit bias training. There is no limit on home-study hours.', ['Implicit bias (new licensees)'], 'California Board of Registered Nursing', 'https://www.rn.ca.gov/licensees/ce-renewal.shtml'],
-    Georgia: ['RNs renew every two years with one of several options, such as 30 CE hours from a board-approved provider, national certification, or 500 practice hours verified by an employer. LPNs complete 20 CE hours from a board-approved provider or an accredited RN program. No specific topics are required.', [], 'Georgia Board of Nursing, Rule 410-13', 'https://rules.sos.ga.gov/gac/410-13'],
-    Texas: ['RNs and LVNs complete 20 contact hours every two years in their area of practice, or hold a board-approved national certification. Every nurse must also complete the board\'s nursing jurisprudence and ethics CE, which certification cannot replace, plus any targeted topics that apply to their practice.', ['Jurisprudence and ethics'], 'Texas Board of Nursing', 'https://www.bon.texas.gov/education_continuing_education.asp.html'],
-  },
-  'physical-therapy': {
-    Florida: ['PTs and PTAs complete 24 contact hours every two years, including 2 hours of Prevention of Medical Errors, plus 1 hour of HIV/AIDS before the first renewal.', ['Medical errors'], 'Florida Board of Physical Therapy', 'https://floridasphysicaltherapy.gov/physical-therapist-renewal/'],
-    California: ['PTs and PTAs complete 30 hours every two years: 4 hours of Basic Life Support (hands-on), 2 hours of Ethics, Laws and Regulations, and 24 other hours. At the first renewal the total is 15 hours if you renew on time.', ['Basic Life Support', 'Ethics and law'], 'Physical Therapy Board of California', 'https://www.ptbc.ca.gov/licensees/continuing_competency/index.shtml'],
-    Georgia: ['PTs and PTAs complete 30 hours every two years (renewal by December 31 of odd years), including at least 4 hours of Georgia Ethics and Jurisprudence. The board has proposed changes to these rules, so check before you renew.', ['Ethics and jurisprudence'], 'Georgia Board of Physical Therapy, Rule 490-4', 'https://rules.sos.ga.gov/gac/490-4'],
-    'New York': ['PTs and PTAs complete 36 hours every three years from approved providers. No specific topics are required, and there is no limit on online hours.', [], 'NYSED Office of the Professions, PT CE FAQ', 'https://www.op.nysed.gov/professions/physical-therapists/continuing-education/faqs'],
-    Texas: ['PTs complete 30 continuing competence units and PTAs 20, approved by the board, each renewal period.', [], 'Texas Board of PT Examiners rules, 22 TAC 341.2 (May 2026)', 'https://ptot.texas.gov/wp-content/uploads/2026/05/PTrules_2026.05.pdf'],
-  },
-  'occupational-therapy': {
-    Florida: ['OTs and OTAs complete 26 contact hours every two years, including 2 hours of Prevention of Medical Errors and 2 hours of Laws and Rules. At least 14 hours must be live, and up to 12 can be home study.', ['Medical errors', 'Laws and rules'], 'Florida Board of Occupational Therapy', 'https://floridasoccupationaltherapy.gov/occupational-therapist-renewal/'],
-    Georgia: ['OTs and OTAs complete 24 hours every two years (licenses expire March 31 of even years), including 12 hours on hands-on patient care and 2 hours of ethics. Up to 12 hours can be online or home study.', ['Ethics', 'Hands-on care'], 'Georgia Board of Occupational Therapy FAQ', 'https://sos.ga.gov/page/occupational-therapy-faq'],
-  },
-};
+// Verified state CE rules come from src/ce-requirements.js (one source for profession pages and the Resources page).
+const CE = require('./ce-requirements.js');
+const STATES = CE.reduce((m, r) => { (m[r.group] = m[r.group] || {})[r.state] = r; return m; }, {});
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 // Team members who teach each profession today. Everyone else shows "instructors being added".
 const TEAM = {
@@ -128,7 +111,7 @@ const heroCard = (a, ai) => {
   const panel = ([i, code, exam, aiCase], state) => {
     const h = state && HRS[a.s] && HRS[a.s][state] ? (HRS[a.s][state][a.levels ? code : 'all']) : null;
     const yrs = (HRS[a.s] && HRS[a.s][state] && HRS[a.s][state].years) || 2;
-    const topics = state && st[state] ? st[state][1] : [];
+    const topics = state && st[state] ? st[state].mandated : [];
     const done = h ? Math.round(h * 0.7) : 0;
     const ready = [64, 72, 58][i % 3];
     const fl = state === 'Florida' && a.s === 'nurses';
@@ -138,7 +121,7 @@ const heroCard = (a, ai) => {
     ${h ? `<div class="mock-bar" role="img" aria-label="${done} of ${h} hours complete"><span style="width:${Math.round(done / h * 100)}%"></span></div><p class="mock-num"><b>${done} of ${h}</b> hours</p>
     ${topics.length ? `<ul class="mock-list">${topics.map((t, j) => `<li${j < topics.length - 1 ? ' class="done"' : ''}>${j < topics.length - 1 ? IC.ok : IC.clock}${esc(t)} <span>${j < topics.length - 1 ? 'Done' : 'In progress'}</span></li>`).join('')}</ul>` : `<p class="mock-num">No specific topics required.</p>`}`
       : `<p class="mock-num">${state ? `${state} renewal rules for ${a.levels ? code + 's' : FOR[a.s]} are being added. Check your board before you renew.` : 'State renewal rules for this profession are being added.'}</p>`}
-    <p class="mock-appr">${IC.clock}<span>${fl ? 'B&amp;S provider approval with the Florida Board of Nursing: in progress' : 'Approval status is shown on each course before you enroll'}</span></p>
+    <p class="mock-appr">${IC.clock}<span>${fl ? 'Florida Board of Nursing provider approval: pending' : 'Approval status is shown on each course before you enroll'}</span></p>
     <p class="mock-k" style="margin-top:14px">${esc(exam)} prep readiness</p>
     <div class="mock-bar"><span style="width:${ready}%"></span></div><p class="mock-num"><b>${ready}%</b> on your last practice set</p>
     <div class="mock-ai"><span class="mock-badge">AI case</span><p>${esc(aiCase)}</p></div>
@@ -173,7 +156,7 @@ const states = s => {
   const st = STATES[s];
   if (!st) return `<div class="card"><p>State-by-state renewal rules for this profession are coming soon. Until then, check your state board before you enroll, or <a href="#contact">ask us</a>.</p></div>`;
   return `<div class="card statebox"><label for="st">Check your state's renewal requirements</label><select id="st">${Object.keys(st).sort().map(k => `<option value="${k}"${k === (st.Florida ? 'Florida' : Object.keys(st).sort()[0]) ? ' selected' : ''}>${k}</option>`).join('')}<option value="other">Another state (coming soon)</option></select>
-  ${Object.entries(st).sort().map(([k, v]) => `<div class="state-out" data-st="${k}"><h3>${k}</h3><p>${esc(v[0])}</p>${v[1].length ? `<div class="chips">${v[1].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<p class="note">Source: <a href="${v[3]}" rel="noopener" target="_blank">${esc(v[2])}</a>. Checked December 2026. Always confirm with your board before you renew.</p></div>`).join('')}
+  ${Object.entries(st).sort().map(([k, v]) => `<div class="state-out" data-st="${k}"><h3>${k}</h3><p>${esc(v.summary)}</p>${v.mandated.length ? `<div class="chips">${v.mandated.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<p class="note">Source: ${v.source ? `<a href="${v.source}" rel="noopener" target="_blank">${esc(v.sourceName)}</a>` : esc(v.sourceName)}. Last verified ${fmtDate(v.lastVerified)}. Always confirm with your board before you renew. <a href="/resources/">See every state we've verified &rarr;</a></p></div>`).join('')}
   <div class="state-out" data-st="other" hidden><p>We're adding more states. For now, check your state board's site, or <a href="#contact">ask us</a> and we'll help.</p></div></div>`;
 };
 

@@ -1,4 +1,9 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#e8f2ee);--soft:light-dark(#4a5d57,#a9bdb6);--green:light-dark(#0b5d47,#3fbf94);--deep:light-dark(#0b5d47,#0f3a2f);--mint:light-dark(#dff3e9,#132a23);--coral:#ff5a3c;--line:light-dark(#d5e3dd,#24403a);--card:light-dark(#ffffff,#10211c)}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/red-hat-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/red-hat-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/red-hat-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/red-hat-text-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/red-hat-text-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#e8f2ee);--soft:light-dark(#4a5d57,#a9bdb6);--green:light-dark(#0b5d47,#3fbf94);--deep:light-dark(#0b5d47,#0f3a2f);--mint:light-dark(#dff3e9,#132a23);--coral:light-dark(#b4380b,#ff8f73);--btn:#b4380b;--line:light-dark(#d5e3dd,#24403a);--card:light-dark(#ffffff,#10211c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
@@ -21,7 +26,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .foot-logo b{font-size:16px}
 .nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--soft)}
 .nav a.l:hover,.nav a.l[aria-current]{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--coral);background:var(--coral);color:#fff;cursor:pointer;font-size:15px;font-family:inherit}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer;font-size:15px;font-family:inherit}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:hover{filter:brightness(1.06)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -70,7 +75,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 .crumb{font-size:14px;color:var(--soft);margin-bottom:14px}.crumb a{color:var(--green)}
 @media(max-width:600px){.nav a.l{font-size:14px}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}.badge b{font-size:20px}.big{min-height:140px}th,td{padding:8px 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.badge{transition:none}}
-.skip{position:absolute;left:-9999px;top:8px;background:var(--coral);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--btn);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}
 .skip:focus{left:16px}
 .foot b{color:var(--ink)}
 .foot p{margin-top:6px}
@@ -168,7 +173,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .mock-list li:not(.done) span{color:var(--coral);font-weight:700}
 .mock-ai{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--deep);color:#fff;display:flex;gap:12px;align-items:flex-start}
 .mock-ai p{font-size:14px;color:#e8f2ee}
-.mock-badge{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--coral);color:#fff}
+.mock-badge{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--btn);color:#fff}
 .mock figcaption{font-size:12px;color:var(--soft);padding:0 22px 14px}
 /* Home: "Will my hours count?" trust bar */
 .trust{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card);display:grid;gap:10px}
@@ -241,3 +246,5 @@ img.av{object-fit:cover}
 .phi-warn{background:#fff4dc;border-left:4px solid #b45309;border-radius:6px;padding:10px 12px;font-size:15px;color:#3b2a10;margin:16px 0 6px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0 16px;cursor:pointer}
 .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0b5d47}
+
+.deep .eyebrow{color:#ffc9bc!important}
