@@ -248,3 +248,15 @@ img.av{object-fit:cover}
 .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0b5d47}
 
 .deep .eyebrow{color:#ffc9bc!important}
+/* Fix list (Dec 11): text-style button, home org band, exam finder teaser, org fields, labeled menu button */
+.btn.link{background:transparent;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.org-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.org-row h2{margin:0 0 6px}.org-row .lead{margin:0}.org-row .btns{margin:0}
+.finder-teaser{margin-top:20px;max-width:560px}
+.finder-teaser .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.finder-teaser select{flex:1 1 220px;min-height:48px}
+.b2b{border:2px solid var(--line);border-radius:12px;padding:14px 16px 6px;margin:16px 0 4px}
+.b2b legend{font-weight:700;padding:0 6px}
+.menu summary{width:auto;gap:8px;padding:0 14px;font-size:15px;font-weight:700}
+.menu summary span{font-size:20px}
+.menu summary:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
