@@ -12,7 +12,7 @@ const faqs = [
     ['Do I get a certificate?',
       'Yes. Every completed course comes with a certificate for your renewal records.'],
     ['Are courses online or in person?',
-      'Both. We offer self-paced online courses, live workshops (in person or virtual) and on-site training for teams. See <a href="#services">Services</a>.'],
+      'Both. We offer self-paced online courses, live workshops (in person or virtual) and on-site training for teams, all designed to fit around clinical shifts. See <a href="#services">Services</a>.'],
   ]],
   ['Exam prep and tutoring', [
     ['Which exams do you help with?',
@@ -24,11 +24,11 @@ const faqs = [
   ]],
   ['Organizations and getting started', [
     ['Do you train whole teams?',
-      'Yes. Hospitals, clinics, home health agencies and schools get group pricing, custom programs and completion reports. See <a href="#organizations">Training for organizations</a>.'],
+      'Yes. Hospitals, clinics, home health agencies and schools get group pricing, custom programs, scheduling around staffing and completion reports. See <a href="#organizations">Training for organizations</a>.'],
     ['How much does it cost?',
       'Prices depend on the course, the format and group size. Tell us what you need on the <a href="#contact">contact page</a> and we will send a quote within one business day.'],
     ['Who teaches the courses?',
-      'Licensed clinicians and educators, including two Doctors of Nursing Practice, a physical therapist and an occupational therapist. Meet them on the <a href="#about">About</a> page.'],
+      'Licensed clinicians and educators, including two doctorally prepared nurses, a physical therapist and an occupational therapist. Meet them on the <a href="#about">About</a> page.'],
   ]],
 ];
 
@@ -79,7 +79,7 @@ const ai = A => `<section class="band"><div class="wrap"><div class="hero split"
 <h1>AI in healthcare</h1>
 <p class="lead">Practical training for the AI tools already arriving on your unit, in your clinic and in patients' homes. Taught by clinicians, built for each role, vendor-neutral, with no coding required.</p>
 <p>The AI track leads our catalog, and it runs alongside every course and exam prep plan: you apply AI to real cases in your own profession as you learn.</p>
-<div class="btns"><a class="btn" href="/ai-in-healthcare/#ai-notify">Get notified when courses open</a><a class="btn ghost" href="#organizations">Train my team</a></div></div>
+<div class="btns"><a class="btn" href="/ai-readiness/">Train my team</a><a class="btn ghost" href="/ai-in-healthcare/#ai-notify">Notify me when courses open</a></div></div>
 <div class="big" aria-hidden="true">AI</div></div></div></section>
 <section class="band mint"><div class="wrap"><h2>The core course, for every role</h2><p class="lead">Everyone who uses AI at work needs the same foundation: how it works, where it fails, and how to protect patients.</p>
 <div class="grid3">${aiCore.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
