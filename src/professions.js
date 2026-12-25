@@ -3,6 +3,7 @@
 const { A, esc } = require('./content.js');
 const { statusLine } = require('./approval.js');
 const { otExamPrep } = require('./ot-exam-prep.js');
+const { ptExamPrep } = require('./pt-exam-prep.js');
 
 // Verified state CE rules come from src/ce-requirements.js (one source for profession pages and the Resources page).
 const CE = require('./ce-requirements.js');
@@ -204,6 +205,7 @@ const aud = a => {
  <section class="band mint sec" id="states"><div class="wrap"><h2>State renewal requirements</h2>${states(a.s)}</div></section>
  <section class="band sec" id="exam"><div class="wrap"><p class="eyebrow">Exam prep</p><h2>${a.s === 'nurses' ? 'Nursing exam' : 'Exam'} prep built around the official content outline</h2><p class="lead">Skip the generic healthcare flashcards. Prep follows your exam's published content outline, with questions written in the style you'll see on test day.</p>${statusLine('professional-development')}
   ${a.s === 'occupational-therapy' ? otExamPrep() : ''}
+  ${a.s === 'physical-therapy' ? ptExamPrep() : ''}
   <div class="grid3"><div class="card"><h3>Blueprint-based modules</h3><p>Modules organized by the content areas on the official ${esc(exam)} outline.</p></div><div class="card"><h3>Timed practice exams</h3><p>Exam-style questions with explained answers and a score report.</p></div><div class="card"><h3>Weak-area focus</h3><p>See which content areas cost you points, so your study time goes where it counts.</p></div></div>
   <p class="exam-pick-h" id="exam-pick-h">Choose your exam</p>
   <div class="chips exam-pick" role="group" aria-labelledby="exam-pick-h">${a.ex.map((e, i) => `<button type="button" class="chip" data-exam="${esc(e)}" data-cta="${esc(ctaName(e))}" aria-pressed="${i === defExam(a)}">${esc(e)}</button>`).join('')}</div>
